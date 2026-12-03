@@ -1,54 +1,54 @@
 {
- "created": "2026-11-13T01:11+00:00",
+ "created": "2026-12-03T04:18+00:00",
  "pyramid": [
   {
    "series": "MSCI World (iShares, in €)",
    "symbol": "EUNL.DE",
-   "years": 17.2,
+   "years": 17.3,
    "3J": {
     "staffel": {
-     "windows": 158,
+     "windows": 159,
      "from": "2010-10-01",
-     "to": "2023-11-01",
-     "win_share": 0.152,
-     "median_diff": -0.1904,
-     "mean_diff": -0.1457,
+     "to": "2023-12-01",
+     "win_share": 0.151,
+     "median_diff": -0.1905,
+     "mean_diff": -0.1464,
      "worst_diff": -0.4136,
      "best_diff": 0.2633,
      "avg_cash_left": 0.464,
      "never_bought_share": 0.0
     },
     "staffel_zins2": {
-     "windows": 158,
+     "windows": 159,
      "from": "2010-10-01",
-     "to": "2023-11-01",
-     "win_share": 0.241,
-     "median_diff": -0.1498,
-     "mean_diff": -0.1136,
+     "to": "2023-12-01",
+     "win_share": 0.239,
+     "median_diff": -0.1501,
+     "mean_diff": -0.1143,
      "worst_diff": -0.3817,
      "best_diff": 0.2651,
      "avg_cash_left": 0.501,
      "never_bought_share": 0.0
     },
     "staffel_rest_nach_12M": {
-     "windows": 158,
+     "windows": 159,
      "from": "2010-10-01",
-     "to": "2023-11-01",
-     "win_share": 0.291,
-     "median_diff": -0.085,
-     "mean_diff": -0.0635,
+     "to": "2023-12-01",
+     "win_share": 0.289,
+     "median_diff": -0.0864,
+     "mean_diff": -0.0645,
      "worst_diff": -0.2609,
      "best_diff": 0.2633,
      "avg_cash_left": 0.0,
-     "never_bought_share": 0.323
+     "never_bought_share": 0.327
     },
     "staffel_nur_ab_65": {
-     "windows": 158,
+     "windows": 159,
      "from": "2010-10-01",
-     "to": "2023-11-01",
-     "win_share": 0.139,
-     "median_diff": -0.2337,
-     "mean_diff": -0.1828,
+     "to": "2023-12-01",
+     "win_share": 0.138,
+     "median_diff": -0.2342,
+     "mean_diff": -0.1833,
      "worst_diff": -0.4244,
      "best_diff": 0.2633,
      "avg_cash_left": 0.585,
@@ -57,51 +57,51 @@
    },
    "5J": {
     "staffel": {
-     "windows": 134,
+     "windows": 135,
      "from": "2010-10-01",
-     "to": "2021-11-01",
-     "win_share": 0.164,
-     "median_diff": -0.162,
-     "mean_diff": -0.149,
+     "to": "2021-12-01",
+     "win_share": 0.163,
+     "median_diff": -0.1593,
+     "mean_diff": -0.1491,
      "worst_diff": -0.405,
      "best_diff": 0.2633,
      "avg_cash_left": 0.171,
      "never_bought_share": 0.0
     },
     "staffel_zins2": {
-     "windows": 134,
+     "windows": 135,
      "from": "2010-10-01",
-     "to": "2021-11-01",
-     "win_share": 0.291,
-     "median_diff": -0.1183,
+     "to": "2021-12-01",
+     "win_share": 0.289,
+     "median_diff": -0.1175,
      "mean_diff": -0.1114,
      "worst_diff": -0.3647,
      "best_diff": 0.2651,
-     "avg_cash_left": 0.209,
+     "avg_cash_left": 0.21,
      "never_bought_share": 0.0
     },
     "staffel_rest_nach_12M": {
-     "windows": 134,
+     "windows": 135,
      "from": "2010-10-01",
-     "to": "2021-11-01",
-     "win_share": 0.291,
-     "median_diff": -0.0833,
-     "mean_diff": -0.061,
+     "to": "2021-12-01",
+     "win_share": 0.296,
+     "median_diff": -0.0831,
+     "mean_diff": -0.0601,
      "worst_diff": -0.2609,
      "best_diff": 0.2633,
      "avg_cash_left": 0.0,
-     "never_bought_share": 0.321
+     "never_bought_share": 0.319
     },
     "staffel_nur_ab_65": {
-     "windows": 134,
+     "windows": 135,
      "from": "2010-10-01",
-     "to": "2021-11-01",
-     "win_share": 0.164,
-     "median_diff": -0.2709,
-     "mean_diff": -0.2096,
+     "to": "2021-12-01",
+     "win_share": 0.163,
+     "median_diff": -0.27,
+     "mean_diff": -0.2099,
      "worst_diff": -0.4944,
      "best_diff": 0.2633,
-     "avg_cash_left": 0.315,
+     "avg_cash_left": 0.316,
      "never_bought_share": 0.0
     }
    }
@@ -109,7 +109,7 @@
   {
    "series": "S&P 500 inkl. Dividenden",
    "symbol": "^SP500TR",
-   "years": 36.8,
+   "years": 36.9,
    "3J": {
     "staffel": {
      "windows": 395,
@@ -214,55 +214,55 @@
   {
    "series": "DAX",
    "symbol": "^GDAXI",
-   "years": 37.0,
+   "years": 37.1,
    "3J": {
     "staffel": {
-     "windows": 394,
+     "windows": 395,
      "from": "1991-02-01",
-     "to": "2023-11-01",
-     "win_share": 0.401,
-     "median_diff": -0.0334,
-     "mean_diff": -0.0657,
+     "to": "2023-12-01",
+     "win_share": 0.4,
+     "median_diff": -0.0335,
+     "mean_diff": -0.0662,
      "worst_diff": -0.5986,
      "best_diff": 0.3378,
-     "avg_cash_left": 0.195,
+     "avg_cash_left": 0.196,
      "never_bought_share": 0.0
     },
     "staffel_zins2": {
-     "windows": 394,
+     "windows": 395,
      "from": "1991-02-01",
-     "to": "2023-11-01",
-     "win_share": 0.48,
-     "median_diff": -0.01,
-     "mean_diff": -0.0426,
+     "to": "2023-12-01",
+     "win_share": 0.478,
+     "median_diff": -0.011,
+     "mean_diff": -0.0431,
      "worst_diff": -0.5785,
      "best_diff": 0.344,
-     "avg_cash_left": 0.215,
+     "avg_cash_left": 0.216,
      "never_bought_share": 0.0
     },
     "staffel_rest_nach_12M": {
-     "windows": 394,
+     "windows": 395,
      "from": "1991-02-01",
-     "to": "2023-11-01",
-     "win_share": 0.401,
-     "median_diff": -0.0427,
-     "mean_diff": -0.0329,
+     "to": "2023-12-01",
+     "win_share": 0.4,
+     "median_diff": -0.043,
+     "mean_diff": -0.0332,
      "worst_diff": -0.4211,
      "best_diff": 0.3378,
      "avg_cash_left": 0.0,
-     "never_bought_share": 0.124
+     "never_bought_share": 0.127
     },
     "staffel_nur_ab_65": {
-     "windows": 394,
+     "windows": 395,
      "from": "1991-02-01",
-     "to": "2023-11-01",
-     "win_share": 0.297,
-     "median_diff": -0.1485,
-     "mean_diff": -0.0915,
+     "to": "2023-12-01",
+     "win_share": 0.296,
+     "median_diff": -0.1493,
+     "mean_diff": -0.092,
      "worst_diff": -0.6016,
      "best_diff": 1.6086,
      "avg_cash_left": 0.552,
-     "never_bought_share": 0.036
+     "never_bought_share": 0.035
     }
    },
    "5J": {
@@ -319,7 +319,7 @@
   {
    "series": "Nasdaq 100",
    "symbol": "^NDX",
-   "years": 36.8,
+   "years": 36.9,
    "3J": {
     "staffel": {
      "windows": 395,
@@ -427,10 +427,10 @@
    "instruments": 24,
    "drops": {
     "days_below": {
-     "5": 0.426,
+     "5": 0.427,
      "10": 0.241,
      "15": 0.142,
-     "20": 0.088,
+     "20": 0.089,
      "30": 0.035,
      "40": 0.018,
      "50": 0.008
@@ -442,46 +442,46 @@
      "label": "Bisher: −10/−15/−20/−25/−30 %",
      "3J_tagesgeld": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.383,
-      "median_diff": -0.069,
-      "mean_diff": -0.0637,
-      "p10_diff": -0.2668,
-      "p90_diff": 0.1703,
-      "inst_median_diff": -0.073,
-      "avg_cash_left": 0.345
+      "windows": 3507,
+      "win_share": 0.382,
+      "median_diff": -0.0699,
+      "mean_diff": -0.0643,
+      "p10_diff": -0.2669,
+      "p90_diff": 0.1701,
+      "inst_median_diff": -0.0731,
+      "avg_cash_left": 0.346
      },
      "3J_nach_12M": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.4,
-      "median_diff": -0.0416,
-      "mean_diff": -0.0295,
-      "p10_diff": -0.1842,
-      "p90_diff": 0.1631,
-      "inst_median_diff": -0.0426,
+      "windows": 3507,
+      "win_share": 0.399,
+      "median_diff": -0.0422,
+      "mean_diff": -0.0301,
+      "p10_diff": -0.1853,
+      "p90_diff": 0.1624,
+      "inst_median_diff": -0.0451,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 24,
-      "windows": 2913,
+      "windows": 2931,
       "win_share": 0.432,
       "median_diff": -0.0391,
-      "mean_diff": -0.0566,
+      "mean_diff": -0.0561,
       "p10_diff": -0.297,
-      "p90_diff": 0.1836,
+      "p90_diff": 0.184,
       "inst_median_diff": -0.0736,
-      "avg_cash_left": 0.137
+      "avg_cash_left": 0.138
      },
      "5J_nach_12M": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.403,
-      "median_diff": -0.0414,
-      "mean_diff": -0.0276,
-      "p10_diff": -0.1857,
-      "p90_diff": 0.172,
-      "inst_median_diff": -0.0356,
+      "windows": 2931,
+      "win_share": 0.407,
+      "median_diff": -0.0403,
+      "mean_diff": -0.0266,
+      "p10_diff": -0.1853,
+      "p90_diff": 0.1735,
+      "inst_median_diff": -0.0329,
       "avg_cash_left": 0.0
      }
     },
@@ -489,46 +489,46 @@
      "label": "ETF früh: −5/−10/−15/−20/−25 %, je 20 %",
      "3J_tagesgeld": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.424,
-      "median_diff": -0.0178,
-      "mean_diff": -0.0237,
-      "p10_diff": -0.1282,
-      "p90_diff": 0.0842,
+      "windows": 3507,
+      "win_share": 0.422,
+      "median_diff": -0.0183,
+      "mean_diff": -0.0242,
+      "p10_diff": -0.1292,
+      "p90_diff": 0.0841,
       "inst_median_diff": -0.0152,
       "avg_cash_left": 0.014
      },
      "3J_nach_12M": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.444,
-      "median_diff": -0.0131,
-      "mean_diff": -0.0182,
-      "p10_diff": -0.122,
+      "windows": 3507,
+      "win_share": 0.442,
+      "median_diff": -0.0136,
+      "mean_diff": -0.0188,
+      "p10_diff": -0.1228,
       "p90_diff": 0.0885,
-      "inst_median_diff": -0.0092,
+      "inst_median_diff": -0.0094,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.43,
-      "median_diff": -0.0151,
-      "mean_diff": -0.0221,
-      "p10_diff": -0.1304,
-      "p90_diff": 0.0864,
+      "windows": 2931,
+      "win_share": 0.433,
+      "median_diff": -0.0146,
+      "mean_diff": -0.0215,
+      "p10_diff": -0.1303,
+      "p90_diff": 0.0883,
       "inst_median_diff": -0.0179,
       "avg_cash_left": 0.0
      },
      "5J_nach_12M": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.444,
-      "median_diff": -0.014,
-      "mean_diff": -0.0186,
-      "p10_diff": -0.1228,
-      "p90_diff": 0.0886,
-      "inst_median_diff": -0.0107,
+      "windows": 2931,
+      "win_share": 0.447,
+      "median_diff": -0.0135,
+      "mean_diff": -0.018,
+      "p10_diff": -0.1227,
+      "p90_diff": 0.0899,
+      "inst_median_diff": -0.0114,
       "avg_cash_left": 0.0
      }
     },
@@ -536,45 +536,45 @@
      "label": "ETF: −10 % = 50 %, −15 % = 25 %, −20 % = 25 %",
      "3J_tagesgeld": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.492,
-      "median_diff": -0.0032,
-      "mean_diff": -0.0324,
-      "p10_diff": -0.1797,
-      "p90_diff": 0.0942,
-      "inst_median_diff": -0.0087,
+      "windows": 3507,
+      "win_share": 0.489,
+      "median_diff": -0.0038,
+      "mean_diff": -0.0329,
+      "p10_diff": -0.1801,
+      "p90_diff": 0.094,
+      "inst_median_diff": -0.0088,
       "avg_cash_left": 0.064
      },
      "3J_nach_12M": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.513,
+      "windows": 3507,
+      "win_share": 0.51,
       "median_diff": 0.0001,
-      "mean_diff": -0.021,
-      "p10_diff": -0.1553,
-      "p90_diff": 0.0972,
-      "inst_median_diff": -0.0018,
+      "mean_diff": -0.0217,
+      "p10_diff": -0.1577,
+      "p90_diff": 0.097,
+      "inst_median_diff": -0.0024,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.501,
+      "windows": 2931,
+      "win_share": 0.504,
       "median_diff": 0.0,
-      "mean_diff": -0.0287,
+      "mean_diff": -0.0282,
       "p10_diff": -0.1785,
-      "p90_diff": 0.0964,
+      "p90_diff": 0.0975,
       "inst_median_diff": -0.0014,
       "avg_cash_left": 0.008
      },
      "5J_nach_12M": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.508,
+      "windows": 2931,
+      "win_share": 0.51,
       "median_diff": 0.0001,
-      "mean_diff": -0.021,
-      "p10_diff": -0.1509,
-      "p90_diff": 0.0979,
+      "mean_diff": -0.0203,
+      "p10_diff": -0.1508,
+      "p90_diff": 0.1,
       "inst_median_diff": 0.0001,
       "avg_cash_left": 0.0
      }
@@ -583,45 +583,45 @@
      "label": "ETF: Hälfte sofort, Rest bei −5/−10/−15/−20 %",
      "3J_tagesgeld": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.487,
-      "median_diff": -0.0024,
-      "mean_diff": -0.0085,
-      "p10_diff": -0.0571,
+      "windows": 3507,
+      "win_share": 0.484,
+      "median_diff": -0.0029,
+      "mean_diff": -0.0088,
+      "p10_diff": -0.058,
       "p90_diff": 0.0383,
       "inst_median_diff": -0.0056,
       "avg_cash_left": 0.002
      },
      "3J_nach_12M": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.494,
-      "median_diff": -0.0011,
-      "mean_diff": -0.0074,
-      "p10_diff": -0.0542,
-      "p90_diff": 0.0388,
+      "windows": 3507,
+      "win_share": 0.491,
+      "median_diff": -0.0013,
+      "mean_diff": -0.0077,
+      "p10_diff": -0.0548,
+      "p90_diff": 0.0387,
       "inst_median_diff": -0.0018,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.487,
-      "median_diff": -0.0023,
-      "mean_diff": -0.0085,
-      "p10_diff": -0.0573,
-      "p90_diff": 0.0384,
+      "windows": 2931,
+      "win_share": 0.489,
+      "median_diff": -0.002,
+      "mean_diff": -0.0082,
+      "p10_diff": -0.057,
+      "p90_diff": 0.0396,
       "inst_median_diff": -0.0045,
       "avg_cash_left": 0.0
      },
      "5J_nach_12M": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.49,
-      "median_diff": -0.0017,
-      "mean_diff": -0.0079,
-      "p10_diff": -0.0546,
-      "p90_diff": 0.0387,
+      "windows": 2931,
+      "win_share": 0.492,
+      "median_diff": -0.0013,
+      "mean_diff": -0.0076,
+      "p10_diff": -0.0543,
+      "p90_diff": 0.04,
       "inst_median_diff": -0.0008,
       "avg_cash_left": 0.0
      }
@@ -630,46 +630,46 @@
      "label": "Schwankung: 0,5/0,75/1/1,25/1,5 × Volatilität",
      "3J_tagesgeld": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.316,
-      "median_diff": -0.0704,
-      "mean_diff": -0.0602,
-      "p10_diff": -0.249,
-      "p90_diff": 0.1193,
-      "inst_median_diff": -0.0653,
+      "windows": 3507,
+      "win_share": 0.315,
+      "median_diff": -0.0716,
+      "mean_diff": -0.0607,
+      "p10_diff": -0.2488,
+      "p90_diff": 0.1188,
+      "inst_median_diff": -0.0657,
       "avg_cash_left": 0.201
      },
      "3J_nach_12M": {
       "instruments": 24,
-      "windows": 3487,
-      "win_share": 0.373,
-      "median_diff": -0.0478,
-      "mean_diff": -0.0317,
-      "p10_diff": -0.1874,
-      "p90_diff": 0.1368,
-      "inst_median_diff": -0.051,
+      "windows": 3507,
+      "win_share": 0.371,
+      "median_diff": -0.0485,
+      "mean_diff": -0.0324,
+      "p10_diff": -0.1876,
+      "p90_diff": 0.1363,
+      "inst_median_diff": -0.0515,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.351,
-      "median_diff": -0.0583,
-      "mean_diff": -0.0553,
-      "p10_diff": -0.2696,
-      "p90_diff": 0.1338,
-      "inst_median_diff": -0.0405,
+      "windows": 2931,
+      "win_share": 0.352,
+      "median_diff": -0.0576,
+      "mean_diff": -0.0549,
+      "p10_diff": -0.2695,
+      "p90_diff": 0.1339,
+      "inst_median_diff": -0.0416,
       "avg_cash_left": 0.02
      },
      "5J_nach_12M": {
       "instruments": 24,
-      "windows": 2913,
-      "win_share": 0.379,
-      "median_diff": -0.0475,
-      "mean_diff": -0.0309,
-      "p10_diff": -0.191,
-      "p90_diff": 0.1413,
-      "inst_median_diff": -0.0448,
+      "windows": 2931,
+      "win_share": 0.382,
+      "median_diff": -0.0465,
+      "mean_diff": -0.0301,
+      "p10_diff": -0.1907,
+      "p90_diff": 0.142,
+      "inst_median_diff": -0.0423,
       "avg_cash_left": 0.0
      }
     }
@@ -681,7 +681,7 @@
     "days_below": {
      "5": 0.674,
      "10": 0.488,
-     "15": 0.357,
+     "15": 0.358,
      "20": 0.264,
      "30": 0.145,
      "40": 0.078,
@@ -694,45 +694,45 @@
      "label": "Bisher: −10/−15/−20/−25/−30 %",
      "3J_tagesgeld": {
       "instruments": 185,
-      "windows": 56735,
+      "windows": 56849,
       "win_share": 0.547,
       "median_diff": 0.0001,
       "mean_diff": -0.0361,
-      "p10_diff": -0.2908,
+      "p10_diff": -0.2909,
       "p90_diff": 0.182,
       "inst_median_diff": 0.0001,
-      "avg_cash_left": 0.082
+      "avg_cash_left": 0.081
      },
      "3J_nach_12M": {
       "instruments": 185,
-      "windows": 56735,
+      "windows": 56849,
       "win_share": 0.545,
       "median_diff": 0.0001,
       "mean_diff": -0.0234,
       "p10_diff": -0.2301,
-      "p90_diff": 0.1679,
+      "p90_diff": 0.1678,
       "inst_median_diff": 0.0001,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 180,
-      "windows": 52443,
+      "windows": 52449,
       "win_share": 0.539,
       "median_diff": 0.0001,
       "mean_diff": -0.0388,
-      "p10_diff": -0.2998,
+      "p10_diff": -0.2997,
       "p90_diff": 0.1836,
       "inst_median_diff": 0.0001,
       "avg_cash_left": 0.019
      },
      "5J_nach_12M": {
       "instruments": 180,
-      "windows": 52443,
+      "windows": 52449,
       "win_share": 0.538,
       "median_diff": 0.0001,
       "mean_diff": -0.0245,
       "p10_diff": -0.2331,
-      "p90_diff": 0.1696,
+      "p90_diff": 0.1695,
       "inst_median_diff": 0.0001,
       "avg_cash_left": 0.0
      }
@@ -741,7 +741,7 @@
      "label": "Aktie spät: −15/−25/−35/−45/−55 %",
      "3J_tagesgeld": {
       "instruments": 185,
-      "windows": 56735,
+      "windows": 56849,
       "win_share": 0.412,
       "median_diff": -0.083,
       "mean_diff": -0.0477,
@@ -752,29 +752,29 @@
      },
      "3J_nach_12M": {
       "instruments": 185,
-      "windows": 56735,
+      "windows": 56849,
       "win_share": 0.42,
       "median_diff": -0.046,
       "mean_diff": -0.0224,
       "p10_diff": -0.2918,
-      "p90_diff": 0.3018,
-      "inst_median_diff": -0.0398,
+      "p90_diff": 0.3017,
+      "inst_median_diff": -0.0402,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 180,
-      "windows": 52443,
+      "windows": 52449,
       "win_share": 0.413,
-      "median_diff": -0.0915,
-      "mean_diff": -0.0616,
+      "median_diff": -0.0917,
+      "mean_diff": -0.0617,
       "p10_diff": -0.486,
-      "p90_diff": 0.4268,
+      "p90_diff": 0.4266,
       "inst_median_diff": -0.0717,
       "avg_cash_left": 0.252
      },
      "5J_nach_12M": {
       "instruments": 180,
-      "windows": 52443,
+      "windows": 52449,
       "win_share": 0.418,
       "median_diff": -0.0481,
       "mean_diff": -0.0228,
@@ -788,41 +788,41 @@
      "label": "Schwankung: 0,5/0,75/1/1,25/1,5 × Volatilität",
      "3J_tagesgeld": {
       "instruments": 185,
-      "windows": 56735,
+      "windows": 56849,
       "win_share": 0.394,
       "median_diff": -0.0712,
-      "mean_diff": -0.0278,
+      "mean_diff": -0.0277,
       "p10_diff": -0.423,
-      "p90_diff": 0.3129,
+      "p90_diff": 0.313,
       "inst_median_diff": -0.071,
       "avg_cash_left": 0.269
      },
      "3J_nach_12M": {
       "instruments": 185,
-      "windows": 56735,
+      "windows": 56849,
       "win_share": 0.412,
-      "median_diff": -0.0475,
-      "mean_diff": -0.0169,
-      "p10_diff": -0.309,
-      "p90_diff": 0.2805,
+      "median_diff": -0.0474,
+      "mean_diff": -0.0168,
+      "p10_diff": -0.3088,
+      "p90_diff": 0.2804,
       "inst_median_diff": -0.0459,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 180,
-      "windows": 52443,
+      "windows": 52449,
       "win_share": 0.386,
       "median_diff": -0.0796,
       "mean_diff": -0.0435,
-      "p10_diff": -0.4431,
-      "p90_diff": 0.3093,
+      "p10_diff": -0.443,
+      "p90_diff": 0.3092,
       "inst_median_diff": -0.0719,
       "avg_cash_left": 0.076
      },
      "5J_nach_12M": {
       "instruments": 180,
-      "windows": 52443,
-      "win_share": 0.41,
+      "windows": 52449,
+      "win_share": 0.411,
       "median_diff": -0.049,
       "mean_diff": -0.0167,
       "p10_diff": -0.3108,
@@ -835,40 +835,40 @@
      "label": "Schwankung tief: 0,75/1/1,5/2/2,5 × Volatilität",
      "3J_tagesgeld": {
       "instruments": 185,
-      "windows": 56735,
+      "windows": 56849,
       "win_share": 0.325,
-      "median_diff": -0.1577,
-      "mean_diff": -0.05,
+      "median_diff": -0.1575,
+      "mean_diff": -0.0498,
       "p10_diff": -0.5256,
-      "p90_diff": 0.4076,
-      "inst_median_diff": -0.157,
+      "p90_diff": 0.4077,
+      "inst_median_diff": -0.1567,
       "avg_cash_left": 0.718
      },
      "3J_nach_12M": {
       "instruments": 185,
-      "windows": 56735,
+      "windows": 56849,
       "win_share": 0.373,
       "median_diff": -0.0758,
-      "mean_diff": -0.0161,
-      "p10_diff": -0.3431,
+      "mean_diff": -0.016,
+      "p10_diff": -0.3429,
       "p90_diff": 0.3414,
-      "inst_median_diff": -0.0742,
+      "inst_median_diff": -0.0735,
       "avg_cash_left": 0.0
      },
      "5J_tagesgeld": {
       "instruments": 180,
-      "windows": 52443,
+      "windows": 52449,
       "win_share": 0.292,
       "median_diff": -0.2047,
       "mean_diff": -0.0962,
       "p10_diff": -0.5941,
-      "p90_diff": 0.3811,
+      "p90_diff": 0.3812,
       "inst_median_diff": -0.1947,
       "avg_cash_left": 0.56
      },
      "5J_nach_12M": {
       "instruments": 180,
-      "windows": 52443,
+      "windows": 52449,
       "win_share": 0.372,
       "median_diff": -0.0769,
       "mean_diff": -0.0154,
@@ -883,87 +883,87 @@
  },
  "plans": {
   "from": "2010-05-19",
-  "to": "2026-11-11",
-  "years": 16.6,
+  "to": "2026-12-01",
+  "years": 16.7,
   "mixes": {
    "welt": {
     "label": "100 % Welt",
     "index": {
-     "cagr": 0.121,
+     "cagr": 0.1201,
      "max_dd": 0.3363,
      "days_over30": 0.0,
      "worst_12m": -0.1848,
      "best_12m": 0.6027,
-     "vol": 0.1535
+     "vol": 0.1541
     },
     "5J": {
      "sofort": {
       "label": "Reserve sofort anlegen",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 11504,
-      "p10": 10379,
+      "median": 11519,
+      "p10": 10381,
       "worst": 8146,
       "best": 13202,
       "loss_share": 0.008,
       "dd_median": 0.2,
-      "dd_over30": 0.397,
+      "dd_over30": 0.394,
       "cash_left": 0,
       "never_used": 0.0
      },
      "deine": {
       "label": "Deine Pyramide: −10/−15/−20/−25/−30 % → 100/150/200/250/300 €",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 11193,
-      "p10": 10315,
+      "median": 11197,
+      "p10": 10316,
       "worst": 8254,
       "best": 13339,
       "loss_share": 0.0,
       "dd_median": 0.176,
-      "dd_over30": 0.095,
-      "cash_left": 346,
+      "dd_over30": 0.094,
+      "cash_left": 348,
       "never_used": 0.0,
-      "vs_sofort_win": 0.365,
-      "vs_sofort_median_eur": -258
+      "vs_sofort_win": 0.362,
+      "vs_sofort_median_eur": -262
      },
      "zehn_50": {
       "label": "−10 % → 500 €, −15 % → 250 €, −20 % → 250 €",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 11353,
-      "p10": 10419,
+      "median": 11391,
+      "p10": 10422,
       "worst": 8310,
       "best": 13085,
       "loss_share": 0.0,
-      "dd_median": 0.195,
-      "dd_over30": 0.325,
+      "dd_median": 0.194,
+      "dd_over30": 0.323,
       "cash_left": 28,
       "never_used": 0.0,
-      "vs_sofort_win": 0.381,
-      "vs_sofort_median_eur": -83
+      "vs_sofort_win": 0.386,
+      "vs_sofort_median_eur": -82
      },
      "haelfte": {
       "label": "500 € sofort, Rest bei −5/−10/−15/−20 % je 125 €",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 11432,
-      "p10": 10397,
+      "median": 11465,
+      "p10": 10398,
       "worst": 8216,
       "best": 13153,
       "loss_share": 0.0,
-      "dd_median": 0.198,
-      "dd_over30": 0.357,
+      "dd_median": 0.197,
+      "dd_over30": 0.354,
       "cash_left": 13,
       "never_used": 0.0,
-      "vs_sofort_win": 0.397,
-      "vs_sofort_median_eur": -25
+      "vs_sofort_win": 0.402,
+      "vs_sofort_median_eur": -21
      },
      "nie": {
       "label": "Reserve nie anlegen (bleibt auf Tagesgeld)",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 10801,
+      "median": 10802,
       "p10": 9978,
       "worst": 8167,
       "best": 12361,
@@ -973,7 +973,7 @@
       "cash_left": 1104,
       "never_used": 1.0,
       "vs_sofort_win": 0.008,
-      "vs_sofort_median_eur": -665
+      "vs_sofort_median_eur": -664
      }
     },
     "10J": {
@@ -1060,43 +1060,43 @@
    "welt_sp": {
     "label": "70 % Welt, 30 % S&P 500",
     "index": {
-     "cagr": 0.1257,
+     "cagr": 0.1248,
      "max_dd": 0.3367,
      "days_over30": 0.0,
      "worst_12m": -0.1765,
      "best_12m": 0.6061,
-     "vol": 0.1534
+     "vol": 0.1541
     },
     "5J": {
      "sofort": {
       "label": "Reserve sofort anlegen",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 11758,
-      "p10": 10608,
+      "median": 11760,
+      "p10": 10610,
       "worst": 8392,
       "best": 13575,
       "loss_share": 0.0,
-      "dd_median": 0.206,
-      "dd_over30": 0.397,
+      "dd_median": 0.205,
+      "dd_over30": 0.394,
       "cash_left": 0,
       "never_used": 0.0
      },
      "deine": {
       "label": "Deine Pyramide: −10/−15/−20/−25/−30 % → 100/150/200/250/300 €",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 11333,
-      "p10": 10549,
+      "median": 11342,
+      "p10": 10552,
       "worst": 8466,
       "best": 13626,
       "loss_share": 0.0,
       "dd_median": 0.181,
-      "dd_over30": 0.111,
-      "cash_left": 346,
+      "dd_over30": 0.11,
+      "cash_left": 348,
       "never_used": 0.0,
-      "vs_sofort_win": 0.317,
-      "vs_sofort_median_eur": -308
+      "vs_sofort_win": 0.315,
+      "vs_sofort_median_eur": -302
      }
     },
     "10J": {
@@ -1135,43 +1135,43 @@
    "welt_ndx": {
     "label": "70 % Welt, 30 % Nasdaq 100",
     "index": {
-     "cagr": 0.1421,
+     "cagr": 0.141,
      "max_dd": 0.3211,
      "days_over30": 0.0,
      "worst_12m": -0.1848,
      "best_12m": 0.6386,
-     "vol": 0.1603
+     "vol": 0.1612
     },
     "5J": {
      "sofort": {
       "label": "Reserve sofort anlegen",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 12249,
-      "p10": 11216,
+      "median": 12268,
+      "p10": 11217,
       "worst": 9119,
       "best": 14942,
       "loss_share": 0.0,
       "dd_median": 0.217,
-      "dd_over30": 0.286,
+      "dd_over30": 0.283,
       "cash_left": 0,
       "never_used": 0.0
      },
      "deine": {
       "label": "Deine Pyramide: −10/−15/−20/−25/−30 % → 100/150/200/250/300 €",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 11770,
-      "p10": 10973,
+      "median": 11773,
+      "p10": 10976,
       "worst": 9123,
       "best": 14614,
       "loss_share": 0.0,
       "dd_median": 0.189,
       "dd_over30": 0.0,
-      "cash_left": 346,
+      "cash_left": 348,
       "never_used": 0.0,
-      "vs_sofort_win": 0.198,
-      "vs_sofort_median_eur": -393
+      "vs_sofort_win": 0.197,
+      "vs_sofort_median_eur": -391
      }
     },
     "10J": {
@@ -1210,43 +1210,43 @@
    "sp": {
     "label": "100 % S&P 500",
     "index": {
-     "cagr": 0.1332,
+     "cagr": 0.1323,
      "max_dd": 0.3378,
      "days_over30": 0.002,
      "worst_12m": -0.2665,
      "best_12m": 0.6135,
-     "vol": 0.1701
+     "vol": 0.1708
     },
     "5J": {
      "sofort": {
       "label": "Reserve sofort anlegen",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 12342,
-      "p10": 11259,
+      "median": 12344,
+      "p10": 11265,
       "worst": 8965,
       "best": 14444,
       "loss_share": 0.0,
       "dd_median": 0.217,
-      "dd_over30": 0.397,
+      "dd_over30": 0.394,
       "cash_left": 0,
       "never_used": 0.0
      },
      "deine": {
       "label": "Deine Pyramide: −10/−15/−20/−25/−30 % → 100/150/200/250/300 €",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 11714,
-      "p10": 10950,
+      "median": 11724,
+      "p10": 10953,
       "worst": 8868,
       "best": 14295,
       "loss_share": 0.0,
-      "dd_median": 0.192,
-      "dd_over30": 0.135,
-      "cash_left": 398,
+      "dd_median": 0.191,
+      "dd_over30": 0.134,
+      "cash_left": 399,
       "never_used": 0.0,
-      "vs_sofort_win": 0.19,
-      "vs_sofort_median_eur": -392
+      "vs_sofort_win": 0.189,
+      "vs_sofort_median_eur": -386
      }
     },
     "10J": {
@@ -1285,20 +1285,20 @@
    "ndx": {
     "label": "100 % Nasdaq 100",
     "index": {
-     "cagr": 0.189,
+     "cagr": 0.1873,
      "max_dd": 0.3142,
      "days_over30": 0.002,
      "worst_12m": -0.2911,
      "best_12m": 0.7142,
-     "vol": 0.1933
+     "vol": 0.195
     },
     "5J": {
      "sofort": {
       "label": "Reserve sofort anlegen",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 14110,
-      "p10": 12600,
+      "median": 14108,
+      "p10": 12601,
       "worst": 10778,
       "best": 18999,
       "loss_share": 0.0,
@@ -1309,19 +1309,19 @@
      },
      "deine": {
       "label": "Deine Pyramide: −10/−15/−20/−25/−30 % → 100/150/200/250/300 €",
-      "windows": 126,
+      "windows": 127,
       "paid": 8200,
-      "median": 13202,
-      "p10": 11991,
+      "median": 13194,
+      "p10": 12001,
       "worst": 10190,
       "best": 17642,
       "loss_share": 0.0,
-      "dd_median": 0.207,
+      "dd_median": 0.208,
       "dd_over30": 0.0,
-      "cash_left": 454,
+      "cash_left": 453,
       "never_used": 0.0,
-      "vs_sofort_win": 0.0,
-      "vs_sofort_median_eur": -681
+      "vs_sofort_win": 0.008,
+      "vs_sofort_median_eur": -680
      }
     },
     "10J": {
@@ -1363,211 +1363,211 @@
  "score": {
   "months": [
    "2012-01",
-   "2026-11"
+   "2026-12"
   ],
   "instruments": 218,
   "etf": {
    "interessant": {
-    "n": 2747,
+    "n": 2765,
     "3M": {
-     "mean": 0.026,
-     "median": 0.0288,
-     "pos_share": 0.692,
-     "n": 2658
+     "mean": 0.0255,
+     "median": 0.0282,
+     "pos_share": 0.687,
+     "n": 2680
     },
     "6M": {
-     "mean": 0.0559,
-     "median": 0.0579,
-     "pos_share": 0.735,
-     "n": 2584
+     "mean": 0.055,
+     "median": 0.0563,
+     "pos_share": 0.734,
+     "n": 2611
     },
     "12M": {
-     "mean": 0.1082,
-     "median": 0.0951,
+     "mean": 0.108,
+     "median": 0.0958,
      "pos_share": 0.767,
-     "n": 2437
+     "n": 2463
     },
-    "dd12_mean": 0.1547,
+    "dd12_mean": 0.1545,
     "dd12_over30": 0.106
    },
    "neutral": {
-    "n": 1410,
+    "n": 1418,
     "3M": {
-     "mean": 0.0396,
-     "median": 0.0251,
-     "pos_share": 0.635,
-     "n": 1385
+     "mean": 0.0388,
+     "median": 0.0249,
+     "pos_share": 0.632,
+     "n": 1392
     },
     "6M": {
-     "mean": 0.0737,
-     "median": 0.0489,
-     "pos_share": 0.684,
-     "n": 1372
+     "mean": 0.0733,
+     "median": 0.0487,
+     "pos_share": 0.683,
+     "n": 1374
     },
     "12M": {
-     "mean": 0.1529,
+     "mean": 0.1528,
      "median": 0.1194,
-     "pos_share": 0.746,
-     "n": 1348
+     "pos_share": 0.745,
+     "n": 1350
     },
-    "dd12_mean": 0.1495,
+    "dd12_mean": 0.1499,
     "dd12_over30": 0.11
    },
    "vorsicht": {
-    "n": 424,
+    "n": 428,
     "3M": {
-     "mean": -0.0239,
-     "median": -0.0178,
-     "pos_share": 0.471,
-     "n": 418
+     "mean": -0.0234,
+     "median": -0.0169,
+     "pos_share": 0.473,
+     "n": 419
     },
     "6M": {
-     "mean": -0.0409,
-     "median": 0.0002,
-     "pos_share": 0.501,
-     "n": 415
+     "mean": -0.0402,
+     "median": 0.0008,
+     "pos_share": 0.502,
+     "n": 416
     },
     "12M": {
-     "mean": -0.0039,
-     "median": 0.0012,
-     "pos_share": 0.502,
-     "n": 408
+     "mean": -0.0048,
+     "median": 0.001,
+     "pos_share": 0.501,
+     "n": 409
     },
-    "dd12_mean": 0.3717,
-    "dd12_over30": 0.554
+    "dd12_mean": 0.3723,
+    "dd12_over30": 0.555
    },
    "alle": {
-    "n": 4581,
+    "n": 4611,
     "3M": {
-     "mean": 0.0255,
-     "median": 0.0264,
-     "pos_share": 0.654,
-     "n": 4461
+     "mean": 0.025,
+     "median": 0.026,
+     "pos_share": 0.65,
+     "n": 4491
     },
     "6M": {
-     "mean": 0.0523,
-     "median": 0.0523,
-     "pos_share": 0.697,
-     "n": 4371
+     "mean": 0.0517,
+     "median": 0.0513,
+     "pos_share": 0.696,
+     "n": 4401
     },
     "12M": {
-     "mean": 0.1116,
+     "mean": 0.1114,
      "median": 0.0997,
-     "pos_share": 0.735,
-     "n": 4193
+     "pos_share": 0.734,
+     "n": 4222
     },
     "dd12_mean": 0.1741,
     "dd12_over30": 0.151
    },
    "top_vs_all_12M": {
-    "months": 158,
-    "mean": -0.0037,
-    "better_share": 0.69
+    "months": 159,
+    "mean": -0.0036,
+    "better_share": 0.692
    }
   },
   "aktie": {
    "interessant": {
-    "n": 13381,
+    "n": 13443,
     "3M": {
-     "mean": 0.0352,
-     "median": 0.0329,
-     "pos_share": 0.62,
-     "n": 13114
+     "mean": 0.0349,
+     "median": 0.0326,
+     "pos_share": 0.619,
+     "n": 13191
     },
     "6M": {
-     "mean": 0.0757,
-     "median": 0.0662,
-     "pos_share": 0.672,
-     "n": 12923
+     "mean": 0.0754,
+     "median": 0.0661,
+     "pos_share": 0.671,
+     "n": 12984
     },
     "12M": {
-     "mean": 0.1531,
+     "mean": 0.1529,
      "median": 0.1251,
      "pos_share": 0.719,
-     "n": 12532
+     "n": 12600
     },
-    "dd12_mean": 0.2157,
-    "dd12_over30": 0.189
+    "dd12_mean": 0.216,
+    "dd12_over30": 0.19
    },
    "neutral": {
-    "n": 11019,
+    "n": 11071,
     "3M": {
-     "mean": 0.0498,
-     "median": 0.041,
-     "pos_share": 0.624,
-     "n": 10738
+     "mean": 0.0495,
+     "median": 0.0408,
+     "pos_share": 0.623,
+     "n": 10798
     },
     "6M": {
-     "mean": 0.0959,
-     "median": 0.0729,
-     "pos_share": 0.655,
-     "n": 10537
+     "mean": 0.0954,
+     "median": 0.0728,
+     "pos_share": 0.654,
+     "n": 10609
     },
     "12M": {
-     "mean": 0.1888,
-     "median": 0.1322,
+     "mean": 0.1881,
+     "median": 0.1319,
      "pos_share": 0.683,
-     "n": 10097
+     "n": 10171
     },
-    "dd12_mean": 0.253,
-    "dd12_over30": 0.296
+    "dd12_mean": 0.2535,
+    "dd12_over30": 0.297
    },
    "vorsicht": {
-    "n": 6230,
+    "n": 6304,
     "3M": {
-     "mean": 0.044,
-     "median": 0.0303,
-     "pos_share": 0.563,
-     "n": 6026
+     "mean": 0.0427,
+     "median": 0.0297,
+     "pos_share": 0.561,
+     "n": 6077
     },
     "6M": {
-     "mean": 0.101,
-     "median": 0.0691,
-     "pos_share": 0.604,
-     "n": 5854
+     "mean": 0.0992,
+     "median": 0.0676,
+     "pos_share": 0.602,
+     "n": 5909
     },
     "12M": {
-     "mean": 0.2672,
-     "median": 0.173,
-     "pos_share": 0.678,
-     "n": 5557
+     "mean": 0.265,
+     "median": 0.1704,
+     "pos_share": 0.676,
+     "n": 5602
     },
-    "dd12_mean": 0.3062,
-    "dd12_over30": 0.435
+    "dd12_mean": 0.3066,
+    "dd12_over30": 0.436
    },
    "alle": {
-    "n": 30630,
+    "n": 30818,
     "3M": {
-     "mean": 0.0423,
-     "median": 0.0351,
-     "pos_share": 0.61,
-     "n": 29878
+     "mean": 0.0417,
+     "median": 0.0347,
+     "pos_share": 0.608,
+     "n": 30066
     },
     "6M": {
-     "mean": 0.088,
-     "median": 0.0689,
-     "pos_share": 0.652,
-     "n": 29314
+     "mean": 0.0874,
+     "median": 0.0685,
+     "pos_share": 0.651,
+     "n": 29502
     },
     "12M": {
-     "mean": 0.1884,
-     "median": 0.1339,
+     "mean": 0.1876,
+     "median": 0.1338,
      "pos_share": 0.698,
-     "n": 28186
+     "n": 28373
     },
-    "dd12_mean": 0.2469,
-    "dd12_over30": 0.276
+    "dd12_mean": 0.2473,
+    "dd12_over30": 0.277
    },
    "top_vs_all_12M": {
-    "months": 166,
-    "mean": -0.0265,
-    "better_share": 0.404
+    "months": 167,
+    "mean": -0.0262,
+    "better_share": 0.407
    }
   },
   "benchmark_12M": {
    "name": "MSCI World (EUNL)",
-   "mean": 0.1314,
-   "median": 0.1261
+   "mean": 0.1316,
+   "median": 0.1262
   }
  },
  "limits": [
