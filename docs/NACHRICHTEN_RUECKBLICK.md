@@ -1,6 +1,6 @@
 # Nachrichten-Rückblick
 
-Tageswerte aus GDELT 1.0 von 2013-04-01 bis 2026-12-07 (4975 Tage). Signal = 20-Tage-Mittel im Vergleich zum Jahr davor; Q5 = die 20 % der Monate mit der schlechtesten Nachrichtenlage, Q1 = die besten. „Korrelation“ > 0 hieße: schlechtere Lage → höhere Rendite danach.
+Tageswerte aus GDELT 1.0 von 2013-04-01 bis 2026-12-08 (4976 Tage). Signal = 20-Tage-Mittel im Vergleich zum Jahr davor; Q5 = die 20 % der Monate mit der schlechtesten Nachrichtenlage, Q1 = die besten. „Korrelation“ > 0 hieße: schlechtere Lage → höhere Rendite danach.
 
 ## S&P 500
 
@@ -28,7 +28,7 @@ Alle Monate: Ø 1 Monat +1,1 %, 3 Monate +3,2 %, 12 Monate +12,7 %, Ø größter
 | Tonfall USA | 157 | +4,3 % | +2,7 % | +18,7 % | +9,4 % | −3,9 % | −4,7 % | -0,074 |
 | Tonfall Europa | 157 | +3,0 % | +2,6 % | +12,6 % | +10,8 % | −4,4 % | −4,8 % | -0,054 |
 | Tonfall China | 157 | +5,2 % | +1,5 % | +15,2 % | +9,6 % | −2,4 % | −5,6 % | -0,147 |
-| Gegenprobe: Kursverlauf 20 Tage | 196 | +3,5 % | +3,2 % | +10,8 % | +11,4 % | −3,0 % | −5,2 % | 0,044 |
+| Gegenprobe: Kursverlauf 20 Tage | 196 | +3,5 % | +3,5 % | +10,8 % | +11,9 % | −3,0 % | −5,1 % | 0,044 |
 
 Nur Monate, in denen der Kurs vorher NICHT stark gefallen war: nach schlechtem Tonfall (20 Monate) 3 Monate +0,7 %, Rückgang −6,4 %; nach gutem Tonfall (19 Monate) +3,6 %, Rückgang −2,9 %
 
