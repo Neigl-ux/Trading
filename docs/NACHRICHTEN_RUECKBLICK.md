@@ -1,6 +1,6 @@
 # Nachrichten-Rückblick
 
-Tageswerte aus GDELT 1.0 von 2013-04-01 bis 2026-12-14 (4982 Tage). Signal = 20-Tage-Mittel im Vergleich zum Jahr davor; Q5 = die 20 % der Monate mit der schlechtesten Nachrichtenlage, Q1 = die besten. „Korrelation“ > 0 hieße: schlechtere Lage → höhere Rendite danach.
+Tageswerte aus GDELT 1.0 von 2013-04-01 bis 2026-12-15 (4983 Tage). Signal = 20-Tage-Mittel im Vergleich zum Jahr davor; Q5 = die 20 % der Monate mit der schlechtesten Nachrichtenlage, Q1 = die besten. „Korrelation“ > 0 hieße: schlechtere Lage → höhere Rendite danach.
 
 ## S&P 500
 
@@ -26,7 +26,7 @@ Alle Monate: Ø 1 Monat +1,1 %, 3 Monate +3,2 %, 12 Monate +12,7 %, Ø größter
 | Tonfall weltweit | 157 | +4,2 % | +1,1 % | +16,3 % | +8,6 % | −2,7 % | −5,9 % | -0,045 |
 | Konfliktanteil weltweit | 157 | +2,3 % | +3,5 % | +12,1 % | +12,0 % | −4,8 % | −4,8 % | 0,111 |
 | Tonfall USA | 157 | +4,3 % | +2,7 % | +18,7 % | +9,4 % | −3,9 % | −4,7 % | -0,074 |
-| Tonfall Europa | 157 | +3,0 % | +2,6 % | +12,6 % | +10,8 % | −4,4 % | −4,8 % | -0,054 |
+| Tonfall Europa | 157 | +3,8 % | +2,6 % | +12,9 % | +10,8 % | −3,6 % | −4,8 % | -0,054 |
 | Tonfall China | 157 | +5,2 % | +1,0 % | +15,2 % | +8,4 % | −2,4 % | −5,7 % | -0,147 |
 | Gegenprobe: Kursverlauf 20 Tage | 196 | +3,5 % | +3,5 % | +10,8 % | +11,9 % | −3,0 % | −5,1 % | 0,044 |
 
@@ -41,7 +41,7 @@ Alle Monate: Ø 1 Monat +0,9 %, 3 Monate +2,6 %, 12 Monate +10,7 %, Ø größter
 | Tonfall weltweit | 157 | +5,2 % | −1,1 % | +13,8 % | +3,2 % | −3,9 % | −7,7 % | -0,095 |
 | Konfliktanteil weltweit | 157 | +3,7 % | +1,3 % | +9,1 % | +7,9 % | −5,9 % | −6,5 % | -0,112 |
 | Tonfall USA | 157 | +4,8 % | +0,4 % | +17,6 % | +4,0 % | −5,2 % | −6,2 % | -0,132 |
-| Tonfall Europa | 157 | +1,8 % | +1,0 % | +10,8 % | +6,6 % | −6,3 % | −6,7 % | -0,094 |
+| Tonfall Europa | 157 | +2,7 % | +1,0 % | +11,0 % | +6,6 % | −5,3 % | −6,7 % | -0,094 |
 | Tonfall China | 157 | +4,3 % | −0,6 % | +8,6 % | +4,2 % | −3,5 % | −7,8 % | -0,179 |
 | Gegenprobe: Kursverlauf 20 Tage | 457 | +2,9 % | +2,6 % | +9,5 % | +6,8 % | −5,7 % | −7,9 % | -0,005 |
 
