@@ -1,6 +1,6 @@
 # Nachrichten-Rückblick
 
-Tageswerte aus GDELT 1.0 von 2013-04-01 bis 2026-12-16 (4984 Tage). Signal = 20-Tage-Mittel im Vergleich zum Jahr davor; Q5 = die 20 % der Monate mit der schlechtesten Nachrichtenlage, Q1 = die besten. „Korrelation“ > 0 hieße: schlechtere Lage → höhere Rendite danach.
+Tageswerte aus GDELT 1.0 von 2013-04-01 bis 2026-12-17 (4985 Tage). Signal = 20-Tage-Mittel im Vergleich zum Jahr davor; Q5 = die 20 % der Monate mit der schlechtesten Nachrichtenlage, Q1 = die besten. „Korrelation“ > 0 hieße: schlechtere Lage → höhere Rendite danach.
 
 ## S&P 500
 
@@ -28,9 +28,9 @@ Alle Monate: Ø 1 Monat +1,1 %, 3 Monate +3,2 %, 12 Monate +12,7 %, Ø größter
 | Tonfall USA | 157 | +4,3 % | +2,7 % | +18,7 % | +9,4 % | −3,9 % | −4,7 % | -0,074 |
 | Tonfall Europa | 157 | +3,8 % | +2,6 % | +12,9 % | +10,8 % | −3,6 % | −4,8 % | -0,054 |
 | Tonfall China | 157 | +5,2 % | +1,0 % | +15,2 % | +8,4 % | −2,4 % | −5,7 % | -0,147 |
-| Gegenprobe: Kursverlauf 20 Tage | 196 | +3,5 % | +3,2 % | +10,8 % | +11,4 % | −3,0 % | −5,2 % | 0,044 |
+| Gegenprobe: Kursverlauf 20 Tage | 196 | +3,5 % | +3,2 % | +11,1 % | +11,4 % | −2,9 % | −5,2 % | 0,044 |
 
-Nur Monate, in denen der Kurs vorher NICHT stark gefallen war: nach schlechtem Tonfall (20 Monate) 3 Monate +0,7 %, Rückgang −6,4 %; nach gutem Tonfall (19 Monate) +3,6 %, Rückgang −2,9 %
+Nur Monate, in denen der Kurs vorher NICHT stark gefallen war: nach schlechtem Tonfall (20 Monate) 3 Monate +0,7 %, Rückgang −6,4 %; nach gutem Tonfall (20 Monate) +3,6 %, Rückgang −2,9 %
 
 ## DAX
 
@@ -45,7 +45,7 @@ Alle Monate: Ø 1 Monat +0,9 %, 3 Monate +2,6 %, 12 Monate +10,7 %, Ø größter
 | Tonfall China | 157 | +4,3 % | −0,6 % | +8,6 % | +4,2 % | −3,5 % | −7,8 % | -0,179 |
 | Gegenprobe: Kursverlauf 20 Tage | 457 | +2,9 % | +2,6 % | +9,5 % | +6,8 % | −5,7 % | −7,9 % | -0,005 |
 
-Nur Monate, in denen der Kurs vorher NICHT stark gefallen war: nach schlechtem Tonfall (15 Monate) 3 Monate +0,4 %, Rückgang −5,9 %; nach gutem Tonfall (19 Monate) +4,5 %, Rückgang −4,4 %
+Nur Monate, in denen der Kurs vorher NICHT stark gefallen war: nach schlechtem Tonfall (15 Monate) 3 Monate +0,4 %, Rückgang −5,9 %; nach gutem Tonfall (20 Monate) +4,5 %, Rückgang −4,4 %
 
 ## Grenzen
 
