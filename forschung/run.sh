@@ -1,1 +1,1 @@
-python forschung/kompass.py entwickeln
+python forschung/pruefung.py
