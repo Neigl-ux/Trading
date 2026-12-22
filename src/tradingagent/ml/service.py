@@ -350,6 +350,15 @@ def earnings_job(inputs: tuple | None = None) -> dict[str, Any]:
     return out
 
 
+def kompass_job(inputs: tuple | None = None) -> dict[str, Any]:
+    """Eigene ETF-Strategie „Kompass“: Rückblick und Vorwärtstest (eingefrorene Regeln)."""
+    from .kompass import run
+
+    out = run((inputs or load_inputs())[1])
+    write_output("ki_kompass.json", out)
+    return out
+
+
 # ---------------------------------------------------------------- Dauerdienst
 def worker() -> None:
     """Plant die Arbeit selbst. Reihenfolge der Dringlichkeit:
@@ -377,6 +386,7 @@ def worker() -> None:
                 inputs = load_inputs()
                 earnings_job(inputs)
                 predict(inputs)
+                kompass_job(inputs)
                 state["prognose_tag"] = today
             elif now.hour >= 7 and state.get("quartale_tag") != today:
                 job = "quartale"
@@ -387,6 +397,7 @@ def worker() -> None:
                 inputs = load_inputs()
                 train(1, inputs)
                 predict(inputs)
+                kompass_job(inputs)
                 state.update({"training": now.isoformat(), "stufen_erledigt": [1], "fehlversuche": {}})
             elif len(state.get("stufen_erledigt", [])) < len(LEVELS):
                 level = next(lv for lv in LEVELS if lv not in state.get("stufen_erledigt", []))
@@ -449,6 +460,7 @@ def main(argv: list[str] | None = None) -> int:
         inputs = load_inputs()
         r = train(1, inputs)
         predict(inputs)
+        kompass_job(inputs)
         earnings_job(inputs)
         print(markdown(r))
     return 0

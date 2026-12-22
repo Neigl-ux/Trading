@@ -108,7 +108,7 @@ def walk_forward(data: pd.DataFrame, cfg: dict, *, level: int = 1, kinds: tuple[
             t0 = time.time()
             m = train_one(k, data, fit, cal, cfg, level)
             p = m.predict(X_test)
-            part = data.loc[test, ["date", "sym", "y", "fwd"]].copy()
+            part = data.loc[test, ["date", "sym", "y", "fwd", "atr_pct"]].copy()
             part["kind"], part["p"] = k, p
             preds.append(part)
             met = forecast_metrics(p, y_test, m.base_rate)
@@ -132,6 +132,7 @@ def walk_forward(data: pd.DataFrame, cfg: dict, *, level: int = 1, kinds: tuple[
         hi = sel[sel["p"] >= lo]
         met["kaufbereich"] = {"ab": lo, "n": int(len(hi)), "prognose": float(hi["p"].mean()) if len(hi) else None,
                               "eingetreten": float(hi["y"].mean()) if len(hi) else None}
+        met["schwankung"] = _volatility_test(sel)
         overall[k] = met
     return {"jahre": [y for y in years if any(x["jahr"] == y for x in per_year[kinds[0]])],
             "je_jahr": per_year, "gesamt": overall, "einstellungen": chosen, "prognosen": allp}
@@ -209,6 +210,7 @@ def admission(kind: str, forecast: dict[str, Any], trading: dict[str, Any], msci
          (forecast.get("anteil_jahre_brier_skill_positiv") or 0) >= z["min_anteil_jahre_brier_skill"]),
         ("Kalibrierung (ECE)", forecast.get("ece"), f"≤ {z['max_ece']}", (forecast.get("ece") if forecast.get("ece") is not None else 1) <= z["max_ece"]),
         _buy_zone_check(forecast.get("kaufbereich") or {}, z),
+        _direction_check(forecast, z),
         ("Rendite nach Kosten über MSCI World", trading.get("cagr"), f"> {msci_cagr:.3f}" if msci_cagr is not None else "MSCI fehlt",
          msci_cagr is not None and trading.get("cagr", -1) > msci_cagr if z["besser_als_msci"] else True),
         ("Besser als Zufall (beste 10 %)", trading.get("cagr"), f"> {random_p90:.3f}" if random_p90 is not None else "Zufall fehlt",
@@ -220,6 +222,23 @@ def admission(kind: str, forecast: dict[str, Any], trading: dict[str, Any], msci
             for n, v, g, ok in checks]
     passed = all(r["ok"] for r in rows)
     return {"modell": kind, "status": "Für Phase 7 zugelassen" if passed else "Nicht freigegeben", "zugelassen": passed, "pruefungen": rows}
+
+
+def _volatility_test(sel: pd.DataFrame) -> dict[str, Any]:
+    """Sagt das Modell die Richtung voraus oder nur, dass sich ein Wert stark bewegt?
+    Vergleich mit der bloßen Schwankungsbreite (ATR %) und mit Rückgängen gleicher Größe."""
+    up = sel["y"] == 1
+    move = sel.loc[up, "fwd"].min() if up.any() else None
+    down = sel["fwd"] <= -move if move is not None else up
+    auc = lambda y, x: float(roc_auc_score(y, x)) if 0 < y.sum() < len(y) else None  # noqa: E731
+    return {"auc_nur_atr": auc(up, sel["atr_pct"]), "auc_rueckgang": auc(down, sel["p"])}
+
+
+def _direction_check(forecast: dict[str, Any], z: dict) -> tuple:
+    a, b = forecast.get("auc"), (forecast.get("schwankung") or {}).get("auc_nur_atr")
+    lead = a - b if a is not None and b is not None else None
+    need = z["min_vorsprung_schwankung"]
+    return ("Mehr als bloße Schwankung", lead, f"AUC mindestens {need} über der reinen Schwankungsbreite", lead is not None and lead >= need)
 
 
 def _buy_zone_check(kb: dict[str, Any], z: dict) -> tuple:

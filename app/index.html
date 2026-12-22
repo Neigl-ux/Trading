@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=42">
   <script src="vendor/lightweight-charts.standalone.production.js" defer></script>
-  <script type="module" src="app.js?v=41"></script>
+  <script type="module" src="app.js?v=42"></script>
 </head>
 <body>
   <!-- Entsperren -->
@@ -334,6 +334,25 @@
         <article class="card ki-card">
           <header class="card-head"><h3>Modellzulassung</h3></header>
           <div id="ki-admission"></div>
+        </article>
+        <article class="card ki-card" id="ko-card" hidden>
+          <header class="card-head"><h3>Kompass: eigene ETF-Strategie</h3></header>
+          <p><span class="ki-status no">Nicht freigegeben</span></p>
+          <p id="ko-summary" class="small"></p>
+          <div id="ko-chart" class="st-chart"></div>
+          <div id="ko-legend" class="st-legend"></div>
+          <h4 class="ki-sub">Vorwärtstest mit Spielgeld</h4>
+          <p id="ko-fwd" class="small"></p>
+          <h4 class="ki-sub">Aktuelle Zustimmung je ETF</h4>
+          <ul id="ko-votes" class="ki-checks"></ul>
+          <details class="st-years"><summary>Ergebnis je Jahr</summary><div class="table-wrap"><table class="scr-table"><thead><tr><th>Jahr</th><th>Kompass</th><th>MSCI World</th></tr></thead><tbody id="ko-years"></tbody></table></div></details>
+          <details class="st-limits"><summary>Regeln und Einordnung</summary><div class="small"><ul>
+            <li>Zehn Zeiträume von 3 bis 12 Monaten stimmen je ETF ab, ob er gestiegen ist. Entschieden wird einmal je Woche.</li>
+            <li>Kauf ab 80 % Zustimmung, höchstens 3 ETFs zu je einem Drittel. Verkauf erst bei 20 % oder 25 % unter dem Höchstkurs.</li>
+            <li>Die Regeln wurden nur an 2005–2014 ausgewählt und danach einmal an 2015–2026 geprüft. Seitdem sind sie eingefroren.</li>
+            <li>Eine zufällige ETF-Auswahl mit gleicher Haltedauer brachte 2015–2026 im Mittel mehr (+8,9 % pro Jahr). Der Gewinn kommt vom langen, billigen Investiertsein, nicht von der Auswahl.</li>
+            <li>Mit dem engen Stop aus Phase 4 macht die Strategie Verlust. Sie braucht eigene Risikoregeln.</li>
+          </ul></div></details>
         </article>
         <article class="card ki-card">
           <header class="card-head"><h3>Modellvergleich</h3></header>

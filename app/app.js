@@ -69,7 +69,7 @@ const shift = (sec) => sec + berlinOffset(sec);
 // Datenquelle: zuerst dein Server (alle 5 Minuten frisch, Einstellungen → Server-Adresse),
 // fällt er aus, automatisch GitHub (alle 15–60 Minuten). Beide sind gleich verschlüsselt.
 // ---------- App-Version: zeigt an, wenn eine neuere Fassung veröffentlicht ist ----------
-const APP_VERSION = 41;
+const APP_VERSION = 42;
 let versionSeen = null;
 async function checkVersion() {
   try {
@@ -4440,10 +4440,10 @@ const MODEL_DE = { svm: "SVM", tree: "Entscheidungsbaum", base: "Grundrate" };
 async function renderKI() {
   if (!ki.report || Date.now() - ki.loadedAt > 10 * 60 * 1000) {
     $("ki-overview-note").textContent = "Lade KI-Daten …";
-    [ki.report, ki.preds, ki.earn, ki.status] = await Promise.all(["ki.json", "ki_prognosen.json", "ki_quartale.json", "ki_status.json"].map(kiFetch));
+    [ki.report, ki.preds, ki.earn, ki.status, ki.kompass] = await Promise.all(["ki.json", "ki_prognosen.json", "ki_quartale.json", "ki_status.json", "ki_kompass.json"].map(kiFetch));
     ki.loadedAt = Date.now();
   }
-  renderKIOverview(); renderKIJob(); renderKIAdmission(); renderKICompare(); renderKIPredictions(); renderKIWarnings(); renderKILimits();
+  renderKIOverview(); renderKIJob(); renderKIAdmission(); renderKompass(); renderKICompare(); renderKIPredictions(); renderKIWarnings(); renderKILimits();
   clearInterval(ki.timer);
   ki.timer = setInterval(async () => {
     if (document.hidden || $("ki-area").hidden || $("view-sim").hidden) return;
@@ -4625,4 +4625,43 @@ function renderKILimits() {
   const r = ki.report; if (!r) return;
   box.append(el("p", "", `Je Prüfjahr lernen die Modelle ${3} Jahre, werden am folgenden Jahr eingestellt und kalibriert und erst danach am Prüfjahr gemessen, das sie nie gesehen haben. Zwischen den Zeiträumen werden Zeilen entfernt, deren Ergebnis in den nächsten Zeitraum reicht. Eingangsgrößen: ${r.features.join(", ")}.`));
   const ul = el("ul"); for (const g of r.grenzen) ul.append(el("li", "", g)); box.append(ul);
+}
+
+// ---------- Kompass: eigene ETF-Strategie (Rückblick und Vorwärtstest) ----------
+function renderKompass() {
+  const k = ki.kompass;
+  $("ko-card").hidden = !k;
+  if (!k) return;
+  const b = k.rueckblick, m = k.msci_world, f = k.vorwaerts;
+  const eur0 = (x) => `${nfInt.format(x)} €`;
+  $("ko-summary").textContent = `Rückblick seit ${k.pruefzeitraum_ab.slice(0, 4)}: aus ${eur0(k.startkapital)} wurden ${eur0(b.ende)}, das sind ${pctTxt(b.cagr)} pro Jahr nach Kosten (größter Rückgang ${pctTxt(b.max_rueckgang)}, ${b.order} Order, ${eur0(b.gebuehren)} Gebühren). ` +
+    `MSCI World halten: ${eur0(m.ende)}, ${pctTxt(m.cagr)} pro Jahr, größter Rückgang ${pctTxt(m.max_rueckgang)}.`;
+  const day = (x) => new Date(`${x}T12:00:00`).toLocaleDateString("de-DE");
+  $("ko-fwd").textContent = f.tage < 2 ? `Start am ${day(f.ab)} mit ${eur0(k.startkapital)}. Noch keine Kurse nach dem Start vorhanden (Tageskurse bis ${day(k.stand_kurse)}).`
+    : `Seit ${day(f.ab)}: ${eur0(f.ende)} (${pctTxt(f.rendite)}), MSCI World ${pctTxt(f.msci_world?.rendite)}. ` +
+      (f.positionen.length ? `Im Konto: ${f.positionen.map((p) => `${p.etf} ${eur0(p.wert)}`).join(", ")}.` : "Noch keine Position.") + ` Kurse bis ${day(k.stand_kurse)}.`;
+  const ul = $("ko-votes"); ul.textContent = "";
+  for (const v of [...k.stimmen].sort((x, y) => (y.zustimmung ?? -1) - (x.zustimmung ?? -1))) {
+    const li = el("li");
+    const up = v.zustimmung >= 0.8, down = v.zustimmung !== null && v.zustimmung <= 0.2;
+    li.append(el("span", up ? "up-txt" : down ? "down-txt" : "", up ? "▲" : down ? "▼" : "•"), el("span", "", v.etf), el("span", "val", v.zustimmung === null ? "–" : `${nfInt.format(v.zustimmung * 100)} %`));
+    ul.append(li);
+  }
+  const tb = $("ko-years"); tb.textContent = "";
+  const c = (x) => (x > 0 ? "up-txt" : x < 0 ? "down-txt" : "");
+  for (const y of k.jahre) { const tr = el("tr"); tr.append(el("td", "", String(y.jahr)), el("td", c(y.kompass), pctTxt(y.kompass)), el("td", c(y.msci_world), pctTxt(y.msci_world))); tb.append(tr); }
+  const css = getComputedStyle(document.documentElement), col = (v) => css.getPropertyValue(v).trim();
+  if (!ki.koChart) {
+    ki.koChart = LightweightCharts.createChart($("ko-chart"), {
+      autoSize: true, layout: { background: { color: col("--panel") }, textColor: col("--mute"), fontFamily: "Inter, system-ui, sans-serif" },
+      grid: { vertLines: { visible: false }, horzLines: { color: col("--grid") } }, rightPriceScale: { borderColor: col("--line") },
+      timeScale: { borderColor: col("--line") }, handleScroll: false, handleScale: false,
+      localization: { locale: "de-DE", priceFormatter: (p) => `${nfInt.format(p * k.startkapital)} €` },
+    });
+    const opt = (color, lineWidth) => ({ color, lineWidth, priceLineVisible: false, lastValueVisible: false });
+    ki.koLines = [ki.koChart.addLineSeries(opt("#3b82f6", 2)), ki.koChart.addLineSeries(opt("#16c784", 2))];
+    for (const [name, color] of [["Kompass", "#3b82f6"], ["MSCI World halten", "#16c784"]]) { const sp = el("span", "", name); sp.style.setProperty("--c", color); $("ko-legend").append(sp); }
+  }
+  ki.koLines.forEach((l, i) => l.setData([k.verlauf.kompass, k.verlauf.msci_world][i].map(([time, value]) => ({ time, value }))));
+  ki.koChart.timeScale().fitContent();
 }
