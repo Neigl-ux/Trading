@@ -1,0 +1,39 @@
+name: Forschung Daten
+on:
+  push:
+    branches: [forschung]
+    paths: [.github/workflows/forschung-daten.yml]
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {PYTHONPATH: src}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt pyarrow
+      - run: |
+          cat > /tmp/d.py <<'P'
+          import pandas as pd, yfinance as yf, time
+          from tradingagent.strategy_test import universe
+          longs="SPY QQQ EFA EEM IWM GLD TLT IEF SHY LQD DBC VNQ XLK XLV XLP XLU XLE XLF XLI XLY XLB ^GSPC ^NDX ^GDAXI ^VIX EURUSD=X DEXUSEU EURUSD=X ^IRX EWG VGK EWJ".split()
+          syms=sorted(set(universe())|set(longs)); parts=[]
+          for k in range(0,len(syms),30):
+              ch=syms[k:k+30]
+              raw=yf.download(ch,period="max",interval="1d",auto_adjust=True,group_by="ticker",threads=True,progress=False)
+              for s in ch:
+                  try: d=raw[s].dropna(subset=["Close"]).copy()
+                  except KeyError: print("fehlt",s); continue
+                  d.columns=[c.lower() for c in d.columns]; d["sym"]=s; d.index.name="date"
+                  parts.append(d.reset_index()[["date","sym","open","high","low","close","volume"]])
+              time.sleep(2)
+          x=pd.concat(parts); x["date"]=pd.to_datetime(x["date"]).dt.tz_localize(None)
+          print(x.groupby("sym").date.agg(["min","max","count"]).to_string())
+          x.to_parquet("ohlc.parquet")
+          P
+          python /tmp/d.py
+      - uses: actions/upload-artifact@v4
+        with: {name: ohlc, path: ohlc.parquet, retention-days: 1}
