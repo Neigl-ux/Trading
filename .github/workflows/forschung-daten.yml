@@ -2,7 +2,7 @@ name: Forschung Daten
 on:
   push:
     branches: [forschung]
-    paths: [.github/workflows/forschung-daten.yml]
+    paths: [.github/workflows/forschung-daten.yml, forschung/**]
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -q -r requirements.txt pyarrow
-      - run: |
+      - uses: actions/cache@v4
+        id: c
+        with: {path: ohlc.parquet, key: ohlc-2026-12-23}
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
           cat > /tmp/d.py <<'P'
           import pandas as pd, yfinance as yf, time
           from tradingagent.strategy_test import universe
@@ -35,5 +39,5 @@ jobs:
           x.to_parquet("ohlc.parquet")
           P
           python /tmp/d.py
-      - uses: actions/upload-artifact@v4
-        with: {name: ohlc, path: ohlc.parquet, retention-days: 1}
+      - name: Forschung
+        run: bash forschung/run.sh
