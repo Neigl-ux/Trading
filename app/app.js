@@ -69,7 +69,7 @@ const shift = (sec) => sec + berlinOffset(sec);
 // Datenquelle: zuerst dein Server (alle 5 Minuten frisch, Einstellungen → Server-Adresse),
 // fällt er aus, automatisch GitHub (alle 15–60 Minuten). Beide sind gleich verschlüsselt.
 // ---------- App-Version: zeigt an, wenn eine neuere Fassung veröffentlicht ist ----------
-const APP_VERSION = 43;
+const APP_VERSION = 44;
 let versionSeen = null;
 async function checkVersion() {
   try {
@@ -4526,7 +4526,7 @@ function renderKIAdmission() {
     box.append(wrap);
   }
   const lk = ki.report.leckpruefung;
-  if (lk) box.append(el("p", "small", `Gegenprobe auf Datenlecks: ${lk.ok ? "unauffällig" : "AUFFÄLLIG"} (AUC mit vertauschter Zielgröße ${lk.ergebnisse.map((x) => kiNum(x.auc)).join(" / ")}, erwartet ≈ 0,500). Die Zulassung erlaubt nur Tests im Simulator, keinen echten Handel.`));
+  if (lk) box.append(el("p", "small", `Gegenprobe auf Datenlecks: ${lk.ok ? "unauffällig" : "AUFFÄLLIG"} (AUC mit vertauschter Zielgröße ${lk.ergebnisse.map((x) => kiNum(x.auc)).join(" / ")}, erwartet ≈ 0,500)${lk.zukunft ? `; Eingangsgrößen mit damaligem Wissensstand nachgerechnet: ${lk.zukunft.ok ? "keine Abweichung" : "ABWEICHUNG"}` : ""}. Die Zulassung erlaubt nur Tests im Simulator, keinen echten Handel.`));
 }
 
 function renderKICompare() {
@@ -4620,12 +4620,12 @@ function renderKIWarnings() {
   if (!q.warnungen?.length) box.append(el("p", "small", "Zurzeit keine Branchenereignisse."));
   for (const w of q.warnungen || []) {
     const d = el("div", `ki-warning${w.stark ? " strong" : ""}`);
-    d.append(el("div", "", w.text), el("div", "meta", `${w.art === "bevorstehend" ? "Bevorstehend" : "Veröffentlicht"} ${kiDay(w)} · Branche laut Yahoo: ${w.branche}`));
+    d.append(el("div", "", w.text), el("div", "meta", `${w.art === "bevorstehend" ? "Bevorstehend" : w.bestaetigt === false ? "Termin verstrichen" : "Veröffentlicht"} ${kiDay(w)} · Branche laut Yahoo: ${w.branche}`));
     box.append(d);
   }
   for (const t of q.termine || []) up.append(el("li", "", `${kiDay(t)} – ${t.name}${t.eps_erwartet != null ? ` (erwarteter Gewinn je Aktie ${kiNum(t.eps_erwartet, 2)})` : ""}`));
   for (const t of q.veroeffentlicht || []) {
-    const extra = [t.eps_gemeldet != null ? `Gewinn je Aktie ${kiNum(t.eps_gemeldet, 2)}` : null, t.ueberraschung_prozent != null ? `Überraschung ${kiNum(t.ueberraschung_prozent, 1)} %` : null,
+    const extra = [t.bestaetigt === false ? "Termin verstrichen, noch keine Zahlen in der Quelle" : null, t.eps_gemeldet != null ? `Gewinn je Aktie ${kiNum(t.eps_gemeldet, 2)}` : null, t.ueberraschung_prozent != null ? `Überraschung ${kiNum(t.ueberraschung_prozent, 1)} %` : null,
       t.reaktion?.kurs_prozent != null ? `Kurs ${pctTxt(t.reaktion.kurs_prozent)}` : null].filter(Boolean).join(", ");
     rep.append(el("li", "", `${kiDay(t)} – ${t.name}${extra ? ` (${extra})` : ""}`));
   }
