@@ -69,7 +69,7 @@ const shift = (sec) => sec + berlinOffset(sec);
 // Datenquelle: zuerst dein Server (alle 5 Minuten frisch, Einstellungen → Server-Adresse),
 // fällt er aus, automatisch GitHub (alle 15–60 Minuten). Beide sind gleich verschlüsselt.
 // ---------- App-Version: zeigt an, wenn eine neuere Fassung veröffentlicht ist ----------
-const APP_VERSION = 42;
+const APP_VERSION = 43;
 let versionSeen = null;
 async function checkVersion() {
   try {
@@ -243,8 +243,10 @@ function nextUpdateText() {
 function updateFreshness() {
   const age = Date.now() / 1000 - state.index.updated;
   const fresh = $("freshness");
-  fresh.textContent = `Daten von ${fmtTime(state.index.updated, age > 20 * 3600)} Uhr${state.dataSource === "server" ? " · Server" : serverUrl() ? " · GitHub (Server nicht erreicht)" : ""}${nextUpdateText()}`;
-  fresh.style.color = age > 45 * 60 ? "var(--warn)" : "";
+  const long = `Daten von ${fmtTime(state.index.updated, age > 20 * 3600)} Uhr${state.dataSource === "server" ? " · Server" : serverUrl() ? " · GitHub (Server nicht erreicht)" : ""}${nextUpdateText()}`;
+  fresh.querySelector(".fr-long").textContent = long;
+  fresh.querySelector(".fr-short").textContent = fmtTime(state.index.updated, age > 20 * 3600);
+  fresh.classList.toggle("old", age > 45 * 60);
   fresh.title = age > 45 * 60 ? "Der letzte Sammel-Lauf liegt länger zurück. Prüfe den Status." : "";
 }
 
@@ -531,6 +533,7 @@ function applyRoute(route) {
 }
 window.addEventListener("popstate", () => applyRoute(routeNow()));
 function setTabActive(tab) {
+  document.body.dataset.tab = tab;
   document.querySelectorAll(".tabbar button").forEach((x) => x.classList.toggle("active", x.dataset.tab === tab));
 }
 function setFilterKey(key) {
@@ -552,7 +555,7 @@ function showTab(tab, sub = "list", active = tab) {
   if (tab === "advisor") renderAdvisor();
   if (tab === "chat") renderChat();
   if (tab === "status") renderSettings();
-  if (tab === "sim") (simPane === "ki" ? renderKI() : renderStrategies());
+  if (tab === "sim") renderSimPane();
   if (tab === "markets") {
     renderCatBars();
     if (sub === "movers") renderMovers();
@@ -623,6 +626,7 @@ async function showChart(entry) {
   if (!$("view-markets").hidden) listScroll = window.scrollY;
   for (const id of Object.values(TABS)) $(id).hidden = true;
   setTabActive("markets");
+  document.body.dataset.tab = "chart";
   window.scrollTo(0, 0);
   stopListLive();
   closeAsset();
@@ -2401,6 +2405,7 @@ function renderDash() {
   renderTicker();
   renderWatch();
   renderDashMovers();
+  renderHomeDepot();
   renderDashScreener();
   renderOverview();
   renderDashChart();
@@ -2421,7 +2426,7 @@ function renderTicker() {
     info.querySelector(".tc-price").textContent = e.kind === "index" ? numFmt(curPriceOf(e)) : priceText(e, curPriceOf(e));
     info.querySelector(".tc-chg").textContent = pctText(pct);
     b.append(info, sparkline((e.metrics || {}).spark, cls));
-    b.addEventListener("click", () => setDashAsset(e.id));
+    b.addEventListener("click", () => (matchMedia("(max-width: 699px)").matches ? openChart(e) : setDashAsset(e.id)));
     return b;
   }));
 }
@@ -3053,6 +3058,7 @@ async function renderPortfolio() {
   const gain = costRows.reduce((a, r) => a + r.value, 0) - cost;
   const money = (v) => fmtPrice(v, "€");
   const signed = (v) => `${v >= 0 ? "+" : "-"}${money(Math.abs(v))}`;
+  $("view-portfolio").classList.toggle("leer", !rows.length);
   $("pf-total").textContent = rows.length || cash ? money(total) : "–";
   $("pf-total-sub").textContent = rows.length ? `${rows.length} ${rows.length === 1 ? "Position" : "Positionen"}${cash ? ", davon " + money(cash) + " Bargeld" : ""}` : "Noch keine Positionen";
   $("pf-day").textContent = rows.length ? pctText(prevTotal ? dayAbs / prevTotal : null) : "–";
@@ -4405,20 +4411,25 @@ function drawStrategyChart(strat, b) {
 // =====================================================================
 // Phase 6: KI-Analyse (Server zuerst, sonst die Fassung aus der App). Nur echte Daten, nichts erfunden.
 // =====================================================================
-let simPane = "sim";
+let simPane = "over";
 const ki = { report: null, preds: null, earn: null, status: null, timer: null, showAll: false, loadedAt: 0 };
+const SIM_PANES = { over: "over-area", sim: "sim-area", ki: "ki-area", calc: "calc-area" };
 function setSimPane(pane) {
   simPane = pane;
-  for (const [id, p] of [["sim-tab-sim", "sim"], ["sim-tab-ki", "ki"]]) {
-    $(id).setAttribute("aria-selected", String(p === pane));
-    $(id).setAttribute("aria-pressed", String(p === pane));
-  }
-  $("ki-area").hidden = pane !== "ki";
-  $("sim-area").hidden = pane !== "sim";
-  if (pane === "ki") renderKI(); else { clearInterval(ki.timer); renderStrategies(); }
+  document.querySelectorAll(".sim-seg button").forEach((b) => {
+    b.setAttribute("aria-selected", String(b.dataset.pane === pane));
+    b.setAttribute("aria-pressed", String(b.dataset.pane === pane));
+  });
+  for (const [p, id] of Object.entries(SIM_PANES)) $(id).hidden = p !== pane;
+  if (pane !== "ki") clearInterval(ki.timer);
+  renderSimPane();
 }
-$("sim-tab-sim").addEventListener("click", () => setSimPane("sim"));
-$("sim-tab-ki").addEventListener("click", () => setSimPane("ki"));
+function renderSimPane() {
+  if (simPane === "over") renderSimOverview();
+  else if (simPane === "sim") renderStrategies();
+  else if (simPane === "ki") renderKI();
+}
+document.querySelectorAll(".sim-seg button").forEach((b) => b.addEventListener("click", () => setSimPane(b.dataset.pane)));
 $("ki-pred-more").addEventListener("click", () => { ki.showAll = !ki.showAll; renderKIPredictions(); });
 
 async function kiFetch(name) {
@@ -4437,13 +4448,16 @@ const kiTime = (iso) => { if (!iso) return "–"; const d = new Date(iso); retur
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
 const MODEL_DE = { svm: "SVM", tree: "Entscheidungsbaum", base: "Grundrate" };
 
+async function loadKI() {
+    [ki.report, ki.preds, ki.earn, ki.status, ki.gw] = await Promise.all(["ki.json", "ki_prognosen.json", "ki_quartale.json", "ki_status.json", "ki_gegenwind.json"].map(kiFetch));
+    ki.loadedAt = Date.now();
+}
 async function renderKI() {
   if (!ki.report || Date.now() - ki.loadedAt > 10 * 60 * 1000) {
     $("ki-overview-note").textContent = "Lade KI-Daten …";
-    [ki.report, ki.preds, ki.earn, ki.status, ki.kompass] = await Promise.all(["ki.json", "ki_prognosen.json", "ki_quartale.json", "ki_status.json", "ki_kompass.json"].map(kiFetch));
-    ki.loadedAt = Date.now();
+    await loadKI();
   }
-  renderKIOverview(); renderKIJob(); renderKIAdmission(); renderKompass(); renderKICompare(); renderKIPredictions(); renderKIWarnings(); renderKILimits();
+  renderKIOverview(); renderKIJob(); renderKIAdmission(); renderKICompare(); renderKIPredictions(); renderKIWarnings(); renderKILimits();
   clearInterval(ki.timer);
   ki.timer = setInterval(async () => {
     if (document.hidden || $("ki-area").hidden || $("view-sim").hidden) return;
@@ -4627,41 +4641,74 @@ function renderKILimits() {
   const ul = el("ul"); for (const g of r.grenzen) ul.append(el("li", "", g)); box.append(ul);
 }
 
-// ---------- Kompass: eigene ETF-Strategie (Rückblick und Vorwärtstest) ----------
-function renderKompass() {
-  const k = ki.kompass;
-  $("ko-card").hidden = !k;
-  if (!k) return;
-  const b = k.rueckblick, m = k.msci_world, f = k.vorwaerts;
-  const eur0 = (x) => `${nfInt.format(x)} €`;
-  $("ko-summary").textContent = `Rückblick seit ${k.pruefzeitraum_ab.slice(0, 4)}: aus ${eur0(k.startkapital)} wurden ${eur0(b.ende)}, das sind ${pctTxt(b.cagr)} pro Jahr nach Kosten (größter Rückgang ${pctTxt(b.max_rueckgang)}, ${b.order} Order, ${eur0(b.gebuehren)} Gebühren). ` +
-    `MSCI World halten: ${eur0(m.ende)}, ${pctTxt(m.cagr)} pro Jahr, größter Rückgang ${pctTxt(m.max_rueckgang)}.`;
-  const day = (x) => new Date(`${x}T12:00:00`).toLocaleDateString("de-DE");
-  $("ko-fwd").textContent = f.tage < 2 ? `Start am ${day(f.ab)} mit ${eur0(k.startkapital)}. Noch keine Kurse nach dem Start vorhanden (Tageskurse bis ${day(k.stand_kurse)}).`
-    : `Seit ${day(f.ab)}: ${eur0(f.ende)} (${pctTxt(f.rendite)}), MSCI World ${pctTxt(f.msci_world?.rendite)}. ` +
-      (f.positionen.length ? `Im Konto: ${f.positionen.map((p) => `${p.etf} ${eur0(p.wert)}`).join(", ")}.` : "Noch keine Position.") + ` Kurse bis ${day(k.stand_kurse)}.`;
-  const ul = $("ko-votes"); ul.textContent = "";
-  for (const v of [...k.stimmen].sort((x, y) => (y.zustimmung ?? -1) - (x.zustimmung ?? -1))) {
-    const li = el("li");
-    const up = v.zustimmung >= 0.8, down = v.zustimmung !== null && v.zustimmung <= 0.2;
-    li.append(el("span", up ? "up-txt" : down ? "down-txt" : "", up ? "▲" : down ? "▼" : "•"), el("span", "", v.etf), el("span", "val", v.zustimmung === null ? "–" : `${nfInt.format(v.zustimmung * 100)} %`));
-    ul.append(li);
+// ---------- Kopfzeile: Datenstand antippen zeigt Einzelheiten; Assistent oben rechts ----------
+$("freshness").addEventListener("click", () => $("freshness").classList.toggle("open"));
+$("head-chat").addEventListener("click", () => navigate("chat"));
+
+// ---------- Start: Depot auf einen Blick, Gewinner oder Verlierer ----------
+async function renderHomeDepot() {
+  await loadPortfolio();
+  const rows = pf.data.positions.map(positionValue), cash = Number(pf.data.cash) || 0;
+  const total = rows.reduce((a, r) => a + (r.value || 0), 0) + cash, day = rows.reduce((a, r) => a + (r.dayAbs || 0), 0);
+  const has = rows.length || cash;
+  $("hp-total").textContent = has ? fmtPrice(total, "€") : "Positionen eintragen";
+  $("home-pf").classList.toggle("empty", !has);
+  $("hp-day").textContent = rows.length ? `${day >= 0 ? "+" : "-"}${fmtPrice(Math.abs(day), "€")} (${pctText(total - day ? day / (total - day) : null)}) heute` : "";
+  $("hp-day").className = `hp-day ${trendClass(day)}`;
+}
+$("home-pf").addEventListener("click", () => navigate("portfolio"));
+document.querySelectorAll(".mv-seg button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".mv-seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelector(".dash-grid").classList.toggle("show-flop", b.dataset.mv === "flop");
+}));
+
+// ---------- Simulator: Überblick mit allen Ansätzen im Vergleich ----------
+async function renderSimOverview() {
+  if (!ki.report || Date.now() - ki.loadedAt > 10 * 60 * 1000) await loadKI();
+  if (!st5.data) st5.data = await loadStrategies();
+  const r = ki.report, g = ki.gw, five = st5.data, list = [];
+  if (g) list.push(["Gegenwind (Daytrading)", g.rueckblick.cagr, g.rueckblick.max_rueckgang, `${g.rueckblick.trades} Trades`]);
+  if (r) for (const k of ["tree", "svm"]) list.push([MODEL_DE[k], r.handel[k].cagr, r.handel[k].max_rueckgang, `${r.handel[k].trades} Trades`]);
+  if (five) { const b = [...five.strategien].sort((x, y) => y.cagr - x.cagr)[0]; list.push([`Beste Technik: ${b.name}`, b.cagr, b.max_rueckgang, `${b.trades} Trades`]); }
+  const m = (r && r.vergleich.msci_world) || (five && five.msci_world);
+  if (m) list.push(["MSCI World halten", m.cagr, m.max_rueckgang, "einmal kaufen", true]);
+  const box = $("ov-strat"); box.textContent = "";
+  for (const [name, pa, dd, n, bench] of list.sort((a, b) => b[1] - a[1])) {
+    const li = el("li", bench ? "bench" : "");
+    const left = el("div"); left.append(el("strong", "", name), el("span", "small", `${n}, größter Rückgang ${pctTxt(dd)}`));
+    const right = el("div", "ov-val"); right.append(el("b", pa > 0 ? "up-txt" : "down-txt", pctTxt(pa)), el("span", "small", "pro Jahr"));
+    li.append(left, right); box.append(li);
   }
-  const tb = $("ko-years"); tb.textContent = "";
-  const c = (x) => (x > 0 ? "up-txt" : x < 0 ? "down-txt" : "");
-  for (const y of k.jahre) { const tr = el("tr"); tr.append(el("td", "", String(y.jahr)), el("td", c(y.kompass), pctTxt(y.kompass)), el("td", c(y.msci_world), pctTxt(y.msci_world))); tb.append(tr); }
-  const css = getComputedStyle(document.documentElement), col = (v) => css.getPropertyValue(v).trim();
-  if (!ki.koChart) {
-    ki.koChart = LightweightCharts.createChart($("ko-chart"), {
+  if (!list.length) box.append(el("li", "small", "Noch keine Ergebnisse geladen."));
+  renderGegenwind(g);
+}
+function renderGegenwind(k) {
+  $("gw-card").hidden = !k;
+  if (!k) return;
+  const b = k.rueckblick, w = k.schlechtere_kurse, f = k.vorwaerts;
+  const eur0 = (x) => `${nfInt.format(x)} €`, day = (x) => new Date(`${x}T12:00:00`).toLocaleDateString("de-DE");
+  const gaps = Object.entries(k.marktluecke || {}), panic = gaps.filter(([, v]) => v.wert <= k.schwelle);
+  $("gw-today").textContent = panic.length ? `Paniktag: ${panic.map(([n, v]) => `${n} startete am ${day(v.tag)} ${pctTxt(v.wert)}`).join(", ")}.`
+    : `Kein Paniktag. Letzter Marktstart: ${gaps.map(([n, v]) => `${n} ${pctTxt(v.wert)}`).join(", ")} (nötig: ${pctTxt(k.schwelle)}).`;
+  $("gw-summary").textContent = `Seit ${k.ab.slice(0, 4)}: aus ${eur0(k.startkapital)} wurden ${eur0(b.ende)} (${pctTxt(b.cagr)} pro Jahr) mit ${b.trades} Trades an ${b.handelstage} Tagen, ${kiPct(b.trefferquote, 0)} davon mit Gewinn. ` +
+    `Bei 0,4 % schlechteren Kursen je Kauf und Verkauf wären es ${eur0(w.ende)} (${pctTxt(w.cagr)} pro Jahr).`;
+  $("gw-fwd").textContent = f.tage < 1 ? `Start am ${day(f.ab)} mit ${eur0(k.startkapital)}. Noch keine Kurse nach dem Start (Stand ${day(k.stand_kurse)}).`
+    : `Seit ${day(f.ab)}: ${eur0(f.ende ?? k.startkapital)}, ${f.trades} Trades. ` + (f.liste.length ? f.liste.slice(0, 4).map((t) => `${day(t.tag)} ${t.name} ${t.ergebnis > 0 ? "+" : ""}${nfInt.format(t.ergebnis)} €`).join("; ") : "Bisher kein Paniktag.") + ` Kurse bis ${day(k.stand_kurse)}.`;
+  const c = (x) => (x > 0 ? "up-txt" : x < 0 ? "down-txt" : ""), eurS = (x) => `${x > 0 ? "+" : ""}${nfInt.format(x)} €`;
+  const tb = $("gw-trades"); tb.textContent = "";
+  for (const t of k.letzte_trades) { const tr = el("tr"); tr.append(el("td", "", day(t.tag)), el("td", "", t.name), el("td", "down-txt", pctTxt(t.luecke)), el("td", c(t.kursgewinn), pctTxt(t.kursgewinn)), el("td", c(t.ergebnis), eurS(t.ergebnis))); tb.append(tr); }
+  const yb = $("gw-years"); yb.textContent = "";
+  for (const y of k.jahre) { const tr = el("tr"); tr.append(el("td", "", String(y.jahr)), el("td", "", String(y.trades)), el("td", c(y.ergebnis), eurS(y.ergebnis))); yb.append(tr); }
+  if (!ki.gwChart) {
+    const css = getComputedStyle(document.documentElement), col = (v) => css.getPropertyValue(v).trim();
+    ki.gwChart = LightweightCharts.createChart($("gw-chart"), {
       autoSize: true, layout: { background: { color: col("--panel") }, textColor: col("--mute"), fontFamily: "Inter, system-ui, sans-serif" },
       grid: { vertLines: { visible: false }, horzLines: { color: col("--grid") } }, rightPriceScale: { borderColor: col("--line") },
       timeScale: { borderColor: col("--line") }, handleScroll: false, handleScale: false,
       localization: { locale: "de-DE", priceFormatter: (p) => `${nfInt.format(p * k.startkapital)} €` },
     });
-    const opt = (color, lineWidth) => ({ color, lineWidth, priceLineVisible: false, lastValueVisible: false });
-    ki.koLines = [ki.koChart.addLineSeries(opt("#3b82f6", 2)), ki.koChart.addLineSeries(opt("#16c784", 2))];
-    for (const [name, color] of [["Kompass", "#3b82f6"], ["MSCI World halten", "#16c784"]]) { const sp = el("span", "", name); sp.style.setProperty("--c", color); $("ko-legend").append(sp); }
+    ki.gwLine = ki.gwChart.addLineSeries({ color: "#3b82f6", lineWidth: 2, priceLineVisible: false, lastValueVisible: true });
   }
-  ki.koLines.forEach((l, i) => l.setData([k.verlauf.kompass, k.verlauf.msci_world][i].map(([time, value]) => ({ time, value }))));
-  ki.koChart.timeScale().fitContent();
+  ki.gwLine.setData(k.verlauf.map(([time, value]) => ({ time, value })));
+  ki.gwChart.timeScale().fitContent();
 }

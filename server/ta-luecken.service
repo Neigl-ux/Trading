@@ -1,0 +1,14 @@
+[Unit]
+Description=Trading-Agent: fehlende Abendkerzen deutscher Aktien aus Stuttgart nachtragen
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=trading
+EnvironmentFile=/etc/trading-agent.env
+Environment=PYTHONPATH=/opt/trading-agent/src
+Environment=TA_STORAGE_PATH=/var/lib/trading-agent/data/market.sqlite
+WorkingDirectory=/var/lib/trading-agent
+ExecStart=/opt/trading-agent/.venv/bin/python -m tradingagent.fill_evening heute
+Nice=10
+TimeoutStartSec=20min

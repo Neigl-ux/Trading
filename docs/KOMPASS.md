@@ -1,6 +1,7 @@
 # Kompass – eigene ETF-Strategie (Phase 6)
 
-Stand 23.12.2026. Status: **nicht für Phase 7 freigegeben**. Forschungscode und jeder Versuch: `forschung/` und Branch `forschung`.
+
+Stand 23.12.2026. Status: **verworfen** (langfristig statt kurzfristig, und die Auswahl schlägt den Zufall nicht); nicht mehr in App und Server enthalten. Forschungscode und jeder Versuch: `forschung/` und Branch `forschung`.
 
 ## Regeln (eingefroren)
 Zehn Zeiträume (3 bis 12 Monate) stimmen je ETF ab, ob er gestiegen ist. Entscheidung einmal je Woche, Ausführung zur nächsten Eröffnung.
@@ -28,7 +29,7 @@ Zwei weitere eigene Ideen (Stress-Bremse, Erholungskauf nach Kursstürzen) haben
 - Mit den unveränderten Phase-4-Regeln: −0,8 % pro Jahr, Kill Switch löst aus. Der enge Stop passt nicht zu einer langsamen Strategie.
 
 ## Fazit
-Der Gewinn kommt daher, dass die Strategie lange und billig in steigenden ETFs investiert ist, nicht aus einer guten Auswahl. Weiteres Drehen an den Regeln anhand von 2015–2026 wäre Überanpassung; ab jetzt zählt nur der Vorwärtstest seit 23.12.2026.
+Der Gewinn kommt daher, dass die Strategie lange und billig in steigenden ETFs investiert ist, nicht aus einer guten Auswahl. Weiteres Drehen an den Regeln anhand von 2015–2026 wäre Überanpassung; deshalb ist hier Schluss.
 
 ## Nebenbefund zu SVM und Entscheidungsbaum
 Die reine Schwankungsbreite (ATR in %) erreicht für „mindestens +2 % in 5 Tagen“ eine AUC von 0,623, die Modelle rund 0,60. Für „mindestens −2 %“ sind es ebenfalls 0,623. Die Modelle dürften also vor allem erkennen, dass sich ein Wert stark bewegt, nicht wohin. Seit 23.12.2026 gibt es dafür die Zulassungsprüfung „Mehr als bloße Schwankung“.

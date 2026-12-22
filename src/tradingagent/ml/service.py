@@ -350,13 +350,20 @@ def earnings_job(inputs: tuple | None = None) -> dict[str, Any]:
     return out
 
 
-def kompass_job(inputs: tuple | None = None) -> dict[str, Any]:
-    """Eigene ETF-Strategie „Kompass“: Rückblick und Vorwärtstest (eingefrorene Regeln)."""
-    from .kompass import run
+def gegenwind_job() -> dict[str, Any]:
+    """Eigene Daytrading-Regel „Gegenwind“: Rückblick und Vorwärtstest. Kurse in Handelswährung, damit die
+    Eröffnungslücke nicht durch den Wechselkurs verfälscht wird."""
+    from .. import strategy_test as st
+    from .gegenwind import run
 
-    out = run((inputs or load_inputs())[1])
-    write_output("ki_kompass.json", out)
-    return out
+    try:
+        meta = {s: {**m, "usd": False} for s, m in st.universe().items() if m["kind"] == "aktie"}
+        out = run(st.load_yahoo_ohlc(meta), {s: m["name"] for s, m in meta.items()})
+        write_output("ki_gegenwind.json", out)
+        return out
+    except Exception as err:  # noqa: BLE001 – ein Ausfall hier darf Prognosen und Training nicht aufhalten
+        print(f"Gegenwind nicht aktualisiert: {type(err).__name__}: {err}", flush=True)
+        return {}
 
 
 # ---------------------------------------------------------------- Dauerdienst
@@ -386,7 +393,7 @@ def worker() -> None:
                 inputs = load_inputs()
                 earnings_job(inputs)
                 predict(inputs)
-                kompass_job(inputs)
+                gegenwind_job()
                 state["prognose_tag"] = today
             elif now.hour >= 7 and state.get("quartale_tag") != today:
                 job = "quartale"
@@ -397,7 +404,7 @@ def worker() -> None:
                 inputs = load_inputs()
                 train(1, inputs)
                 predict(inputs)
-                kompass_job(inputs)
+                gegenwind_job()
                 state.update({"training": now.isoformat(), "stufen_erledigt": [1], "fehlversuche": {}})
             elif len(state.get("stufen_erledigt", [])) < len(LEVELS):
                 level = next(lv for lv in LEVELS if lv not in state.get("stufen_erledigt", []))
@@ -460,7 +467,7 @@ def main(argv: list[str] | None = None) -> int:
         inputs = load_inputs()
         r = train(1, inputs)
         predict(inputs)
-        kompass_job(inputs)
+        gegenwind_job()
         earnings_job(inputs)
         print(markdown(r))
     return 0

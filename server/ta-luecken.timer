@@ -1,0 +1,8 @@
+[Unit]
+Description=Trading-Agent: Abendlücken werktags um 22:20 Uhr prüfen
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 22:20:00
+
+[Install]
+WantedBy=timers.target

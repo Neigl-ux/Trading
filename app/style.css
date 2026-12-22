@@ -741,3 +741,93 @@ article.card.folded .card-head { margin-bottom: 0; }
 .ki-warning .meta { color: var(--mute); font-size: .78rem; margin-top: 2px; }
 .ki-pred td:nth-child(3), .ki-pred td:nth-child(4) { font-variant-numeric: tabular-nums; }
 .ki-pred .contra td { background: rgba(245, 158, 11, .07); }
+
+/* =====================================================================
+   Aufgeräumte Ansicht (Version 43): Kopf in einer Zeile, Wichtiges oben, Einzelheiten zum Aufklappen
+   ===================================================================== */
+.lock-help { margin-top: 1em; font-size: .88rem; }
+.lock-help summary { cursor: pointer; color: var(--accent); }
+.lock-help p { margin: .8em 0; }
+.lock-help code { display: block; padding: 10px; border-radius: 8px; background: var(--panel-2); font-size: .78rem; overflow-wrap: anywhere; }
+.topbar { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+.freshness { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 2px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.fr-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--up); flex: none; }
+.freshness.old { color: var(--warn); } .freshness.old .fr-dot { background: var(--warn); }
+.fr-long { display: none; }
+.gear { margin-left: 0; width: 38px; height: 38px; }
+.home-pf { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: 2px; margin: 4px 0 12px; text-align: left; cursor: pointer; color: var(--ink); }
+.hp-label { color: var(--mute); font-size: .84rem; }
+.hp-total { font-size: 1.9rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.home-pf.empty .hp-total { font-size: 1.05rem; color: var(--accent); }
+.hp-day { font-size: .92rem; font-variant-numeric: tabular-nums; }
+.hp-day:empty { display: none; }
+.mv-seg { display: none; }
+.q-more summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
+.q-more[open] summary { margin-bottom: 8px; }
+.q-more .rt-toggle { display: flex; }
+.q-more .chart-cur { display: inline-flex; }
+.settings { grid-template-columns: minmax(0, 1fr); margin-bottom: 12px; }
+#view-status > article.card { margin-bottom: 10px; }
+#view-status article h3 { margin-top: 0; }
+#view-status article.card .secondary { margin-top: 10px; }
+#view-status .sources { overflow-x: auto; }
+.sim-seg { display: flex; }
+.sim-seg button { flex: 1; padding: 0 8px; white-space: nowrap; min-height: 38px; }
+#over-area > .card, #calc-area > .card, #sim-area > .card { margin-top: 0; margin-bottom: 12px; }
+.ov-strat { list-style: none; margin: 0; padding: 0; }
+.ov-strat li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.ov-strat li > div { display: flex; flex-direction: column; min-width: 0; }
+.ov-strat strong { font-weight: 600; }
+.ov-strat .ov-val { text-align: right; flex: none; }
+.ov-strat b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.ov-strat .bench { background: var(--panel-2); margin: 0 -16px; padding: 11px 16px; }
+.gw-today { margin: 0 0 8px; padding: 9px 12px; border-radius: 10px; background: var(--panel-2); font-size: .92rem; }
+#gw-card .card-head { flex-wrap: wrap; } #gw-card .card-head h3 { white-space: normal; }
+
+@media (max-width: 699px) {
+  /* Suche nur dort, wo man sucht */
+  .top-search { display: none; }
+  body[data-tab=home] .top-search, body[data-tab=markets] .top-search { display: block; }
+  .topbar { padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 8px; }
+  .freshness.open { order: 5; flex: 1 0 100%; margin: 0; }
+  .freshness.open .fr-short { display: none; } .freshness.open .fr-long { display: inline; text-align: left; }
+  .tabbar { grid-template-columns: repeat(5, 1fr); }
+  /* Start: Watchlist vor Chart; Screener und Marktübersicht stehen unter „Märkte“ */
+  .dash-screener, .dash-overview { display: none; }
+  .dash-watch { order: 1; } .mv-seg { order: 2; display: flex; } .mv-seg button { flex: 1; min-height: 36px; }
+  .dash-top, .dash-flop { order: 3; } .dash-chart-card { order: 4; }
+  .dash-grid:not(.show-flop) .dash-flop, .dash-grid.show-flop .dash-top { display: none; }
+  .dash-ticker { grid-auto-columns: minmax(150px, 1fr); }
+  .tick-card { padding: 9px 12px; }
+  /* Marktzeilen: Datenstatus als Punkt statt Etikett */
+  .row .sub .badge { width: 8px; height: 8px; padding: 0; border-radius: 50%; font-size: 0; margin-left: 6px; vertical-align: 1px; }
+  .row .sub .st-live { background: var(--up); } .row .sub .st-delayed { background: var(--warn); } .row .sub .st-closed { background: var(--mute); } .row .sub .st-none { background: var(--down); }
+  .row { padding: 10px 4px; }
+  .list-hint:empty { display: none; }
+  .dot-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  #view-portfolio.leer .pf-grid { display: none; }
+  /* Chart: Kurs ohne Kasten, Kerzenwerte in kompakten Zeilen */
+  .back { padding: 4px 0 6px; }
+  .quote { background: none; border: 0; padding: 0; }
+  .price { font-size: 2rem; }
+  .lg-values { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .lg-values > div { display: flex; gap: 5px; align-items: baseline; }
+  .lg-values dt, .lg-values dd { font-size: .8rem; }
+  .lg-unit, .res-label { display: none; }
+  .lg-head { flex-wrap: wrap; gap: 6px 12px; margin-bottom: 4px; }
+  /* Portfolio: eine Kopfkarte, dann Positionen */
+  #view-portfolio { display: flex; flex-direction: column; }
+  #view-portfolio[hidden] { display: none !important; }
+  .page-sub { display: none; }
+  .page-head { margin-bottom: 8px; }
+  .pf-kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pf-kpis .kpi:first-child { grid-column: 1 / -1; }
+  .pf-kpis .kpi:not(:first-child) .kpi-value { font-size: 1.15rem; }
+  .pf-kpis .kpi:first-child .kpi-value { font-size: 1.9rem; }
+  .pf-positions { order: 1; } .pf-grid { order: 2; }
+}
+@media (min-width: 700px) { .fr-short { display: none; } .fr-long { display: inline; } .sim-seg { max-width: 560px; } }
+@media (min-width: 1100px) { .home-pf, #head-chat { display: none; } .topbar { flex-wrap: nowrap; } .dash-screener { display: none; } .dash-top, .dash-flop { grid-column: span 6 !important; } }
+.dot-legend { margin: 14px 0 0; font-size: .8rem; color: var(--mute); }
+.dot-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+@media (min-width: 700px) { .dot-legend { display: none; } }
