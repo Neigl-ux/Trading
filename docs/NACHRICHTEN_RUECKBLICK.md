@@ -1,6 +1,6 @@
 # Nachrichten-Rückblick
 
-Tageswerte aus GDELT 1.0 von 2013-04-01 bis 2026-12-20 (4988 Tage). Signal = 20-Tage-Mittel im Vergleich zum Jahr davor; Q5 = die 20 % der Monate mit der schlechtesten Nachrichtenlage, Q1 = die besten. „Korrelation“ > 0 hieße: schlechtere Lage → höhere Rendite danach.
+Tageswerte aus GDELT 1.0 von 2013-04-01 bis 2026-12-21 (4989 Tage). Signal = 20-Tage-Mittel im Vergleich zum Jahr davor; Q5 = die 20 % der Monate mit der schlechtesten Nachrichtenlage, Q1 = die besten. „Korrelation“ > 0 hieße: schlechtere Lage → höhere Rendite danach.
 
 ## S&P 500
 
@@ -13,7 +13,7 @@ Alle Monate: Ø 1 Monat +0,7 %, 3 Monate +2,0 %, 12 Monate +8,2 %, Ø größter 
 | Tonfall USA | 157 | +4,6 % | +2,1 % | +19,0 % | +8,3 % | −4,3 % | −5,3 % | -0,097 |
 | Tonfall Europa | 157 | +4,1 % | +2,5 % | +10,9 % | +9,8 % | −4,1 % | −4,7 % | -0,063 |
 | Tonfall China | 157 | +4,7 % | +0,7 % | +14,3 % | +8,2 % | −2,7 % | −6,4 % | -0,138 |
-| Gegenprobe: Kursverlauf 20 Tage | 1177 | +2,3 % | +2,9 % | +10,8 % | +7,7 % | −4,7 % | −5,8 % | 0,019 |
+| Gegenprobe: Kursverlauf 20 Tage | 1177 | +2,3 % | +2,9 % | +10,9 % | +7,7 % | −4,7 % | −5,8 % | 0,019 |
 
 Nur Monate, in denen der Kurs vorher NICHT stark gefallen war: nach schlechtem Tonfall (18 Monate) 3 Monate +0,8 %, Rückgang −6,5 %; nach gutem Tonfall (19 Monate) +4,5 %, Rückgang −3,0 %
 
@@ -43,7 +43,7 @@ Alle Monate: Ø 1 Monat +0,9 %, 3 Monate +2,6 %, 12 Monate +10,7 %, Ø größter
 | Tonfall USA | 157 | +4,8 % | +0,4 % | +17,6 % | +3,2 % | −5,2 % | −6,4 % | -0,132 |
 | Tonfall Europa | 157 | +2,7 % | +1,0 % | +11,0 % | +6,6 % | −5,3 % | −6,7 % | -0,094 |
 | Tonfall China | 157 | +4,3 % | −0,6 % | +8,6 % | +4,2 % | −3,5 % | −7,8 % | -0,179 |
-| Gegenprobe: Kursverlauf 20 Tage | 457 | +2,9 % | +2,6 % | +9,5 % | +6,8 % | −5,7 % | −7,9 % | -0,005 |
+| Gegenprobe: Kursverlauf 20 Tage | 457 | +3,0 % | +2,6 % | +9,4 % | +6,8 % | −5,7 % | −7,9 % | -0,005 |
 
 Nur Monate, in denen der Kurs vorher NICHT stark gefallen war: nach schlechtem Tonfall (15 Monate) 3 Monate +0,4 %, Rückgang −5,9 %; nach gutem Tonfall (20 Monate) +5,0 %, Rückgang −4,2 %
 
