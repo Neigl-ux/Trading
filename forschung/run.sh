@@ -1,1 +1,1 @@
-python forschung/tag2.py
+python forschung/tag_pruefung.py
