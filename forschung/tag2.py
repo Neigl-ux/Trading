@@ -16,5 +16,5 @@ for lim in (1, 1.5, 2):
     for calm in (None, -.005, -.015):
         for K in (1, 2, 3):
             e, T = sim(x, rule(x, lim, calm), 0, K, 0, "2005-01-01", "2014-12-20"); s = st(e, T)
-            print("Regel", dict(lim=lim, markt=calm, K=K), fmt(s), "ohne 2008/09: %+.0f €" % sum(t[2] for t in T if t[0].year not in (2008, 2009)))
+            print("Regel", dict(lim=lim, markt=calm, K=K), fmt(s), "ohne 2008/09: %+.0f €" % sum(t[2] for t in T if pd.Timestamp(t[0]).year not in (2008, 2009)))
 b = predict(x, range(2011, 2015), "baum", 0); e, T = sim(x, b, 0, 2, .0025, "2011-01-01", "2014-12-20"); print("Baum nur 2011–2014", fmt(st(e, T)))
