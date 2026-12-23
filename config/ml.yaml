@@ -32,3 +32,6 @@ zulassung:                  # alle Punkte müssen erfüllt sein → „Für Phas
   besser_als_zufall_p90: true         # über den besten 10 % der Zufallskäufe
   max_rueckgang: 0.35                 # größter Rückgang höchstens 35 %
   min_anteil_positive_jahre: 0.5      # in mindestens der Hälfte der Prüfjahre im Plus
+  # ergänzt am 23.12.2026 (verschärft): Die Forschung zu „Kompass“ zeigte, dass die reine Schwankungsbreite
+  # eines Werts +2 % genauso gut „vorhersagt“ wie die Modelle – und −2 % ebenso gut. Das ist keine Richtungsprognose.
+  min_vorsprung_schwankung: 0.01

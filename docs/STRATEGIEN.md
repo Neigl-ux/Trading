@@ -1,37 +1,37 @@
 # Phase 5 – Strategien im Rückblick
 
-Stand: 2026-12-04. 218 Werte (Aktien und ETFs aus Deutschland, Europa und den USA), Prüfjahre 2015–2026. Jede Strategie lernt 3 Jahre (beste Einstellung) und wird im Folgejahr unberührt geprüft. Startkapital 5.000 € je Prüfjahr, alle Kosten und Risikoregeln aus Phase 4. „Ohne Kosten“ zeigt dieselben Regeln ohne Gebühr, Spread und Schlupf.
+Stand: 2026-12-23. 218 Werte (Aktien und ETFs aus Deutschland, Europa und den USA), Prüfjahre 2015–2026. Jede Strategie lernt 3 Jahre (beste Einstellung) und wird im Folgejahr unberührt geprüft. Startkapital 5.000 € je Prüfjahr, alle Kosten und Risikoregeln aus Phase 4. „Ohne Kosten“ zeigt dieselben Regeln ohne Gebühr, Spread und Schlupf.
 
 | Strategie | pro Jahr | ohne Kosten | größter Rückgang | Trades | Treffer | Gebühren gesamt | Jahre besser als MSCI World | besser als Zufall |
 |---|---|---|---|---|---|---|---|---|
-| Mehrheit aus allen sechs | -11,6 % | +9,1 % | -79,2 % | 537 | 26,4 % | 8.592 € | 2 von 12 | 100 % |
-| Ichimoku | -12,0 % | +9,0 % | -80,5 % | 415 | 23,6 % | 6.640 € | 0 von 12 | 100 % |
-| RSI | -12,9 % | -1,0 % | -82,2 % | 408 | 21,3 % | 6.560 € | 0 von 12 | 90 % |
-| MACD | -13,2 % | +10,6 % | -83,3 % | 568 | 21,3 % | 9.088 € | 0 von 12 | 90 % |
-| Gleitende Durchschnitte | -13,3 % | +7,2 % | -84,3 % | 485 | 23,7 % | 7.760 € | 0 von 12 | 90 % |
-| On-Balance-Volumen | -14,4 % | +6,2 % | -86,7 % | 550 | 15,5 % | 8.800 € | 0 von 12 | 25 % |
-| Bollinger-Bänder | -15,0 % | +9,2 % | -86,7 % | 527 | 37,4 % | 8.432 € | 0 von 12 | 0 % |
-| **MSCI World kaufen und halten** | +11,1 % | – | -33,6 % | 1 je Jahr | – | – | – | – |
+| Mehrheit aus allen sechs | -12,2 % | +9,4 % | -80,0 % | 550 | 26,5 % | 8.800 € | 2 von 12 | 100 % |
+| Ichimoku | -12,3 % | +9,1 % | -80,6 % | 414 | 23,9 % | 6.624 € | 0 von 12 | 100 % |
+| RSI | -13,1 % | -0,8 % | -82,0 % | 408 | 21,6 % | 6.568 € | 0 von 12 | 95 % |
+| Gleitende Durchschnitte | -13,3 % | +7,4 % | -83,6 % | 477 | 23,3 % | 7.632 € | 0 von 12 | 90 % |
+| MACD | -13,5 % | +10,6 % | -83,3 % | 571 | 21,9 % | 9.136 € | 0 von 12 | 85 % |
+| On-Balance-Volumen | -14,8 % | +6,2 % | -86,8 % | 588 | 16,5 % | 9.408 € | 0 von 12 | 10 % |
+| Bollinger-Bänder | -15,2 % | +9,8 % | -86,3 % | 544 | 38,4 % | 8.704 € | 0 von 12 | 5 % |
+| **MSCI World kaufen und halten** | +11,2 % | – | -33,6 % | 1 je Jahr | – | – | – | – |
 
-Zufällige Käufe mit denselben Regeln (20 Läufe): Median -13,9 % pro Jahr, die besten 10 % ab -13,3 %; größter Rückgang im Median -84,9 %; ohne Kosten im Median +6,4 %.
+Zufällige Käufe mit denselben Regeln (20 Läufe): Median -14,2 % pro Jahr, die besten 10 % ab -13,3 %; größter Rückgang im Median -84,9 %; ohne Kosten im Median +6,8 %.
 „Besser als Zufall“ = Anteil der Zufallsläufe, die die Strategie übertrifft.
 
 ## Je Prüfjahr
 
 | Jahr | Gleitende Durchschnitte | RSI | MACD | Bollinger-Bänder | On-Balance-Volumen | Ichimoku | Mehrheit aus allen sechs | MSCI World |
 |---|---|---|---|---|---|---|---|---|
-| 2015 | -6,1 % | -12,7 % | -11,7 % | -13,6 % | -4,8 % | -10,3 % | -10,5 % | +9,9 % |
-| 2016 | -16,1 % | -15,1 % | -15,9 % | -15,7 % | -15,6 % | -15,7 % | -16,6 % | +13,2 % |
-| 2017 | -16,1 % | -16,2 % | -16,9 % | -15,1 % | -15,5 % | -15,2 % | -14,9 % | +7,7 % |
+| 2015 | -6,0 % | -12,7 % | -11,7 % | -13,6 % | -4,8 % | -10,3 % | -10,5 % | +9,9 % |
+| 2016 | -16,1 % | -15,1 % | -15,6 % | -15,7 % | -15,6 % | -15,7 % | -15,8 % | +13,2 % |
+| 2017 | -16,1 % | -16,2 % | -16,9 % | -15,1 % | -15,5 % | -15,2 % | -16,4 % | +7,7 % |
 | 2018 | -16,0 % | -12,9 % | -12,7 % | -13,7 % | -14,1 % | -10,4 % | -3,8 % | -6,8 % |
-| 2019 | -16,4 % | +2,9 % | -12,7 % | -14,2 % | -16,6 % | -10,5 % | -13,0 % | +32,6 % |
-| 2020 | -8,6 % | -13,5 % | -13,7 % | -14,9 % | -14,5 % | -13,7 % | -12,5 % | +5,2 % |
-| 2021 | -15,1 % | -17,1 % | -13,4 % | -15,0 % | -16,5 % | -14,8 % | -12,6 % | +31,0 % |
-| 2022 | -15,4 % | -15,6 % | -13,8 % | -16,4 % | -15,8 % | -16,0 % | -7,8 % | -13,7 % |
-| 2023 | -8,4 % | -14,5 % | -13,9 % | -18,0 % | -14,3 % | -8,9 % | -10,5 % | +18,5 % |
-| 2024 | -15,8 % | -15,9 % | -11,4 % | -15,6 % | -16,0 % | +1,3 % | -13,1 % | +25,1 % |
+| 2019 | -16,4 % | +3,0 % | -12,7 % | -11,5 % | -16,6 % | -11,0 % | -16,8 % | +32,6 % |
+| 2020 | -8,6 % | -12,7 % | -13,7 % | -14,9 % | -14,5 % | -13,7 % | -12,5 % | +5,2 % |
+| 2021 | -15,3 % | -17,1 % | -13,4 % | -15,0 % | -16,5 % | -14,8 % | -11,3 % | +31,0 % |
+| 2022 | -15,4 % | -15,6 % | -13,8 % | -16,6 % | -15,7 % | -16,1 % | -8,0 % | -13,7 % |
+| 2023 | -8,4 % | -14,5 % | -13,9 % | -18,1 % | -14,3 % | -8,9 % | -10,5 % | +18,5 % |
+| 2024 | -12,6 % | -15,9 % | -11,4 % | -15,6 % | -16,6 % | +1,3 % | -13,1 % | +25,1 % |
 | 2025 | -12,6 % | -9,1 % | -11,8 % | -16,0 % | -15,4 % | -15,0 % | -10,0 % | +6,6 % |
-| 2026 | -14,6 % | -15,9 % | -13,7 % | -15,0 % | -15,7 % | -15,7 % | -15,4 % | +16,3 % |
+| 2026 | -14,4 % | -15,9 % | -13,7 % | -15,1 % | -15,7 % | -15,6 % | -15,4 % | +13,8 % |
 
 ## Kill Switch
 
@@ -51,7 +51,6 @@ Zufällige Käufe mit denselben Regeln (20 Läufe): Median -13,9 % pro Jahr, die
 - RSI: 2016: Rückgang vom Höchststand über 15 %
 - RSI: 2017: Rückgang vom Höchststand über 15 %
 - RSI: 2018: Rückgang vom Höchststand über 15 %
-- RSI: 2020: Rückgang vom Höchststand über 15 %
 - RSI: 2021: Rückgang vom Höchststand über 15 %
 - RSI: 2022: Rückgang vom Höchststand über 15 %
 - RSI: 2023: Rückgang vom Höchststand über 15 %
@@ -125,14 +124,14 @@ Wie Phase 4, aber ein Verkaufssignal zählt erst nach 20 Handelstagen (rund 4 Wo
 
 | Strategie | pro Jahr | größter Rückgang | Trades | Gebühren gesamt | Jahre besser als MSCI World | Kill Switch |
 |---|---|---|---|---|---|---|
-| On-Balance-Volumen | -10,5 % | -77,3 % | 451 | 7.248 € | 0 von 12 | 11× |
-| Mehrheit aus allen sechs | -11,4 % | -78,9 % | 503 | 8.048 € | 2 von 12 | 12× |
-| RSI | -11,6 % | -79,1 % | 454 | 7.328 € | 0 von 12 | 10× |
-| Bollinger-Bänder | -12,5 % | -82,9 % | 503 | 8.080 € | 0 von 12 | 11× |
-| Ichimoku | -12,7 % | -82,4 % | 417 | 6.672 € | 0 von 12 | 12× |
-| Gleitende Durchschnitte | -12,7 % | -83,1 % | 516 | 8.256 € | 0 von 12 | 12× |
-| MACD | -12,8 % | -83,2 % | 438 | 7.008 € | 1 von 12 | 12× |
-| Zufällige Käufe (Median) | -12,8 % | – | – | – | – | – |
+| On-Balance-Volumen | -10,8 % | -77,3 % | 451 | 7.248 € | 0 von 12 | 11× |
+| Mehrheit aus allen sechs | -11,7 % | -78,9 % | 503 | 8.048 € | 2 von 12 | 12× |
+| RSI | -11,8 % | -79,0 % | 454 | 7.328 € | 0 von 12 | 10× |
+| Bollinger-Bänder | -12,7 % | -82,8 % | 503 | 8.080 € | 0 von 12 | 11× |
+| Gleitende Durchschnitte | -13,0 % | -82,9 % | 513 | 8.208 € | 0 von 12 | 12× |
+| MACD | -13,1 % | -83,1 % | 441 | 7.056 € | 1 von 12 | 12× |
+| Ichimoku | -13,2 % | -82,8 % | 419 | 6.704 € | 0 von 12 | 12× |
+| Zufällige Käufe (Median) | -13,2 % | – | – | – | – | – |
 
 ## Variante B: Weniger, größere Positionen
 
@@ -140,14 +139,14 @@ Höchstens 3 Positionen mit bis zu 33 % des Kontos; damit sie wirklich größer 
 
 | Strategie | pro Jahr | größter Rückgang | Trades | Gebühren gesamt | Jahre besser als MSCI World | Kill Switch |
 |---|---|---|---|---|---|---|
-| Ichimoku | -8,9 % | -69,9 % | 365 | 5.880 € | 0 von 12 | 10× |
-| Mehrheit aus allen sechs | -10,2 % | -75,6 % | 377 | 6.056 € | 1 von 12 | 11× |
-| RSI | -10,2 % | -76,7 % | 352 | 5.672 € | 2 von 12 | 10× |
-| MACD | -10,4 % | -76,4 % | 455 | 7.296 € | 1 von 12 | 11× |
-| Gleitende Durchschnitte | -11,0 % | -76,9 % | 379 | 6.080 € | 0 von 12 | 11× |
-| On-Balance-Volumen | -12,4 % | -80,5 % | 429 | 6.864 € | 2 von 12 | 12× |
-| Bollinger-Bänder | -12,9 % | -83,5 % | 543 | 8.688 € | 0 von 12 | 12× |
-| Zufällige Käufe (Median) | -11,0 % | – | – | – | – | – |
+| Ichimoku | -8,4 % | -66,7 % | 367 | 5.936 € | 0 von 12 | 9× |
+| Mehrheit aus allen sechs | -10,3 % | -75,2 % | 376 | 6.040 € | 1 von 12 | 11× |
+| RSI | -10,5 % | -76,6 % | 352 | 5.672 € | 2 von 12 | 10× |
+| MACD | -10,7 % | -76,4 % | 453 | 7.264 € | 1 von 12 | 11× |
+| Gleitende Durchschnitte | -11,7 % | -78,0 % | 370 | 5.936 € | 0 von 12 | 11× |
+| On-Balance-Volumen | -12,8 % | -80,7 % | 429 | 6.864 € | 2 von 12 | 12× |
+| Bollinger-Bänder | -13,3 % | -83,5 % | 543 | 8.688 € | 0 von 12 | 12× |
+| Zufällige Käufe (Median) | -12,4 % | – | – | – | – | – |
 
 ## Variante A + B zusammen
 
@@ -155,14 +154,14 @@ Beide Änderungen gleichzeitig.
 
 | Strategie | pro Jahr | größter Rückgang | Trades | Gebühren gesamt | Jahre besser als MSCI World | Kill Switch |
 |---|---|---|---|---|---|---|
-| Bollinger-Bänder | -6,2 % | -59,8 % | 419 | 6.752 € | 1 von 12 | 9× |
-| MACD | -7,5 % | -67,4 % | 373 | 5.968 € | 2 von 12 | 12× |
-| On-Balance-Volumen | -8,8 % | -70,9 % | 327 | 5.248 € | 1 von 12 | 11× |
-| RSI | -9,0 % | -72,7 % | 357 | 5.752 € | 1 von 12 | 10× |
-| Mehrheit aus allen sechs | -9,7 % | -73,5 % | 370 | 5.944 € | 1 von 12 | 11× |
-| Gleitende Durchschnitte | -10,7 % | -76,8 % | 370 | 5.936 € | 0 von 12 | 11× |
-| Ichimoku | -11,2 % | -78,0 % | 356 | 5.696 € | 0 von 12 | 12× |
-| Zufällige Käufe (Median) | -8,6 % | – | – | – | – | – |
+| Bollinger-Bänder | -6,3 % | -59,5 % | 419 | 6.752 € | 1 von 12 | 9× |
+| MACD | -7,7 % | -67,4 % | 373 | 5.968 € | 2 von 12 | 12× |
+| On-Balance-Volumen | -9,0 % | -70,8 % | 327 | 5.248 € | 1 von 12 | 11× |
+| RSI | -9,3 % | -72,7 % | 357 | 5.752 € | 1 von 12 | 10× |
+| Ichimoku | -10,6 % | -75,1 % | 356 | 5.720 € | 0 von 12 | 11× |
+| Gleitende Durchschnitte | -11,4 % | -78,0 % | 352 | 5.648 € | 0 von 12 | 11× |
+| Mehrheit aus allen sechs | -11,6 % | -78,3 % | 356 | 5.696 € | 0 von 12 | 12× |
+| Zufällige Käufe (Median) | -10,3 % | – | – | – | – | – |
 
 ## Die Strategien
 

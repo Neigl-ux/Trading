@@ -10,7 +10,9 @@ Skalierung, Kern und Baum werden nur im Lernzeitraum angepasst (alles steckt im 
 from __future__ import annotations
 
 import math
+import re
 import time
+from collections import Counter
 from typing import Any, Callable
 
 import numpy as np
@@ -18,7 +20,8 @@ import pandas as pd
 from sklearn.metrics import log_loss, roc_auc_score
 
 from ..risk import RiskConfig, RiskManager
-from ..strategy_test import Panel, _chain, _score, simulate, stats, year_bounds
+from ..strategy_test import Panel, _chain, _score, simulate, span_years, stats, year_bounds
+from . import features
 from .features import FEATURES
 from .models import MODEL_NAMES, Calibrated, fit_calibrated, svm_grid, tree_grid
 
@@ -69,6 +72,16 @@ def windows(data: pd.DataFrame, year: int, learn_years: int) -> tuple[pd.Series,
     return fit, cal, test
 
 
+def final_windows(data: pd.DataFrame, learn_years: int) -> tuple[pd.Series, pd.Series]:
+    """Fenster für das endgültige Modell: die letzten 12 Monate kalibrieren, die Jahre davor lernen – gleich lang wie
+    in der Prüfung. (Kalenderjahre gingen im Januar schief: 0 bis 20 Tage Kalibrierung oder Abbruch.)"""
+    d, has_y = data["date"], data["y"].notna()
+    end = d[has_y].max()
+    cal_start = end - pd.DateOffset(years=1) + pd.Timedelta(days=1)
+    fit = (d >= cal_start - pd.DateOffset(years=learn_years)) & (d < cal_start) & (data["label_end"] < cal_start) & has_y
+    return fit, (d >= cal_start) & has_y
+
+
 def train_one(kind: str, data: pd.DataFrame, fit: pd.Series, cal: pd.Series, cfg: dict, level: int) -> Calibrated:
     seed = int(cfg["training"]["zufallssaat"])
     rng = np.random.default_rng(seed)
@@ -108,7 +121,7 @@ def walk_forward(data: pd.DataFrame, cfg: dict, *, level: int = 1, kinds: tuple[
             t0 = time.time()
             m = train_one(k, data, fit, cal, cfg, level)
             p = m.predict(X_test)
-            part = data.loc[test, ["date", "sym", "y", "fwd"]].copy()
+            part = data.loc[test, ["date", "sym", "y", "fwd", "atr_pct"]].copy()
             part["kind"], part["p"] = k, p
             preds.append(part)
             met = forecast_metrics(p, y_test, m.base_rate)
@@ -132,6 +145,7 @@ def walk_forward(data: pd.DataFrame, cfg: dict, *, level: int = 1, kinds: tuple[
         hi = sel[sel["p"] >= lo]
         met["kaufbereich"] = {"ab": lo, "n": int(len(hi)), "prognose": float(hi["p"].mean()) if len(hi) else None,
                               "eingetreten": float(hi["y"].mean()) if len(hi) else None}
+        met["schwankung"] = _volatility_test(sel)
         overall[k] = met
     return {"jahre": [y for y in years if any(x["jahr"] == y for x in per_year[kinds[0]])],
             "je_jahr": per_year, "gesamt": overall, "einstellungen": chosen, "prognosen": allp}
@@ -161,6 +175,18 @@ def trade_details(log: list[dict[str, Any]]) -> dict[str, Any]:
     return {"haltedauer_tage": float(np.mean(holds)) if holds else None}
 
 
+def best_threshold(panel: Panel, P: np.ndarray, exit_: np.ndarray, s: int, e: int, cfg: dict, rm: RiskManager) -> float:
+    """Kaufschwelle nach dem Ergebnis in einem bereits vergangenen Zeitraum (nur echte Prüfprognosen)."""
+    horizon = int(cfg["ziel"]["horizont_tage"])
+    return float(max(cfg["handel"]["schwellen"], key=lambda t: _score(stats(
+        simulate(panel, np.nan_to_num(P, nan=0) >= t, exit_, s, e, rm=rm, min_hold=horizon, rank=P)["equity"], rm.cfg.start_capital))))
+
+
+def _reject_reasons(log: list[dict[str, Any]]) -> Counter:
+    """Warum wurden Käufe abgelehnt? (Datum und Zahlen gekürzt, damit gleiche Gründe zusammenfallen)"""
+    return Counter(re.sub(r"\d{4}-\d\d-\d\d", "…", x["reason"]) for x in log if x["side"] == "buy" and not x["ok"])
+
+
 def trade(panel: Panel, preds: pd.DataFrame, years: list[int], cfg: dict, rm: RiskManager) -> dict[str, Any]:
     h = cfg["handel"]
     P = prob_matrix(panel, preds)
@@ -168,18 +194,19 @@ def trade(panel: Panel, preds: pd.DataFrame, years: list[int], cfg: dict, rm: Ri
     exit_ = np.nan_to_num(P, nan=1.0) < float(h["verkauf_unter"])
     cap = rm.cfg.start_capital
     curve, trades, fees, kills, yrs, holds = [], [], 0.0, [], [], []
+    rejected, n_signals = Counter(), 0
     thr = float(h["start_schwelle"])
     prev: tuple[int, int] | None = None
     for y in years:
         if prev is not None:  # Schwelle am Vorjahr wählen – dessen Prognosen waren selbst schon Prüfprognosen
-            best = max(h["schwellen"], key=lambda t: _score(stats(
-                simulate(panel, np.nan_to_num(P, nan=0) >= t, exit_, *prev, rm=rm, min_hold=horizon, rank=P)["equity"], cap)))
-            thr = float(best)
+            thr = best_threshold(panel, P, exit_, *prev, cfg, rm)
         s, e = year_bounds(panel, y)
         r = simulate(panel, np.nan_to_num(P, nan=0) >= thr, exit_, s, e, rm=rm, min_hold=horizon, rank=P)
         st = stats(r["equity"], cap, r["trades"])
         yrs.append({"jahr": y, "rendite": st["rendite"], "max_rueckgang": st["max_rueckgang"], "trades": st["trades"],
-                    "schwelle": thr, "gestoppt": r["kills"]})
+                    "schwelle": thr, "gestoppt": r["kills"], "kaufsignale": int((np.nan_to_num(P[s:e], nan=0) >= thr).sum())})
+        n_signals += yrs[-1]["kaufsignale"]
+        rejected += _reject_reasons(r["log"])
         curve.append(r["equity"] / cap)
         trades += r["trades"]
         fees += r["fees"]
@@ -189,8 +216,11 @@ def trade(panel: Panel, preds: pd.DataFrame, years: list[int], cfg: dict, rm: Ri
             holds.append(d["haltedauer_tage"])
         prev = (s, e)
     chained = _chain(curve) * cap
-    out = stats(chained, cap, trades)
+    out = stats(chained, cap, trades, span_years(panel, years))
+    if prev is not None:   # Schwelle für heutige Prognosen: gleiches Verfahren, letzte 12 Monate mit Prüfprognosen
+        out["schwelle_aktuell"] = best_threshold(panel, P, exit_, max(0, prev[1] - 261), prev[1], cfg, rm)
     out.update({"gebuehren": round(fees, 2), "jahre": yrs, "kill_switch": kills,
+                "kaufsignale": n_signals, "abgelehnt": dict(rejected.most_common(6)),
                 "haltedauer_tage": float(np.mean(holds)) if holds else None,
                 "anteil_positive_jahre": float(np.mean([x["rendite"] > 0 for x in yrs])) if yrs else 0.0,
                 "chained": chained})
@@ -209,6 +239,7 @@ def admission(kind: str, forecast: dict[str, Any], trading: dict[str, Any], msci
          (forecast.get("anteil_jahre_brier_skill_positiv") or 0) >= z["min_anteil_jahre_brier_skill"]),
         ("Kalibrierung (ECE)", forecast.get("ece"), f"≤ {z['max_ece']}", (forecast.get("ece") if forecast.get("ece") is not None else 1) <= z["max_ece"]),
         _buy_zone_check(forecast.get("kaufbereich") or {}, z),
+        _direction_check(forecast, z),
         ("Rendite nach Kosten über MSCI World", trading.get("cagr"), f"> {msci_cagr:.3f}" if msci_cagr is not None else "MSCI fehlt",
          msci_cagr is not None and trading.get("cagr", -1) > msci_cagr if z["besser_als_msci"] else True),
         ("Besser als Zufall (beste 10 %)", trading.get("cagr"), f"> {random_p90:.3f}" if random_p90 is not None else "Zufall fehlt",
@@ -220,6 +251,23 @@ def admission(kind: str, forecast: dict[str, Any], trading: dict[str, Any], msci
             for n, v, g, ok in checks]
     passed = all(r["ok"] for r in rows)
     return {"modell": kind, "status": "Für Phase 7 zugelassen" if passed else "Nicht freigegeben", "zugelassen": passed, "pruefungen": rows}
+
+
+def _volatility_test(sel: pd.DataFrame) -> dict[str, Any]:
+    """Sagt das Modell die Richtung voraus oder nur, dass sich ein Wert stark bewegt?
+    Vergleich mit der bloßen Schwankungsbreite (ATR %) und mit Rückgängen gleicher Größe."""
+    up = sel["y"] == 1
+    move = sel.loc[up, "fwd"].min() if up.any() else None
+    down = sel["fwd"] <= -move if move is not None else up
+    auc = lambda y, x: float(roc_auc_score(y, x)) if 0 < y.sum() < len(y) else None  # noqa: E731
+    return {"auc_nur_atr": auc(up, sel["atr_pct"]), "auc_rueckgang": auc(down, sel["p"])}
+
+
+def _direction_check(forecast: dict[str, Any], z: dict) -> tuple:
+    a, b = forecast.get("auc"), (forecast.get("schwankung") or {}).get("auc_nur_atr")
+    lead = a - b if a is not None and b is not None else None
+    need = z["min_vorsprung_schwankung"]
+    return ("Mehr als bloße Schwankung", lead, f"AUC mindestens {need} über der reinen Schwankungsbreite", lead is not None and lead >= need)
 
 
 def _buy_zone_check(kb: dict[str, Any], z: dict) -> tuple:
@@ -246,6 +294,25 @@ def leak_check(data: pd.DataFrame, cfg: dict, years: list[int]) -> dict[str, Any
         out.append({"jahr": y, "auc": float(roc_auc_score(data.loc[test, "y"], p))})
     return {"beschreibung": "Baum mit zufällig vertauschter Zielgröße trainiert; ohne Leck liegt die AUC bei etwa 0,50.",
             "ergebnisse": out, "ok": all(abs(x["auc"] - 0.5) < 0.03 for x in out)}
+
+
+def future_check(frames: dict[str, pd.DataFrame], bench_sym: str, data: pd.DataFrame, *, horizon: int, min_move: float,
+                 industry: dict[str, str] | None, news_hist: pd.DataFrame | None) -> dict[str, Any]:
+    """Echte Suche nach einem Blick in die Zukunft: Alle Quellen werden an zwei Stichtagen abgeschnitten (Nachrichten
+    einen Tag früher) und die Eingangsgrößen neu berechnet. Ändert sich dadurch der Wert am Stichtag, steckte Wissen
+    von später darin. Das kann die Gegenprobe mit vertauschter Zielgröße nicht erkennen."""
+    days = np.sort(data["date"].unique())
+    bad, checked = set(), 0
+    for q in (0.5, 0.95):
+        t = pd.Timestamp(days[int(len(days) * q)])
+        part = features.build_dataset({s: f[f.index <= t] for s, f in frames.items()}, bench_sym, horizon=horizon, min_move=min_move,
+                                      industry=industry, news_hist=None if news_hist is None else news_hist[news_hist.index < t])
+        a = part[part["date"] == t].set_index("sym")[FEATURES]
+        b = data[data["date"] == t].set_index("sym")[FEATURES].reindex(a.index)
+        checked += len(a)
+        differs = ((a - b).abs() > 1e-6 * (1 + b.abs())) | b.isna()
+        bad |= set(differs.columns[differs.mean() > 0.02])   # einzelne bereinigte Ausreißer sind kein Leck
+    return {"geprueft": checked, "auffaellig": sorted(bad), "ok": checked > 0 and not bad}
 
 
 def default_rm() -> RiskManager:

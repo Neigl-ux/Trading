@@ -15,6 +15,7 @@ import argparse
 import json
 import math
 import os
+import signal
 import time
 import traceback
 from datetime import datetime, timedelta, timezone
@@ -27,7 +28,7 @@ import pandas as pd
 
 from ..config import ROOT
 from . import load_config
-from .features import FEATURE_NAMES_DE, FEATURES, build_dataset
+from .features import FEATURE_NAMES_DE, FEATURES, build_dataset, clean
 from .models import MODEL_NAMES
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -77,7 +78,8 @@ def load_inputs() -> tuple[dict, dict, pd.DataFrame | None, dict]:
     from .earnings import industries
 
     meta = st.universe()
-    frames = st.load_yahoo_ohlc(meta)
+    frames = drop_running(st.load_yahoo_ohlc(meta), meta, datetime.now(BERLIN))
+    _check_complete(meta, frames, st.BENCH)
     try:
         ind = industries([s for s, m in meta.items() if m["kind"] == "aktie" and s in frames])
     except Exception as err:  # noqa: BLE001
@@ -88,6 +90,31 @@ def load_inputs() -> tuple[dict, dict, pd.DataFrame | None, dict]:
     if p.exists():
         hist = pd.read_csv(p, parse_dates=["date"]).set_index("date")
     return meta, frames, hist, ind
+
+
+def drop_running(frames: dict[str, pd.DataFrame], meta: dict, now: datetime) -> dict[str, pd.DataFrame]:
+    """Tageskerze von heute weglassen, solange die Börse noch handelt – sonst gälte ein Zwischenstand als Schlusskurs."""
+    out = {}
+    for s, f in frames.items():
+        zone, close = (ZoneInfo("America/New_York"), 16 * 60 + 15) if meta.get(s, {}).get("usd") else (BERLIN, 17 * 60 + 50)
+        loc = now.astimezone(zone)
+        last_full = pd.Timestamp(loc.date()) - pd.Timedelta(days=0 if loc.hour * 60 + loc.minute >= close else 1)
+        out[s] = f[f.index <= last_full]
+    return out
+
+
+def _check_complete(meta: dict, frames: dict[str, pd.DataFrame], bench: str) -> None:
+    """Lieber abbrechen als mit Rumpfdaten trainieren (z. B. wenn die Quelle Abfragen drosselt)."""
+    n = sum(1 for s in meta if s in frames and len(frames[s]) >= 260)
+    if n < 0.7 * len(meta):
+        raise RuntimeError(f"Kursdaten unvollständig: nur {n} von {len(meta)} Werten geladen")
+    if bench not in frames or len(frames[bench]) < 260:
+        raise RuntimeError(f"Kursdaten für den MSCI World ({bench}) fehlen")
+
+
+def _cleaned(inputs: tuple | None) -> tuple:
+    meta, frames, hist, ind = inputs or load_inputs()
+    return meta, {s: clean(f) for s, f in frames.items()}, hist, ind
 
 
 # ---------------------------------------------------------------- Training und Prüfung
@@ -101,7 +128,7 @@ def train(level: int = 1, inputs: tuple | None = None) -> dict[str, Any]:
     t0 = time.time()
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     status(f"Training Stufe {level}", 0.02, "Lade Kursdaten …")
-    meta, frames, hist, ind = inputs or load_inputs()
+    meta, frames, hist, ind = _cleaned(inputs)
     horizon, move = int(cfg["ziel"]["horizont_tage"]), float(cfg["ziel"]["mindestbewegung_prozent"]) / 100
     data = build_dataset(frames, st.BENCH, horizon=horizon, min_move=move, industry=ind, news_hist=hist)
     status(f"Training Stufe {level}", 0.08, f"{len(data):,} Zeilen aus {data['sym'].nunique()} Werten".replace(",", "."))
@@ -120,6 +147,7 @@ def train(level: int = 1, inputs: tuple | None = None) -> dict[str, Any]:
     rm = ev.default_rm()
     cap = rm.cfg.start_capital
     trading = {k: ev.trade(panel, wf["prognosen"][wf["prognosen"]["kind"] == k], years, cfg, rm) for k in ("svm", "tree")}
+    span = st.span_years(panel, years)
     status(f"Training Stufe {level}", 0.75, "Vergleich mit MSCI World, Zufall und Phase 5 …")
     bench_years = {}
     msci = None
@@ -130,36 +158,39 @@ def train(level: int = 1, inputs: tuple | None = None) -> dict[str, Any]:
             eq = st.buy_and_hold(panel, st.BENCH, s, e, rm)
             bench_years[y] = st.stats(eq, cap)["rendite"]
             curve.append(eq / cap)
-        msci = st.stats(st._chain(curve) * cap, cap)
+        msci = st.stats(st._chain(curve) * cap, cap, years=span)
         msci["jahre"] = [{"jahr": y, "rendite": bench_years[y]} for y in years]
     rng = np.random.default_rng(42)
     rand = []
     for _ in range(10):
         en, ex = st.random_signals(panel, rng, p_entry=0.01, hold=20)
         curve = [st.simulate(panel, en, ex, *st.year_bounds(panel, y), rm=rm)["equity"] / cap for y in years]
-        rand.append(st.stats(st._chain(curve) * cap, cap)["cagr"])
+        rand.append(st.stats(st._chain(curve) * cap, cap, years=span)["cagr"])
     random_res = {"cagr_median": float(np.median(rand)), "cagr_p90": float(np.percentile(rand, 90)), "laeufe": len(rand)}
     tech = [st.walk_forward(panel, s, years, rm, bench_years) for s in STRATEGIES]
     tech_best = max(tech, key=lambda r: r["cagr"])
     status(f"Training Stufe {level}", 0.85, "Zulassungsprüfung und Gegenprobe auf Datenlecks …")
     leak = ev.leak_check(data, cfg, years)
+    leak["zukunft"] = ev.future_check(frames, st.BENCH, data, horizon=horizon, min_move=move, industry=ind, news_hist=hist)
+    leak["ok"] = leak["ok"] and leak["zukunft"]["ok"]
     admissions = {k: ev.admission(k, wf["gesamt"][k], trading[k], msci["cagr"] if msci else None, random_res["cagr_p90"], cfg)
                   for k in ("svm", "tree")}
     if not leak["ok"]:
         for a in admissions.values():
             a["zugelassen"], a["status"] = False, "Nicht freigegeben"
-            a["pruefungen"].append({"pruefung": "Gegenprobe Datenleck", "wert": None, "grenze": "AUC ≈ 0,50", "ok": False})
+            a["pruefungen"].append({"pruefung": "Gegenprobe Datenleck", "wert": None, "grenze": "AUC ≈ 0,50 und kein Zukunftswissen in den Eingangsgrößen", "ok": False})
 
     # Endgültige Modelle auf den neuesten Daten (gleiches Verfahren wie im Walk-Forward)
     status(f"Training Stufe {level}", 0.92, "Trainiere die aktuellen Modelle …")
-    last_year = int(data["date"].max().year)
-    fit, cal, _ = ev.windows(data, last_year + 1, int(cfg["training"]["lernjahre"]))
+    fit, cal = ev.final_windows(data, int(cfg["training"]["lernjahre"]))
     reg = Registry()
     versions = {}
     for k in ("svm", "tree", "base"):
         m = ev.train_one(k, data, fit, cal, cfg, level)
         m.meta.update({"trainingsperiode": [str(data.loc[fit, "date"].min().date()), str(data.loc[cal, "date"].max().date())],
                        "features": FEATURES, "stufe": level})
+        if k in trading:
+            m.meta["schwelle"] = trading[k]["schwelle_aktuell"]
         adm = admissions.get(k, {"zugelassen": False, "status": "Messlatte"})
         score = wf["gesamt"][k]["brier_skill"] or -1
         metrics = {"prognose": {x: wf["gesamt"][k].get(x) for x in ("auc", "brier", "brier_skill", "log_loss", "ece", "trefferquote")},
@@ -237,7 +268,7 @@ def _f(x: Any, nd: int = 3) -> str:
 def markdown(r: dict[str, Any]) -> str:
     y0, y1 = r["pruefjahre"]
     L = ["# Phase 6 – KI-Analyse: Prüfbericht", "",
-         f"Stand {r['erstellt'][:10]}, Ausbaustufe {r['stufe']}, {r['werte']} Werte, {r['zeilen']:,} Datenzeilen, Prüfjahre {y0}–{y1}.".replace(",", "."),
+         f"Stand {r['erstellt'][:10]}, Ausbaustufe {r['stufe']}, {r['werte']} Werte, {format(r['zeilen'], ',').replace(',', '.')} Datenzeilen, Prüfjahre {y0}–{y1}.",
          f"Ziel: Wahrscheinlichkeit, dass ein Kauf zur Eröffnung des nächsten Handelstags nach {r['ziel']['horizont_tage']} Handelstagen "
          f"mindestens {r['ziel']['mindestbewegung_prozent']:g} % im Plus liegt.", "",
          "## Prognosequalität (nur Prüfjahre)", "",
@@ -259,6 +290,11 @@ def markdown(r: dict[str, Any]) -> str:
         mw = v["msci_world"]
         L.append(f"| MSCI World halten | {_p(mw['cagr'])} | {_p(mw['max_rueckgang'])} | {_f(mw['sharpe'], 2)} | {_f(mw['sortino'], 2)} | – | 1 je Jahr | – | – | – |")
     L.append(f"| Zufällige Käufe (Median, beste 10 % ab) | {_p(v['zufall']['cagr_median'])} ({_p(v['zufall']['cagr_p90'])}) | – | – | – | – | – | – | – | – |")
+    L += ["", "Warum aus Kaufsignalen oft kein Trade wird (Phase-4-Regeln):", ""]
+    for k, t in r["handel"].items():
+        why = "; ".join(f"{n}× {g}" for g, n in t["abgelehnt"].items()) or "keine Ablehnungen"
+        L.append(f"- {MODEL_NAMES[k]}: {t['kaufsignale']} Signale, {t['trades']} Trades. Abgelehnt: {why}")
+    L.append("- Je Tag werden höchstens die 10 stärksten Signale geprüft, und höchstens 5 Positionen sind gleichzeitig offen.")
     L += ["", "## Zulassung für Phase 7", ""]
     for k, a in r["zulassung"].items():
         L += [f"**{MODEL_NAMES[k]}: {a['status']}**", ""]
@@ -268,6 +304,9 @@ def markdown(r: dict[str, Any]) -> str:
         L.append("")
     lk = r["leckpruefung"]
     L += ["## Gegenprobe auf Datenlecks", "", lk["beschreibung"], ""] + [f"- {x['jahr']}: AUC {_f(x['auc'])}" for x in lk["ergebnisse"]]
+    zk = lk["zukunft"]
+    L += ["", "Zweite Prüfung: Eingangsgrößen an zwei Stichtagen nur mit den damals vorhandenen Daten neu berechnet "
+              f"({zk['geprueft']} Zeilen). " + ("Keine Abweichung." if zk["ok"] else f"Abweichung bei: {', '.join(FEATURE_NAMES_DE[x] for x in zk['auffaellig'])}.")]
     L += ["", f"Ergebnis: {'unauffällig' if lk['ok'] else 'AUFFÄLLIG – Modelle gesperrt'}", "", "## Grenzen", ""] + [f"- {x}" for x in r["grenzen"]]
     return "\n".join(L) + "\n"
 
@@ -279,7 +318,7 @@ def predict(inputs: tuple | None = None) -> dict[str, Any]:
 
     cfg = load_config()
     status("Prognosen", 0.1, "Lade Kursdaten …")
-    meta, frames, hist, ind = inputs or load_inputs()
+    meta, frames, hist, ind = _cleaned(inputs)
     data = build_dataset(frames, st.BENCH, horizon=int(cfg["ziel"]["horizont_tage"]),
                          min_move=float(cfg["ziel"]["mindestbewegung_prozent"]) / 100, industry=ind, news_hist=hist)
     reg = Registry()
@@ -300,12 +339,20 @@ def predict(inputs: tuple | None = None) -> dict[str, Any]:
     newest = data["date"].max()
     X = last[FEATURES].to_numpy(float)
     P = {k: m.predict(X) for k, m in models.items()}
-    thr = float(cfg["handel"]["start_schwelle"])
+    start = float(cfg["handel"]["start_schwelle"])
+    limits = {k: float(m.meta.get("schwelle", start)) for k, m in models.items() if k != "base"}   # wie im Handelstest gewählt
+    thr = min(limits.values(), default=start)
+    today = pd.Timestamp(datetime.now(BERLIN).date())
+    market_day = frames[st.BENCH].index[-1] if st.BENCH in frames and len(frames[st.BENCH]) else None
     rows = []
     for i, (_, r) in enumerate(last.iterrows()):
         sym = r["sym"]
-        age = (newest - r["date"]).days
-        quality = "ausreichend" if age <= 4 else "veraltet"
+        if (newest - r["date"]).days > 4 or (today - r["date"]).days > 6:
+            quality = "veraltet"
+        elif market_day is None or (r["date"] - market_day).days > 4:
+            quality = "Marktdaten veraltet"      # MSCI-World-ETF hinkt hinterher: Markt-Eingangsgrößen stimmen nicht
+        else:
+            quality = "ausreichend"
         ps, pt = (P.get("svm", [None] * len(X))[i], P.get("tree", [None] * len(X))[i])
         base = P["base"][i] if "base" in P else 0.5
         # Übereinstimmung gemessen an der Grundrate (typische Wahrscheinlichkeit): beide darüber, beide darunter oder uneins
@@ -317,16 +364,17 @@ def predict(inputs: tuple | None = None) -> dict[str, Any]:
                 continue
             lift = p - base
             sig.append({"modell": MODEL_NAMES[k], "version": info[k]["version"], "p_positiv": float(p), "p_negativ": float(1 - p),
+                        "schwelle": limits[k],
                         "signalstaerke": "stark" if lift >= 0.10 else "mittel" if lift >= 0.05 else "schwach" if lift > 0 else "keine",
                         "zugelassen": info[k]["zugelassen"]})
         allowed = all(info[k]["zugelassen"] for k in ("svm", "tree") if k in info)
-        buy = any(s["p_positiv"] >= thr for s in sig)
+        buy = any(s["p_positiv"] >= s["schwelle"] for s in sig)
         rows.append({
             "symbol": sym, "id": meta.get(sym, {}).get("id", sym), "name": meta.get(sym, {}).get("name", sym),
-            "kurs": float(frames[sym]["close"].iloc[-1]), "datum": str(r["date"].date()),
+            "kurs": float(frames[sym]["close"].loc[r["date"]]), "datum": str(r["date"].date()),
             "zeitraum": f"{cfg['ziel']['horizont_tage']} Handelstage ab Eröffnung des nächsten Handelstags",
             "grundrate": float(base), "signale": sig, "uebereinstimmung": f"einig: {side}" if agree else "widersprüchlich" if agree is False else "–",
-            "status": ("Kaufsignal" if buy and allowed else "Kaufsignal (Modell nicht freigegeben – nur Beobachtung)" if buy else "kein Signal"),
+            "status": (f"kein Signal (Daten: {quality})" if buy and quality != "ausreichend" else "Kaufsignal" if buy and allowed else "Kaufsignal (Modell nicht freigegeben – nur Beobachtung)" if buy else "kein Signal"),
             "datenqualitaet": quality,
         })
     rows.sort(key=lambda x: -max([s["p_positiv"] for s in x["signale"]] or [0]))
@@ -350,71 +398,164 @@ def earnings_job(inputs: tuple | None = None) -> dict[str, Any]:
     return out
 
 
+def gegenwind_job(_inputs: tuple | None = None) -> dict[str, Any]:
+    """Eigene Daytrading-Regel „Gegenwind“: Rückblick und Vorwärtstest. Kurse in Handelswährung, damit die
+    Eröffnungslücke nicht durch den Wechselkurs verfälscht wird."""
+    from .. import strategy_test as st
+    from .gegenwind import run
+
+    try:
+        meta = {s: {**m, "usd": False} for s, m in st.universe().items() if m["kind"] == "aktie"}
+        close_at = {s: {"usd": "." not in s} for s in meta}      # Handelsschluss je Heimatbörse
+        frames = drop_running(st.load_yahoo_ohlc(meta), close_at, datetime.now(BERLIN))
+        out = run({s: clean(f) for s, f in frames.items()}, {s: m["name"] for s, m in meta.items()})
+        write_output("ki_gegenwind.json", out)
+        return out
+    except Exception as err:  # noqa: BLE001 – ein Ausfall hier darf Prognosen und Training nicht aufhalten
+        print(f"Gegenwind nicht aktualisiert: {type(err).__name__}: {err}", flush=True)
+        return {}
+
+
 # ---------------------------------------------------------------- Dauerdienst
 def worker() -> None:
     """Plant die Arbeit selbst. Reihenfolge der Dringlichkeit:
     1. Prognosen nach US-Börsenschluss (werktags ab 22:45) und Quartalszahlen (morgens und abends)
     2. Neu trainieren, wenn das letzte Training ≥ 7 Tage alt ist und ≥ 5 neue Handelstage vorliegen
+       Ein Abend, der wegen einer langen Rechnung verpasst wurde, wird nachgeholt.
     3. Sonst rechnen: höhere Ausbaustufen (genauere SVM, mehr Daten, größere Baum-Suche) als Herausforderer –
        sie werden genauso geprüft und ersetzen den Champion nur, wenn sie zugelassen UND besser sind."""
     from .registry import Registry
 
     cfg = load_config()
     state_file = Path(os.environ.get("TA_MODEL_DIR", str(ROOT / "models"))) / "worker.json"
-    state: dict[str, Any] = json.loads(state_file.read_text()) if state_file.exists() else {}
+    state = _read_state(state_file)
 
     def save() -> None:
         state_file.parent.mkdir(parents=True, exist_ok=True)
-        state_file.write_text(json.dumps(state))
+        tmp = state_file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(state))
+        tmp.replace(state_file)              # nie eine halb geschriebene Datei hinterlassen
+
+    def fail(job: str, msg: str) -> None:
+        state[f"fehler_{job}"] = datetime.now(BERLIN).isoformat()
+        fails = state.setdefault("fehlversuche", {})
+        fails[job] = fails.get(job, 0) + 1
+        if job.startswith("stufe") and fails[job] >= 2:  # z. B. zu wenig Arbeitsspeicher: Stufe überspringen
+            state.setdefault("stufen_erledigt", []).append(int(job.split()[-1]))
+            msg += " – Stufe nach 2 Versuchen übersprungen (zu wenig Arbeitsspeicher?)"
+        status("Fehler", None, msg)
+        try:
+            Registry().log_run(job, datetime.now(timezone.utc).isoformat(timespec="seconds"), 0, False, msg)
+        except Exception:  # noqa: BLE001
+            pass
+
+    # Der letzte Lauf endete mitten in einer Aufgabe, ohne eine Ausnahme auszulösen: harter Abbruch (Speichergrenze).
+    if aborted := state.pop("laufend", None):
+        fail(aborted, f"{aborted}: Dienst wurde während der Aufgabe hart beendet")
+        save()
+    _exit_on_sigterm()
 
     while True:
         now = datetime.now(BERLIN)
-        today = now.date().isoformat()
-        job = None
+        job = _next_job(state, cfg, now)
+        if job is None:
+            status("bereit", None, "Alle Aufgaben erledigt – nächstes Training, sobald genug neue Kursdaten vorliegen", naechste_pruefung=(now + timedelta(minutes=15)).isoformat())
+            time.sleep(900)
+            continue
+        state["laufend"] = job
+        save()
         try:
-            if now.weekday() < 5 and now.hour * 60 + now.minute >= 22 * 60 + 45 and state.get("prognose_tag") != today:
-                job = "prognose"
+            if job == "prognose":
                 inputs = load_inputs()
                 earnings_job(inputs)
                 predict(inputs)
-                state["prognose_tag"] = today
-            elif now.hour >= 7 and state.get("quartale_tag") != today:
-                job = "quartale"
+                _side_job(gegenwind_job, inputs)
+                state["prognose_tag"] = _forecast_slot(now)
+            elif job == "quartale":
                 earnings_job()
-                state["quartale_tag"] = today
-            elif _train_due(state, cfg, now):
-                job = "training"
+                state["quartale_tag"] = now.date().isoformat()
+            elif job == "training":
                 inputs = load_inputs()
                 train(1, inputs)
-                predict(inputs)
+                # sofort merken: Ein Fehler danach darf nicht das ganze Training wiederholen
                 state.update({"training": now.isoformat(), "stufen_erledigt": [1], "fehlversuche": {}})
-            elif len(state.get("stufen_erledigt", [])) < len(LEVELS):
-                level = next(lv for lv in LEVELS if lv not in state.get("stufen_erledigt", []))
-                job = f"stufe {level}"
+                save()
+                predict(inputs)
+                _side_job(gegenwind_job, inputs)
+            else:
+                level = int(job.split()[-1])
                 train(level)
                 state.setdefault("stufen_erledigt", []).append(level)
-            else:
-                status("bereit", None, "Alle Aufgaben erledigt – nächstes Training, sobald genug neue Kursdaten vorliegen", naechste_pruefung=(now + timedelta(minutes=15)).isoformat())
-                save()
-                time.sleep(900)
-                continue
+            state.setdefault("fehlversuche", {}).pop(job, None)
+            state.pop("laufend", None)
             save()
+        except SystemExit:                   # geplanter Neustart (z. B. Aktualisierung), kein Fehlversuch
+            state.pop("laufend", None)
+            save()
+            raise
         except Exception as err:  # noqa: BLE001 – Fehler protokollieren, Dienst läuft weiter
-            msg = f"{job}: {type(err).__name__}: {err}"
             print(traceback.format_exc(), flush=True)
-            status("Fehler", None, msg)
-            try:
-                Registry().log_run(job or "?", datetime.now(timezone.utc).isoformat(timespec="seconds"), 0, False, msg)
-            except Exception:  # noqa: BLE001
-                pass
-            state[f"fehler_{job}"] = now.isoformat()
-            fails = state.setdefault("fehlversuche", {})
-            fails[job or "?"] = fails.get(job or "?", 0) + 1
-            if job and job.startswith("stufe") and fails[job] >= 2:  # z. B. zu wenig Arbeitsspeicher: Stufe überspringen
-                state.setdefault("stufen_erledigt", []).append(int(job.split()[-1]))
-                status("Fehler", None, f"{msg} – Stufe nach 2 Versuchen übersprungen (zu wenig Arbeitsspeicher?)")
+            state.pop("laufend", None)
+            fail(job, f"{job}: {type(err).__name__}: {err}")
             save()
             time.sleep(600)
+
+
+def _read_state(path: Path) -> dict[str, Any]:
+    try:
+        state = json.loads(path.read_text())
+        return state if isinstance(state, dict) else {}
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as err:     # beschädigt: neu beginnen statt endlos neu zu starten
+        print(f"Zustand des Dienstes nicht lesbar, beginne neu: {err}")
+        return {}
+
+
+def _exit_on_sigterm() -> None:
+    def stop(*_: Any) -> None:
+        raise SystemExit(0)
+    try:
+        signal.signal(signal.SIGTERM, stop)
+    except ValueError:                       # nicht im Haupt-Thread
+        pass
+
+
+def _side_job(fn: Any, inputs: tuple) -> None:
+    """Nebenaufgabe: Ein Fehler hier wird gemeldet, wiederholt aber nicht die Hauptaufgabe."""
+    try:
+        fn(inputs)
+    except Exception:  # noqa: BLE001
+        print(traceback.format_exc(), flush=True)
+
+
+def _forecast_slot(now: datetime) -> str:
+    """Letzter fälliger Prognose-Tag: werktags ab 22:45 Uhr der Tag selbst, sonst der Werktag davor."""
+    day = now.date()
+    if now.hour * 60 + now.minute < 22 * 60 + 45:
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.isoformat()
+
+
+def _paused(state: dict, job: str, now: datetime) -> bool:
+    """Nach 3 Fehlern in Folge ruht eine Aufgabe 6 Stunden, damit sie die anderen nicht blockiert."""
+    last = state.get(f"fehler_{job}")
+    return bool(last) and state.get("fehlversuche", {}).get(job, 0) >= 3 and now - datetime.fromisoformat(last) < timedelta(hours=6)
+
+
+def _next_job(state: dict, cfg: dict, now: datetime) -> str | None:
+    due = []
+    if state.get("prognose_tag", "") < _forecast_slot(now):
+        due.append("prognose")
+    if now.hour >= 7 and state.get("quartale_tag") != now.date().isoformat():
+        due.append("quartale")
+    if _train_due(state, cfg, now):
+        due.append("training")
+    elif rest := [lv for lv in LEVELS if lv not in state.get("stufen_erledigt", [])]:
+        due.append(f"stufe {rest[0]}")
+    return next((j for j in due if not _paused(state, j, now)), None)
 
 
 def _train_due(state: dict, cfg: dict, now: datetime) -> bool:
@@ -449,6 +590,7 @@ def main(argv: list[str] | None = None) -> int:
         inputs = load_inputs()
         r = train(1, inputs)
         predict(inputs)
+        gegenwind_job()
         earnings_job(inputs)
         print(markdown(r))
     return 0

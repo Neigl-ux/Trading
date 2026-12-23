@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=44">
   <script src="vendor/lightweight-charts.standalone.production.js" defer></script>
-  <script type="module" src="app.js?v=41"></script>
+  <script type="module" src="app.js?v=44"></script>
 </head>
 <body>
   <!-- Entsperren -->
@@ -26,6 +26,11 @@
       <label class="check"><input id="remember" type="checkbox" checked> Auf diesem Gerät angemeldet bleiben</label>
       <button type="submit" id="unlock-btn">Entsperren</button>
       <p id="lock-error" class="error" role="alert"></p>
+      <details class="lock-help"><summary>Passwort vergessen?</summary>
+        <p>Es steht auf deinem eigenen Server. Verbinde dich dort und gib ein:</p>
+        <code>sudo grep APP_PASSPHRASE /etc/trading-agent.env</code>
+        <p>Zurücksetzen geht nicht, denn dein Portfolio auf diesem Gerät ist damit verschlüsselt.</p>
+      </details>
     </form>
   </section>
 
@@ -36,8 +41,9 @@
   </div>
   <main id="main" hidden>
     <header class="topbar">
-      <span class="brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="4" height="8" rx="1"/><rect x="8" y="10" width="4" height="12" rx="1"/><rect x="14" y="6" width="4" height="16" rx="1"/><rect x="20" y="2" width="3" height="20" rx="1"/></svg>Trading-Agent</span>
-      <span id="freshness" class="freshness"></span>
+      <span class="brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="4" height="8" rx="1"/><rect x="8" y="10" width="4" height="12" rx="1"/><rect x="14" y="6" width="4" height="16" rx="1"/><rect x="20" y="2" width="3" height="20" rx="1"/></svg><span class="brand-name">Trading-Agent</span></span>
+      <button type="button" id="freshness" class="freshness" aria-label="Datenstand"><span class="fr-dot"></span><span class="fr-short"></span><span class="fr-long"></span></button>
+      <button type="button" id="head-chat" class="gear" aria-label="Assistent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
       <button type="button" id="gear" class="gear" aria-label="Einstellungen und Status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
         <label class="search top-search">
           <span class="visually-hidden">Wert suchen</span>
@@ -47,6 +53,10 @@
 
     <!-- Start: Dashboard aus den vorhandenen Funktionen -->
     <section id="view-home" class="view view-wide" hidden>
+      <button type="button" id="home-pf" class="card home-pf" data-go="portfolio">
+        <span class="hp-label">Mein Depot</span><span id="hp-total" class="hp-total">–</span>
+        <span id="hp-day" class="hp-day"></span>
+      </button>
       <div id="dash-ticker" class="dash-ticker" aria-label="Wichtige Werte"></div>
       <div class="dash-grid">
         <article class="card dash-chart-card">
@@ -69,6 +79,7 @@
           <div class="mini-table-head"><span>Symbol</span><span>Kurs</span><span>Heute</span></div>
           <div id="dash-watch" class="mini-table"></div>
         </article>
+        <div class="seg mv-seg" role="group" aria-label="Tagesgewinner oder Tagesverlierer"><button type="button" data-mv="top" aria-pressed="true">Gewinner heute</button><button type="button" data-mv="flop" aria-pressed="false">Verlierer heute</button></div>
         <article class="card dash-top">
           <header class="card-head"><h3>Tagesgewinner</h3><button type="button" class="card-link" data-go="movers">Alle anzeigen</button></header>
           <div id="dash-top" class="mini-rank"></div>
@@ -137,6 +148,7 @@
       </div>
         <p class="opts-label">Kategorien <span>(gelten für „Alle“, Top &amp; Flop und Screener)</span></p>
         <div class="cat-bar" data-cat-bar role="group" aria-label="Kategorien ein- und ausblenden"></div>
+        <p class="dot-legend"><span><i style="background:var(--up)"></i>live</span><span><i style="background:var(--warn)"></i>verzögert</span><span><i style="background:var(--mute)"></i>letzter Schlusskurs</span><span><i style="background:var(--down)"></i>kein Kurs</span></p>
         <label class="check-line"><input id="movers-liquid" type="checkbox" checked> Top &amp; Flop: nur ausreichend gehandelte Werte</label>
       </div>
 
@@ -181,19 +193,7 @@
           <span id="q-price" class="price"></span>
           <span id="q-change" class="change"></span>
         </div>
-        <dl id="q-stats" class="q-stats"></dl>
         <p class="meta status-line"><span id="q-status" class="badge" data-long="1"></span></p>
-        <p id="q-meta" class="meta"></p>
-        <label id="rt-wrap" class="rt-toggle" hidden>
-          <input id="rt-switch" type="checkbox" role="switch">
-          <span class="rt-track" aria-hidden="true"></span>
-          <span>Echtzeit von Tradegate</span>
-        </label>
-        <p id="rt-info" class="meta rt-info"></p>
-        <div class="cur-toggle chart-cur" role="group" aria-label="Währung der Anzeige">
-          <button type="button" data-cur="€" aria-pressed="true">€</button>
-          <button type="button" data-cur="$" aria-pressed="false">$</button>
-        </div>
       </div>
       <nav id="tf-strip" class="tf-strip" aria-label="Zeitraum wählen"></nav>
       <div id="legend" class="legend" hidden>
@@ -222,6 +222,20 @@
       <div id="chart" class="chart" role="img" aria-label="Kursverlauf"></div>
       <div id="panes" class="panes"></div>
       <p id="chart-note" class="note"></p>
+      <details id="q-more" class="card q-more"><summary>Kursdetails und Einstellungen</summary>
+        <dl id="q-stats" class="q-stats"></dl>
+        <p id="q-meta" class="meta"></p>
+        <label id="rt-wrap" class="rt-toggle" hidden>
+          <input id="rt-switch" type="checkbox" role="switch">
+          <span class="rt-track" aria-hidden="true"></span>
+          <span>Echtzeit von Tradegate</span>
+        </label>
+        <p id="rt-info" class="meta rt-info"></p>
+        <div class="cur-toggle chart-cur" role="group" aria-label="Währung der Anzeige">
+          <button type="button" data-cur="€" aria-pressed="true">€</button>
+          <button type="button" data-cur="$" aria-pressed="false">$</button>
+        </div>
+      </details>
     </section>
 
     <!-- Portfolio (nur auf diesem Gerät, verschlüsselt) -->
@@ -317,8 +331,34 @@
     <section id="view-sim" class="view" hidden>
       <h2>Simulator</h2>
       <div class="seg sim-seg" role="tablist" aria-label="Bereich wählen">
-        <button type="button" role="tab" id="sim-tab-sim" aria-selected="true" aria-pressed="true">Strategien &amp; Risiko</button>
-        <button type="button" role="tab" id="sim-tab-ki" aria-selected="false" aria-pressed="false">KI-Analyse</button>
+        <button type="button" role="tab" data-pane="over" aria-selected="true" aria-pressed="true">Überblick</button>
+        <button type="button" role="tab" data-pane="sim" aria-selected="false" aria-pressed="false">Technik</button>
+        <button type="button" role="tab" data-pane="ki" aria-selected="false" aria-pressed="false">KI-Modelle</button>
+        <button type="button" role="tab" data-pane="calc" aria-selected="false" aria-pressed="false">Rechner</button>
+      </div>
+      <div id="over-area">
+        <article class="card">
+          <header class="card-head"><h3>Was hat bisher funktioniert?</h3></header>
+          <p class="small">Rückblick mit 5.000 € Spielgeld und allen Kosten, nur auf Jahren, die bei der Entwicklung nicht benutzt wurden.</p>
+          <ul id="ov-strat" class="ov-strat"></ul>
+        </article>
+        <article class="card" id="gw-card" hidden>
+          <header class="card-head"><h3>Gegenwind: eigene Daytrading-Regel</h3><span class="ki-status no">Nicht freigegeben</span></header>
+          <p id="gw-today" class="gw-today"></p>
+          <p id="gw-summary" class="small"></p>
+          <div id="gw-chart" class="st-chart"></div>
+          <h4 class="ki-sub">Vorwärtstest mit Spielgeld</h4>
+          <p id="gw-fwd" class="small"></p>
+          <details class="st-years"><summary>Letzte Trades im Rückblick</summary><div class="table-wrap"><table class="scr-table st-table"><thead><tr><th>Tag</th><th>Aktie</th><th>Start</th><th>bis Abend</th><th>Ergebnis</th></tr></thead><tbody id="gw-trades"></tbody></table></div></details>
+          <details class="st-years"><summary>Ergebnis je Jahr</summary><div class="table-wrap"><table class="scr-table st-table"><thead><tr><th>Jahr</th><th>Trades</th><th>Ergebnis</th></tr></thead><tbody id="gw-years"></tbody></table></div></details>
+          <details class="st-limits"><summary>Regel und Risiken</summary><div class="small"><ul>
+            <li>Nur wenn ein ganzer Markt mindestens 1,5 % tiefer eröffnet: Kauf der zwei Aktien mit dem tiefsten Start (1,5 bis 4 übliche Tagesspannen).</li>
+            <li>Verkauf am selben Abend, vorher nur am Stop. Über Nacht bleibt nichts liegen.</li>
+            <li>Das kommt nur an etwa 5 Tagen im Jahr vor. An allen anderen Tagen passiert nichts.</li>
+            <li>Der Gewinn hängt am Kaufkurs direkt zur Eröffnung. Wer an den letzten 9 Paniktagen eine Stunde später gekauft hätte, hätte nur rund ein Viertel davon bekommen.</li>
+            <li>Getestet wurden nur Firmen, die es heute noch gibt. Das schönt gerade eine Regel, die abgestürzte Aktien kauft.</li>
+          </ul></div></details>
+        </article>
       </div>
       <div id="ki-area" hidden>
         <article class="card ki-card">
@@ -326,12 +366,12 @@
           <div id="ki-overview" class="ki-grid"></div>
           <p id="ki-overview-note" class="small"></p>
         </article>
-        <article class="card ki-card">
+        <article class="card ki-card" data-fold="ki-job" data-fold-default="closed">
           <header class="card-head"><h3>Modelltraining</h3></header>
           <div id="ki-job" class="ki-job"></div>
           <details class="st-years"><summary>Letzte Läufe</summary><div class="table-wrap"><table class="scr-table st-table"><thead><tr><th>Aufgabe</th><th>Beginn</th><th>Dauer</th><th>Ergebnis</th></tr></thead><tbody id="ki-runs"></tbody></table></div></details>
         </article>
-        <article class="card ki-card">
+        <article class="card ki-card" data-fold="ki-adm" data-fold-default="closed">
           <header class="card-head"><h3>Modellzulassung</h3></header>
           <div id="ki-admission"></div>
         </article>
@@ -349,7 +389,7 @@
           <div class="table-wrap"><table class="scr-table st-table ki-pred"><thead><tr><th>Wert</th><th>Kurs</th><th>SVM</th><th>Baum</th><th>Übereinstimmung</th><th>Status</th><th>Daten</th></tr></thead><tbody id="ki-pred"></tbody></table></div>
           <button type="button" id="ki-pred-more" class="chip" hidden>Alle anzeigen</button>
         </article>
-        <article class="card ki-card">
+        <article class="card ki-card" data-fold="ki-warn" data-fold-default="closed">
           <header class="card-head"><h3>Branchenwarnungen und Quartalszahlen</h3></header>
           <div id="ki-warn"></div>
           <details class="st-years"><summary>Bevorstehende Quartalszahlen (14 Tage)</summary><ul id="ki-upcoming" class="ki-list"></ul></details>
@@ -358,8 +398,7 @@
         </article>
         <details class="card ki-card st-limits"><summary>So wird getestet und Grenzen</summary><div id="ki-limits" class="small"></div></details>
       </div>
-      <div id="sim-area">
-      <p class="placeholder">Der Simulator handelt ab Phase 7 selbstständig mit Spielgeld. Jede seiner Order muss dann durch die Risikoregeln unten.</p>
+      <div id="sim-area" hidden>
       <article class="card st-card">
         <header class="card-head"><h3>Strategien im Rückblick (Phase 5)</h3></header>
         <p id="st-summary" class="small">Lade Ergebnisse …</p>
@@ -370,6 +409,8 @@
         <details class="st-years"><summary>Varianten der Regeln (nur Test)</summary><div id="st-variants"></div></details>
         <details class="st-limits"><summary>So wurde getestet und Grenzen des Tests</summary><div id="st-limits" class="small"></div></details>
       </article>
+      </div>
+      <div id="calc-area" hidden>
       <article class="card pc-card">
         <header class="card-head"><h3>Positionsrechner</h3></header>
         <p class="small">Wie viele Stück darf ein Kauf haben, damit bis zum Stop höchstens 1 % des Kontos verloren geht? Der Rechner rechnet nur, er handelt nicht.</p>
@@ -398,7 +439,7 @@
           <li>Keine Leerverkäufe, kein Hebel, kein Kredit</li>
         </ul>
       </article>
-          </div>
+      </div>
     </section>
 
     <!-- Status -->
@@ -415,13 +456,15 @@
           <button type="button" data-cur="€" aria-pressed="true">€</button><button type="button" data-cur="$" aria-pressed="false">$</button></div></div>
         <p class="small" id="set-note"></p>
       </div>
-      <h2 class="status-title">Status</h2>
+      <article class="card" data-fold="set-status" data-fold-default="closed"><header class="card-head"><h3>Datenstand</h3></header>
       <dl id="status-list" class="status-list"></dl>
       <h3>Hinweise zur Datenqualität</h3>
       <ul id="status-warnings" class="warnings"></ul>
-      <h3>Datenquellen</h3>
+      </article>
+      <article class="card" data-fold="set-src" data-fold-default="closed"><header class="card-head"><h3>Datenquellen</h3></header>
       <div class="sources" id="sources"></div>
-      <h3>US-Aktien live (Finnhub)</h3>
+      </article>
+      <article class="card" data-fold="set-fh" data-fold-default="closed"><header class="card-head"><h3>US-Aktien live (Finnhub)</h3></header>
       <p class="small">Mit einem kostenlosen Finnhub-Schlüssel kommen US-Aktien während der US-Handelszeit direkt von der US-Börse. Der Schlüssel bleibt verschlüsselt auf diesem Gerät und wird nirgends hochgeladen.</p>
       <form id="fh-form" class="fh-form" autocomplete="off">
         <label class="visually-hidden" for="fh-key">Finnhub-Schlüssel</label>
@@ -430,7 +473,8 @@
       </form>
       <p id="fh-state" class="small fh-state"></p>
       <button id="fh-remove" type="button" class="secondary fh-remove" hidden>Schlüssel entfernen</button>
-      <h3>Dein Server</h3>
+      </article>
+      <article class="card" data-fold="set-srv" data-fold-default="closed"><header class="card-head"><h3>Dein Server</h3></header>
       <p class="small">Mit Server-Adresse holt die App Daten und Live-Kurse von deinem Server (alle 5 Minuten frisch, Kurse jede Minute). Fällt er aus, nimmt sie automatisch wieder GitHub.</p>
       <form id="set-server-form" class="fh-form" autocomplete="off">
         <label class="visually-hidden" for="set-server">Server-Adresse</label>
@@ -438,10 +482,12 @@
         <button type="submit">Speichern</button>
       </form>
       <p id="set-server-msg" class="small"></p>
-      <h3>Liveradar auf dem Server</h3>
+      </article>
+      <article class="card" data-fold="set-rad" data-fold-default="closed"><header class="card-head"><h3>Liveradar per Push</h3></header>
       <p class="small">Der Server beobachtet alle Kernwerte und meldet starke Bewegungen per Push, auch wenn die App zu ist. Willst du zusätzlich deine Watchlist und Portfolio-Werte beobachten lassen, kopiere die Kennungen und trage sie auf dem Server bei RADAR_EXTRA ein (nur Kennungen, keine Stückzahlen oder Beträge).</p>
       <button id="radar-copy" type="button" class="secondary">Kennungen für das Radar kopieren</button>
       <p id="radar-copy-state" class="small"></p>
+      </article>
       <button id="logout" type="button" class="secondary">Auf diesem Gerät abmelden</button>
     </section>
 
@@ -453,7 +499,7 @@
       <button data-tab="movers" class="desk-only" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg><span>Top Performer</span></button>
       <button data-tab="portfolio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7V5h8v2M3 12h18"/></svg><span>Portfolio</span></button>
       <button data-tab="advisor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 1 4 10.5V17H8v-3.5A6 6 0 0 1 12 3zM9 21h6"/></svg><span>Ratgeber</span></button>
-      <button data-tab="chat" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Assistent</span></button>
+      <button data-tab="chat" class="desk-only" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Assistent</span></button>
       <button data-tab="sim" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Simulator</span></button>
       <button data-tab="status" class="desk-only" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Einstellungen</span></button>
       <div class="live-box desk-only" aria-live="polite">

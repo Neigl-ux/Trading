@@ -22,6 +22,7 @@ import pandas as pd
 from .registry import model_dir
 
 BERLIN = ZoneInfo("Europe/Berlin")
+NEW_YORK = ZoneInfo("America/New_York")
 SOURCE_NAME = "Yahoo Finance (über yfinance; kostenlos, ohne Konto, inoffizielle Schnittstelle)"
 
 
@@ -68,7 +69,7 @@ def load_profiles(symbols: list[str], source: EarningsSource | None = None, max_
         except ValueError:
             cache = {}
     fresh = cache.get("_stand") and (datetime.now(timezone.utc) - datetime.fromisoformat(cache["_stand"])).days < max_age_days
-    missing = [s for s in symbols if s not in cache]
+    missing = [s for s in symbols if not cache.get(s, {}).get("industry")]   # auch frühere Fehlversuche erneut fragen
     if fresh and not missing:
         return {s: cache[s] for s in symbols if s in cache}
     if source is None:
@@ -79,10 +80,13 @@ def load_profiles(symbols: list[str], source: EarningsSource | None = None, max_
     todo = symbols if not fresh else missing
     for s in todo:
         try:
-            cache[s] = source.profile(s)
+            got = source.profile(s)
+            if got.get("industry") or not cache.get(s, {}).get("industry"):   # leere Antwort löscht nichts Bekanntes
+                cache[s] = got
         except Exception as err:  # noqa: BLE001 – Lücke bleibt sichtbar
             cache.setdefault(s, {"fehler": str(err)[:120]})
-    cache["_stand"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if not fresh:                             # nur nach einer vollen Erneuerung beginnt die Frist neu
+        cache["_stand"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     return {s: cache[s] for s in symbols if s in cache}
 
@@ -92,13 +96,15 @@ def industries(symbols: list[str], **kw) -> dict[str, str]:
 
 
 # ---------------------------------------------------------------- Kalender und Warnungen
-def _reaction(df: pd.DataFrame | None, when: pd.Timestamp) -> dict[str, Any] | None:
-    """Kursreaktion: vor Handelsbeginn gemeldet → derselbe Tag, sonst der nächste Handelstag."""
+def _reaction(df: pd.DataFrame | None, when: pd.Timestamp, symbol: str = "") -> dict[str, Any] | None:
+    """Kursreaktion: bis zum Börsenschluss gemeldet → derselbe Tag, danach der nächste Handelstag.
+    Maßgeblich ist die Heimatbörse: USA (ohne Endung) 16:00 Uhr New York, sonst 17:30 Uhr deutscher Zeit."""
     if df is None or df.empty:
         return None
-    local = when.tz_convert(BERLIN)
+    us = "." not in symbol
+    local = when if _date_only(when) else when.tz_convert(NEW_YORK if us else BERLIN)
     day = local.normalize().tz_localize(None)
-    if local.hour >= 15:
+    if local.hour * 60 + local.minute >= (16 * 60 if us else 17 * 60 + 30):
         day += pd.Timedelta(days=1)
     idx = df.index[df.index >= day]
     if not len(idx):
@@ -111,7 +117,11 @@ def _reaction(df: pd.DataFrame | None, when: pd.Timestamp) -> dict[str, Any] | N
     vol = df["volume"]
     avg = vol.iloc[pos - 20:pos].mean()
     return {"tag": d.date().isoformat(), "kurs_prozent": float(c.iloc[pos] / c.iloc[pos - 1] - 1),
-            "volumen_faktor": float(vol.iloc[pos] / avg) if avg and avg > 0 else None}
+            "volumen_faktor": _num(vol.iloc[pos] / avg) if avg and avg > 0 else None}
+
+
+def _date_only(when: pd.Timestamp) -> bool:
+    return when.hour == 0 and when.minute == 0
 
 
 def calendar(meta: dict[str, dict[str, Any]], frames: dict[str, pd.DataFrame] | None = None,
@@ -135,17 +145,20 @@ def calendar(meta: dict[str, dict[str, Any]], frames: dict[str, pd.DataFrame] | 
         if df.empty:
             continue
         name = meta[s].get("name") or s
-        for when, row in df.iterrows():
+        for when, row in df[~df.index.duplicated()].iterrows():
             delta = (when - now_ts).total_seconds() / 86400
             base = {"symbol": s, "id": meta[s].get("id", s), "name": name, "zeit": when.isoformat(),
-                    "nur_datum": when.hour == 0 and when.minute == 0,  # Quelle nennt nur den Tag, keine Uhrzeit
+                    "nur_datum": _date_only(when),  # Quelle nennt nur den Tag, keine Uhrzeit
                     "branche": prof.get(s, {}).get("industry")}
-            if 0 < delta <= 14:
+            eps = _num(row.get("eps"))
+            today_open = _date_only(when) and eps is None and when.date() == now_ts.tz_convert(when.tz).date()
+            if 0 < delta <= 14 or today_open:     # nur der Tag bekannt und noch keine Zahl: steht noch bevor
                 upcoming.append({**base, "eps_erwartet": _num(row.get("eps_est"))})
             elif -5 <= delta <= 0:
-                reported.append({**base, "eps_erwartet": _num(row.get("eps_est")), "eps_gemeldet": _num(row.get("eps")),
+                reported.append({**base, "eps_erwartet": _num(row.get("eps_est")), "eps_gemeldet": eps,
+                                 "bestaetigt": eps is not None,   # ohne Zahl ist nur der Termin verstrichen, mehr nicht
                                  "ueberraschung_prozent": _num(row.get("surprise")),
-                                 "reaktion": _reaction((frames or {}).get(s), when)})
+                                 "reaktion": _reaction((frames or {}).get(s), when, s) if eps is not None else None})
     warnings = industry_warnings(upcoming, reported, prof, meta)
     return {"quelle": SOURCE_NAME, "stand": now.isoformat(timespec="minutes"), "abgefragt": len(stocks), "fehler_anzahl": failed,
             "ohne_branche": sum(1 for s in stocks if not prof.get(s, {}).get("industry")),
@@ -182,7 +195,11 @@ def industry_warnings(upcoming: list[dict], reported: list[dict], prof: dict[str
                 continue
             names = [meta[s].get("name") or s for s in peers]
             r = ev.get("reaktion") or {}
-            if kind == "veroeffentlicht":
+            if kind == "veroeffentlicht" and not ev.get("bestaetigt", True):
+                strong = False
+                text = (f"{ev['name']}: Der Termin für Quartalszahlen ist verstrichen, die Quelle nennt aber noch keine Zahlen. "
+                        f"Vergleichbar laut Yahoo: {', '.join(names[:5])}.")
+            elif kind == "veroeffentlicht":
                 strong = abs(r.get("kurs_prozent") or 0) >= 0.03 or (r.get("volumen_faktor") or 0) >= 2
                 text = (f"Branchenereignis: {ev['name']} hat Quartalszahlen veröffentlicht"
                         + (f" (Kursreaktion {r['kurs_prozent'] * 100:+.1f} %".replace(".", ",") + (f", Volumen {r['volumen_faktor']:.1f}-fach".replace(".", ",") if r.get('volumen_faktor') else "") + ")" if r.get("kurs_prozent") is not None else "")
@@ -190,7 +207,7 @@ def industry_warnings(upcoming: list[dict], reported: list[dict], prof: dict[str
             else:
                 strong = False
                 text = f"Bevorstehend: {ev['name']} meldet Quartalszahlen. Das kann auch {', '.join(names[:5])} bewegen."
-            out.append({"art": kind, "zeit": ev["zeit"], "nur_datum": ev.get("nur_datum", False), "ausloeser": ev["name"], "symbol": ev["symbol"], "branche": ev["branche"],
+            out.append({"art": kind, "bestaetigt": ev.get("bestaetigt"), "zeit": ev["zeit"], "nur_datum": ev.get("nur_datum", False), "ausloeser": ev["name"], "symbol": ev["symbol"], "branche": ev["branche"],
                         "betroffen": [{"symbol": s, "id": meta[s].get("id", s), "name": meta[s].get("name") or s} for s in peers],
                         "stark": strong, "text": text})
     return out

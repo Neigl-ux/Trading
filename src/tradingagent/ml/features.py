@@ -30,6 +30,27 @@ FEATURE_NAMES_DE = {
 }
 
 
+NEWS_CLIP = 5.0           # Quellenbrüche begrenzen (Anfang 2015 springt der GDELT-Tonfall, z-Wert sonst bis 49)
+NEWS_MAX_AGE = "7D"       # älteres Archiv: neutraler Wert statt wochenalter Nachrichtenlage
+
+
+def clean(df: pd.DataFrame) -> pd.DataFrame:
+    """Fehlerhafte Tageskerzen entfernen: doppelte Tage, fehlende oder nicht positive Kurse, einzelne Ausreißer
+    (z. B. Kommafehler ×100, der am nächsten Tag wieder verschwindet). Echte Kurssprünge bleiben erhalten."""
+    d = df[~df.index.duplicated(keep="last")].sort_index()
+    if d.empty:
+        return d
+    p = d[["open", "high", "low", "close"]].astype(float)
+    d = d[(np.isfinite(p) & (p > 0)).all(axis=1)]
+    c, o = d["close"].astype(float), d["open"].astype(float)
+    before, after = c.shift(1), c.shift(-1)
+    off = lambda x: (x > 2.5) | (x < 0.4)  # noqa: E731
+    neighbours_agree = (after / before).between(0.6, 1.6)
+    spike = neighbours_agree & off(c / before) & off(c / after)
+    bad_open = off(o / before) & off(o / c)          # Eröffnung passt weder zum Vortag noch zum eigenen Schluss
+    return d[~(spike | bad_open)]
+
+
 def adx(df: pd.DataFrame, n: int = 14) -> pd.Series:
     h, lo, c = df["high"], df["low"], df["close"]
     up, down = h.diff(), -lo.diff()
@@ -60,12 +81,14 @@ def news_frame(hist: pd.DataFrame | None) -> pd.DataFrame | None:
         return None
     from ..news_archive import signal_frame
 
-    sf = signal_frame(hist)
+    sf = signal_frame(hist.sort_index())
     out = pd.DataFrame(index=sf.index)
     out["news_tone_z"] = sf.get("tone")
     out["news_conflict_z"] = sf.get("conflict")
-    out = out.shift(1)  # Wert vom Vortag
-    out.index = pd.DatetimeIndex(out.index).tz_localize(None).normalize()
+    out = out.clip(-NEWS_CLIP, NEWS_CLIP)
+    # Wert vom Vortag: über das Datum, nicht über die Zeile. Am Abend von t gibt es für t noch keine Zeile;
+    # ein Zeilen-Shift ergäbe live einen Tag mehr Verzögerung als im Training.
+    out.index = pd.DatetimeIndex(out.index).tz_localize(None).normalize() + pd.Timedelta(days=1)
     return out
 
 
@@ -102,7 +125,7 @@ def instrument_features(df: pd.DataFrame, market: pd.DataFrame | None = None, in
     if industry_ret20 is not None:
         f["ind_ret20"] = industry_ret20.reindex(idx, method="ffill")
     if news is not None:
-        f = f.join(news.reindex(idx, method="ffill"))
+        f = f.join(news.reindex(idx, method="ffill", tolerance=pd.Timedelta(NEWS_MAX_AGE)))
     for col in FEATURES:  # fehlende Quellen: neutraler Wert, die Datenqualität vermerkt das
         if col not in f:
             f[col] = 0.0
@@ -146,6 +169,7 @@ def industry_returns(frames: dict[str, pd.DataFrame], industry: dict[str, str]) 
 def build_dataset(frames: dict[str, pd.DataFrame], bench_sym: str, *, horizon: int, min_move: float,
                   industry: dict[str, str] | None = None, news_hist: pd.DataFrame | None = None) -> pd.DataFrame:
     """Lange Tabelle (eine Zeile je Wert und Tag) mit Features, Zielgröße, fwd und label_end."""
+    frames = {s: clean(f) for s, f in frames.items()}
     market = market_frame(frames[bench_sym]) if bench_sym in frames else None
     news = news_frame(news_hist)
     ind = industry_returns(frames, industry or {})
@@ -159,6 +183,8 @@ def build_dataset(frames: dict[str, pd.DataFrame], bench_sym: str, *, horizon: i
         part["sym"] = sym
         part.index.name = "date"
         parts.append(part.reset_index())
+    if not parts:
+        raise ValueError("Keine brauchbaren Kursdaten (kein Wert mit mindestens 260 Tageskerzen)")
     data = pd.concat(parts, ignore_index=True)
     data = data.dropna(subset=FEATURES)
     return data.sort_values(["date", "sym"]).reset_index(drop=True)

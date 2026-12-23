@@ -122,7 +122,11 @@ def simulate(panel: Panel, entry: np.ndarray, exit_: np.ndarray, start: int, end
             cand = np.flatnonzero(entry[d - 1] & ~np.isnan(panel.o[d]))
             if len(cand):
                 score = (rank if rank is not None else panel.mom)[d - 1, cand]  # Phase 6: nach Wahrscheinlichkeit
-                order = cand[np.argsort(-np.nan_to_num(score, nan=-9))][:MAX_CANDIDATES]
+                if rank is None:
+                    order = cand[np.argsort(-np.nan_to_num(score, nan=-9))][:MAX_CANDIDATES]
+                else:  # gleiche Wahrscheinlichkeit (beim Baum die Regel): Momentum entscheidet, nicht das Alphabet
+                    mom = np.nan_to_num(panel.mom[d - 1, cand], nan=-9)
+                    order = cand[np.lexsort((-mom, -np.nan_to_num(score, nan=-9)))][:MAX_CANDIDATES]
                 for j in order:
                     vid = panel.ids[j]
                     if vid in acc.positions or len(acc.positions) >= rm.cfg.max_positions:
@@ -154,18 +158,29 @@ def simulate(panel: Panel, entry: np.ndarray, exit_: np.ndarray, start: int, end
             "exposure": invested / max(1, end - start), "log": acc.log}
 
 
-def stats(equity: np.ndarray, capital: float, trades: list[float] | None = None) -> dict[str, Any]:
+def span_years(panel: Panel, years: list[int]) -> float:
+    """Tatsächliche Dauer in Jahren. Der gemeinsame Kalender (Xetra + US-Börsen) hat rund 261 Tage je Jahr;
+    mit 252 gerechnet käme die Rendite pro Jahr zu klein heraus."""
+    total = 0.0
+    for y in years:
+        s, e = year_bounds(panel, y)
+        if e > s:
+            total += ((panel.dates[e - 1] - panel.dates[s]).days + 1) / 365.25
+    return total
+
+
+def stats(equity: np.ndarray, capital: float, trades: list[float] | None = None, years: float | None = None) -> dict[str, Any]:
     eq = equity[~np.isnan(equity)]
     if len(eq) < 2:
         return {}
     ret = eq[-1] / capital - 1
-    years = len(eq) / 252
+    years = years or len(eq) / 252
     peak = np.maximum.accumulate(np.concatenate([[capital], eq]))
     dd = (np.concatenate([[capital], eq]) / peak - 1).min()
     daily = np.diff(np.concatenate([[capital], eq])) / np.concatenate([[capital], eq])[:-1]
     sharpe = float(daily.mean() / daily.std() * math.sqrt(252)) if daily.std() > 0 else 0.0
-    down = daily[daily < 0]
-    sortino = float(daily.mean() / np.sqrt((down ** 2).mean()) * math.sqrt(252)) if len(down) else 0.0
+    down = math.sqrt(float((np.minimum(daily, 0) ** 2).mean()))   # über ALLE Tage, nicht nur über die Verlusttage
+    sortino = float(daily.mean() / down * math.sqrt(252)) if down > 0 else 0.0
     cagr = (1 + ret) ** (1 / years) - 1 if years > 0 and ret > -1 else -1.0
     out = {"rendite": ret, "cagr": cagr, "max_rueckgang": float(dd), "sharpe": sharpe, "sortino": sortino,
            "calmar": float(cagr / -dd) if dd < 0 else None}
@@ -215,7 +230,7 @@ def walk_forward(panel: Panel, strat, test_years: list[int], rm: RiskManager, be
         kills += [f"{y}: {k}" for k in r["kills"]]
         exposure.append(r["exposure"])
     chained = _chain(curve) * cap
-    st = stats(chained, cap, all_trades)
+    st = stats(chained, cap, all_trades, span_years(panel, test_years))
     wins = [x for x in all_trades if x > 0]
     losses = [x for x in all_trades if x <= 0]
     return {"key": strat.key, "name": strat.name, "idee": strat.idea, **st,
@@ -281,6 +296,7 @@ def run(frames: dict[str, pd.DataFrame], meta: dict[str, dict[str, str]], *, rm:
         progress(f"  {strat.name}: {res['cagr']:+.1%} pro Jahr (ohne Kosten {free['cagr']:+.1%}), "
                  f"Rückgang {res['max_rueckgang']:.1%}, {res['trades']} Trades")
 
+    span = span_years(panel, test_years)
     # Vergleich 1: MSCI World halten (jedes Prüfjahr neu gekauft, wie die Strategie-Konten)
     bench = None
     if BENCH in panel.ids:
@@ -289,7 +305,7 @@ def run(frames: dict[str, pd.DataFrame], meta: dict[str, dict[str, str]], *, rm:
             s, e = year_bounds(panel, y)
             curve.append(buy_and_hold(panel, BENCH, s, e, rm) / cap)
         chained = _chain(curve) * cap
-        bench = {"key": "msci", "name": "MSCI World kaufen und halten", **stats(chained, cap),
+        bench = {"key": "msci", "name": "MSCI World kaufen und halten", **stats(chained, cap, years=span),
                  "jahre": [{"jahr": y, "rendite": bench_years[y]} for y in test_years],
                  "verlauf": _weekly(panel, test_years, chained / cap)}
     # Vergleich 2: Zufallskäufe mit denselben Regeln (Glück oder Können?)
@@ -302,7 +318,7 @@ def run(frames: dict[str, pd.DataFrame], meta: dict[str, dict[str, str]], *, rm:
             for y in test_years:
                 s, e = year_bounds(panel, y)
                 curve.append(simulate(panel, en, ex, s, e, rm=manager)["equity"] / cap)
-            st = stats(_chain(curve) * cap, cap)
+            st = stats(_chain(curve) * cap, cap, years=span)
             target.append(st["cagr"])
             if manager is rm:
                 rand_dd.append(st["max_rueckgang"])
@@ -329,7 +345,7 @@ def run(frames: dict[str, pd.DataFrame], meta: dict[str, dict[str, str]], *, rm:
             for y in test_years:
                 s0, e0 = year_bounds(panel, y)
                 curve.append(simulate(panel, en, ex, s0, e0, rm=vrm, min_hold=v["min_halten"])["equity"] / cap)
-            rc.append(stats(_chain(curve) * cap, cap)["cagr"])
+            rc.append(stats(_chain(curve) * cap, cap, years=span)["cagr"])
         variants.append({"key": v["key"], "name": v["name"], "beschreibung": v["beschreibung"],
                          "strategien": sorted(rows, key=lambda x: -x["cagr"]), "zufall_median": float(np.median(rc))})
         best = max(rows, key=lambda x: x["cagr"])

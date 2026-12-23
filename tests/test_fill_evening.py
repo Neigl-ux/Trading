@@ -27,3 +27,9 @@ def test_fills_only_gap_and_only_when_close_to_tradegate():
     assert sap5.loc[pd.Timestamp("2026-11-13T18:00Z"), "close"] == 200.0  # Tradegate bleibt
     assert st.load_bars("BAYN", "5m", start, end).empty
     assert len(st.load_bars("SAP", "1h", start, end)) == 1  # 18–19 Uhr Berlin; 17–18 Uhr enthält Xetra-Zeit
+
+
+def test_heute_am_wochenende_ohne_abruf(monkeypatch, capsys):
+    monkeypatch.setattr(pd.Timestamp, "now", classmethod(lambda cls, tz=None: pd.Timestamp("2026-12-26 22:20", tz=tz)))
+    monkeypatch.setattr(fill_evening, "download", lambda *a: (_ for _ in ()).throw(AssertionError("kein Abruf erwartet")))
+    assert fill_evening.main(["heute"]) == 0 and "Wochenende" in capsys.readouterr().out

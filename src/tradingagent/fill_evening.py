@@ -8,6 +8,7 @@ nach Xetra-Schluss keine Kurse. Sicherungen:
 
 Aufruf auf dem Server:
   python -m tradingagent.fill_evening 2026-11-13 17:30 19:00
+  python -m tradingagent.fill_evening heute          (läuft werktags um 22:20 Uhr von selbst)
 """
 from __future__ import annotations
 
@@ -84,6 +85,12 @@ def fill(storage, items, frames: dict[str, pd.DataFrame], start: pd.Timestamp, e
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["heute"]:   # täglicher Dienst (ta-luecken.timer): Abend des laufenden Handelstags
+        today = pd.Timestamp.now(tz=BERLIN)
+        if today.weekday() >= 5:
+            print("Wochenende, nichts zu tun.")
+            return 0
+        argv = [str(today.date()), "17:30", "22:00"]
     if len(argv) != 3:
         print(__doc__)
         return 2

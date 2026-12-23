@@ -100,9 +100,10 @@ install -m 644 "$DIR/server/ta-trigger.service" "$DIR/server/ta-trigger.timer" \
                "$DIR/server/ta-radar.service" "$DIR/server/ta-update.service" "$DIR/server/ta-update.timer" \
                "$DIR/server/ta-collect.service" "$DIR/server/ta-collect.timer" \
                "$DIR/server/ta-strategien.service" "$DIR/server/ta-strategien.timer" \
+               "$DIR/server/ta-luecken.service" "$DIR/server/ta-luecken.timer" \
                "$DIR/server/ta-ml.service" /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now ta-trigger.timer ta-update.timer ta-collect.timer ta-strategien.timer >/dev/null
+systemctl enable --now ta-trigger.timer ta-update.timer ta-collect.timer ta-strategien.timer ta-luecken.timer >/dev/null
 systemctl enable ta-ml.service >/dev/null
 if [ "$CODE_CHANGED" = 1 ] || ! systemctl is-active --quiet ta-ml.service; then systemctl restart ta-ml.service; fi
 systemctl enable ta-radar.service >/dev/null
