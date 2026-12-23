@@ -8,7 +8,7 @@ permissions:
 jobs:
   d:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env: {PYTHONPATH: src}
     steps:
       - uses: actions/checkout@v4
@@ -39,5 +39,7 @@ jobs:
           x.to_parquet("ohlc.parquet")
           P
           python /tmp/d.py
+      - uses: actions/cache@v4
+        with: {path: dt.pkl, key: dt-2026-12-23}
       - name: Forschung
         run: bash forschung/run.sh

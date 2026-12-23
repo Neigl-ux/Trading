@@ -1,0 +1,66 @@
+# AI Daytrading – eigener Bereich, getrennt von Ratgeber, Phase 4/5/6 und „Gegenwind“.
+# Nur Spielgeld und Information. Es wird nie eine echte Order erzeugt.
+
+konto:
+  kapital_eur: 5000
+  risiko_prozent: 0.75           # je Trade; erlaubt sind 0,1 bis 1,0
+  risiko_max_prozent: 1.0
+  tagesverlust_prozent: 2.0      # danach heute keine neuen Trades
+  gesamtrisiko_prozent: 2.0      # Summe aller offenen Risiken
+  max_positionen: 3
+  max_korrelation: 0.7           # gleiche Wette in zwei Werten: abgelehnt
+  verlustserie: 4                # so viele Verlust-Trades in Folge an einem Tag: Pause bis morgen
+  max_kapital_je_trade_prozent: 33
+
+plan:
+  kerze_minuten: 5               # Grundkerze für den Einstieg
+  min_score: 70
+  min_crv: 1.5                   # nach Kosten, bis Kursziel 2
+  stop_atr_min: 0.8              # Stop-Abstand in ATR (5-Minuten-Kerzen)
+  stop_atr_max: 3.0
+  max_stunden: 6                 # längste Haltedauer
+  gueltig_kerzen: {ruecksetzer: 3, ausbruch: 6, fehlausbruch: 1}
+  volatilitaet_warnung: 2.0      # ATR gegenüber der üblichen ATR zu dieser Uhrzeit
+  volatilitaet_sperre: 3.5
+  ereignis_minuten: 30           # vor und nach wichtigen Terminen keine neuen Trades
+
+# Kosten je Ausführung in Prozent vom Kurs (Gebühr + halber Spread + Schlupf). Annahmen, bewusst vorsichtig.
+# hebel_max: eigene Obergrenze; sie liegt unter den gesetzlichen Grenzen für Privatanleger in der EU.
+klassen:
+  krypto:   {name: Kryptowährung, kosten: 0.22, hebel_max: 1, stueckelung: 0.000001}   # 0,2 % Gebühr wie in Phase 4
+  index:    {name: Index,         kosten: 0.015, hebel_max: 10, stueckelung: 0.01}      # als CFD gerechnet
+  future:   {name: Future,        kosten: 0.015, hebel_max: 10, stueckelung: 0.01}
+  rohstoff: {name: Rohstoff-Future, kosten: 0.03, hebel_max: 5, stueckelung: 0.01}
+  aktie_us: {name: US-Aktie,      kosten: 0.08, hebel_max: 2, stueckelung: 1}
+  aktie_de: {name: Deutsche Aktie, kosten: 0.12, hebel_max: 2, stueckelung: 1}
+
+# Ab wann ein Setup in einer Anlageklasse als „freigegeben“ gilt. Vorher läuft es nur als Probe.
+freigabe:
+  min_trades: 100
+  min_profit_factor: 1.15
+  min_erwartung_r: 0.05          # Durchschnitt je Trade in R, nach Kosten
+  min_t_wert: 2.0                # Durchschnitt muss klar über dem Zufall liegen (nach Tagen gerechnet)
+  min_test_profit_factor: 1.05   # auch im späteren, unbenutzten Zeitraum
+  test_anteil: 0.4
+
+# quelle: binance (WebSocket, echtes Kauf-/Verkaufsvolumen) oder yahoo
+maerkte:
+  krypto: {klasse: krypto, quelle: binance, waehrung: USD, sitzung: crypto}
+  us:     {klasse: aktie_us, quelle: yahoo, waehrung: USD, sitzung: us}
+  de:     {klasse: aktie_de, quelle: yahoo, waehrung: EUR, sitzung: xetra}
+  futures: {klasse: future, quelle: yahoo, waehrung: USD, sitzung: futures}
+  rohstoffe: {klasse: rohstoff, quelle: yahoo, waehrung: USD, sitzung: futures}
+  dax:    {klasse: index, quelle: yahoo, waehrung: EUR, sitzung: xetra}
+
+werte:
+  krypto: {BTC: [BTCUSDT, Bitcoin], ETH: [ETHUSDT, Ethereum], SOL: [SOLUSDT, Solana], XRP: [XRPUSDT, XRP],
+           BNB: [BNBUSDT, BNB], DOGE: [DOGEUSDT, Dogecoin], ADA: [ADAUSDT, Cardano], LINK: [LINKUSDT, Chainlink]}
+  futures: {ES: [ES=F, S&P-500-Future], NQ: [NQ=F, Nasdaq-100-Future], YM: [YM=F, Dow-Jones-Future], RTY: [RTY=F, Russell-2000-Future]}
+  rohstoffe: {GC: [GC=F, Gold-Future], SI: [SI=F, Silber-Future], CL: [CL=F, Öl-Future (WTI)]}
+  dax: {DAX: [^GDAXI, DAX (Index)]}
+  us: {AAPL: [AAPL, Apple], MSFT: [MSFT, Microsoft], NVDA: [NVDA, Nvidia], AMZN: [AMZN, Amazon], META: [META, Meta Platforms],
+       GOOGL: [GOOGL, Alphabet], TSLA: [TSLA, Tesla], AMD: [AMD, AMD], AVGO: [AVGO, Broadcom], NFLX: [NFLX, Netflix],
+       MU: [MU, Micron], PLTR: [PLTR, Palantir], JPM: [JPM, JPMorgan], XOM: [XOM, Exxon Mobil], COIN: [COIN, Coinbase]}
+  de: {SAP: [SAP.DE, SAP], SIE: [SIE.DE, Siemens], ALV: [ALV.DE, Allianz], DTE: [DTE.DE, Deutsche Telekom], RHM: [RHM.DE, Rheinmetall],
+       AIR: [AIR.DE, Airbus], MBG: [MBG.DE, Mercedes-Benz], BMW: [BMW.DE, BMW], VOW3: [VOW3.DE, Volkswagen], BAS: [BAS.DE, BASF],
+       BAYN: [BAYN.DE, Bayer], IFX: [IFX.DE, Infineon], DBK: [DBK.DE, Deutsche Bank], ENR: [ENR.DE, Siemens Energy], ADS: [ADS.DE, adidas]}
