@@ -51,14 +51,14 @@ Konto mit allen Signalen (nicht nur freigegebenen): 5000 € → 3964 €, grö�
 | krypto | Rücksetzer im Trend | 129 | -0,14 R | -0,31 R | -0,45 R | 0,47 | nur Probe |
 | krypto | Ausbruch mit Volumen | 15 | +0,10 R | -0,06 R | -0,88 R | 0,88 | nur Probe |
 | future | Rücksetzer im Trend | 30 | +0,05 R | -0,04 R | -0,19 R | 0,91 | nur Probe |
-| future | Ausbruch mit Volumen | 46 | +0,13 R | +0,01 R | -0,04 R | 1.02 | nur Probe |
+| future | Ausbruch mit Volumen | 46 | +0,13 R | +0,01 R | -0,04 R | 1,02 | nur Probe |
 | future | Fehlausbruch | 7 | -0,40 R | -0,52 R | -0,59 R | 0,37 | nur Probe |
-| rohstoff | Rücksetzer im Trend | 41 | +0,15 R | +0,06 R | +0,04 R | 1.12 | nur Probe |
+| rohstoff | Rücksetzer im Trend | 41 | +0,15 R | +0,06 R | +0,04 R | 1,12 | nur Probe |
 | rohstoff | Ausbruch mit Volumen | 51 | +0,06 R | -0,07 R | -0,15 R | 0,86 | nur Probe |
-| rohstoff | Fehlausbruch | 4 | +0,34 R | +0,18 R | -0,50 R | 1.64 | nur Probe |
-| index | Rücksetzer im Trend | 2 | +0,58 R | +0,50 R | -0,23 R | 2.46 | nur Probe |
+| rohstoff | Fehlausbruch | 4 | +0,34 R | +0,18 R | -0,50 R | 1,64 | nur Probe |
+| index | Rücksetzer im Trend | 2 | +0,58 R | +0,50 R | -0,23 R | 2,46 | nur Probe |
 | aktie_us | Rücksetzer im Trend | 24 | -0,07 R | -0,20 R | -0,20 R | 0,56 | nur Probe |
-| aktie_us | Ausbruch mit Volumen | 78 | +0,16 R | +0,03 R | -0,09 R | 1.07 | nur Probe |
+| aktie_us | Ausbruch mit Volumen | 78 | +0,16 R | +0,03 R | -0,09 R | 1,07 | nur Probe |
 | aktie_us | Fehlausbruch | 3 | -0,56 R | -0,68 R | +0,03 R | 0,08 | nur Probe |
 | aktie_de | Rücksetzer im Trend | 8 | +0,06 R | -0,11 R | -0,21 R | 0,81 | nur Probe |
 | aktie_de | Ausbruch mit Volumen | 3 | +0,03 R | -0,13 R | +0,03 R | 0,65 | nur Probe |
