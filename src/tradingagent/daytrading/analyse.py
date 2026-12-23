@@ -210,7 +210,7 @@ def kennzahlen(df: pd.DataFrame, sitzung: str, minuten: int = 5) -> pd.DataFrame
         f[f"r_{name}"] = x
         summe += GEWICHT[name] * np.nan_to_num(x)
     f["richtung"] = summe
-    f["r_5m"] = np.where((f["close"] > f["ema20"]) & (f["ema20"] > f["ema50"]), 1, np.where((f["close"] < f["ema20"]) & (f["ema20"] < f["ema50"]), -1, 0))
+    f["r_basis"] = np.where((f["close"] > f["ema20"]) & (f["ema20"] > f["ema50"]), 1, np.where((f["close"] < f["ema20"]) & (f["ema20"] < f["ema50"]), -1, 0))
     return f
 
 

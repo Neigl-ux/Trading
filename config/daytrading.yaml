@@ -6,20 +6,21 @@ konto:
   risiko_prozent: 0.75           # je Trade; erlaubt sind 0,1 bis 1,0
   risiko_max_prozent: 1.0
   tagesverlust_prozent: 2.0      # danach heute keine neuen Trades
-  gesamtrisiko_prozent: 2.0      # Summe aller offenen Risiken
+  gesamtrisiko_prozent: 2.25     # Summe aller offenen Risiken
   max_positionen: 3
   max_korrelation: 0.7           # gleiche Wette in zwei Werten: abgelehnt
   verlustserie: 4                # so viele Verlust-Trades in Folge an einem Tag: Pause bis morgen
   max_kapital_je_trade_prozent: 33
 
 plan:
-  kerze_minuten: 5               # Grundkerze für den Einstieg
+  kerze_minuten: 15              # Signale entstehen auf 15-Minuten-Kerzen (auf 5 Minuten fressen die Kosten doppelt so viel)
+  verlauf_minuten: 5             # Stop und Ziele werden mit 5-Minuten-Kerzen überwacht
   min_score: 70
   min_crv: 1.5                   # nach Kosten, bis Kursziel 2
-  stop_atr_min: 0.8              # Stop-Abstand in ATR (5-Minuten-Kerzen)
+  stop_atr_min: 0.8              # Stop-Abstand in ATR der Signalkerzen
   stop_atr_max: 3.0
   max_stunden: 6                 # längste Haltedauer
-  gueltig_kerzen: {ruecksetzer: 3, ausbruch: 6, fehlausbruch: 1}
+  gueltig_minuten: {ruecksetzer: 45, ausbruch: 90, fehlausbruch: 5}
   volatilitaet_warnung: 2.0      # ATR gegenüber der üblichen ATR zu dieser Uhrzeit
   volatilitaet_sperre: 3.5
   ereignis_minuten: 30           # vor und nach wichtigen Terminen keine neuen Trades
@@ -44,13 +45,14 @@ freigabe:
   test_anteil: 0.4
 
 # quelle: binance (WebSocket, echtes Kauf-/Verkaufsvolumen) oder yahoo
+# verzoegerung: Minuten, gemessen am 23.12.2026; der Dienst zeigt zusätzlich das tatsächliche Alter der letzten Kerze
 maerkte:
-  krypto: {klasse: krypto, quelle: binance, waehrung: USD, sitzung: crypto}
-  us:     {klasse: aktie_us, quelle: yahoo, waehrung: USD, sitzung: us}
-  de:     {klasse: aktie_de, quelle: yahoo, waehrung: EUR, sitzung: xetra}
-  futures: {klasse: future, quelle: yahoo, waehrung: USD, sitzung: futures}
-  rohstoffe: {klasse: rohstoff, quelle: yahoo, waehrung: USD, sitzung: futures}
-  dax:    {klasse: index, quelle: yahoo, waehrung: EUR, sitzung: xetra}
+  krypto: {klasse: krypto, quelle: binance, waehrung: USD, sitzung: crypto, verzoegerung: 0}
+  us:     {klasse: aktie_us, quelle: yahoo, waehrung: USD, sitzung: us, verzoegerung: 0}
+  de:     {klasse: aktie_de, quelle: yahoo, waehrung: EUR, sitzung: xetra, verzoegerung: 15}
+  futures: {klasse: future, quelle: yahoo, waehrung: USD, sitzung: futures, verzoegerung: 10}
+  rohstoffe: {klasse: rohstoff, quelle: yahoo, waehrung: USD, sitzung: futures, verzoegerung: 10}
+  dax:    {klasse: index, quelle: yahoo, waehrung: EUR, sitzung: xetra, verzoegerung: 15}
 
 werte:
   krypto: {BTC: [BTCUSDT, Bitcoin], ETH: [ETHUSDT, Ethereum], SOL: [SOLUSDT, Solana], XRP: [XRPUSDT, XRP],

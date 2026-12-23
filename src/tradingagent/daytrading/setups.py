@@ -29,7 +29,7 @@ MARKEN = {"vt_hoch": "Vortageshoch", "vt_tief": "Vortagestief", "vt_schluss": "V
 _TAUSCH = {"vt_hoch": "vt_tief", "or_hoch": "or_tief", "vah": "val", "ph": "pl", "ph2": "pl2", "hoch24": "tief24", "bb_o": "bb_u", "tag_hoch": "tag_tief",
            "fvg_auf_u": "fvg_ab_o", "fvg_auf_o": "fvg_ab_u", "ob_auf_u": "ob_ab_o", "ob_auf_o": "ob_ab_u"}
 _NEG = ("open", "close", "ema9", "ema20", "ema50", "ema200", "vwap", "vt_schluss", "poc")
-_NEG_RICHTUNG = ("macd_h", "struktur", "richtung", "r_5m", "r_15m", "r_30m", "r_1h", "r_4h", "delta")
+_NEG_RICHTUNG = ("macd_h", "struktur", "richtung", "r_basis", "r_15m", "r_30m", "r_1h", "r_4h", "delta")
 
 
 @dataclass
@@ -53,7 +53,7 @@ class Plan:
     risiken: list[str]
     gueltig: int               # Kerzen, bis die Order verfällt
     max_kerzen: int
-    minuten: int = 5
+    minuten: int = 5           # Länge der Überwachungskerzen; gueltig und max_kerzen zählen in dieser Einheit
     marke: str | None = None
     werte: dict[str, Any] = field(default_factory=dict)
 
@@ -252,9 +252,10 @@ def plan_bauen(f: pd.DataFrame, i: int, setup: str, kand: pd.Series, seite: int,
     zz = sorted((ls(zone[0]), ls(zone[1])))
     minuten = int(z["minuten"])
     ende = f.index[i] + pd.Timedelta(minutes=minuten)
-    max_kerzen = int(min(p["max_stunden"] * 60 // minuten, max(1, (float(z["bis"]) - 10) // minuten)))
+    schritt = int(p["verlauf_minuten"])      # Überwachung in kürzeren Kerzen als das Signal
+    max_kerzen = int(min(p["max_stunden"] * 60 // schritt, max(1, (float(z["bis"]) - minuten - 5) // schritt)))
     return Plan(wert.id, wert.symbol, setup, s, ende, ls(c), ls(entry), (zz[0], zz[1]), ls(stop), [ls(x) for x in ziele], anteile,
-                round(crv, 2), round(2.0, 2), score, teile, gruende, risiken, int(p["gueltig_kerzen"][setup]), max_kerzen, minuten, markenname,
+                round(crv, 2), round(2.0, 2), score, teile, gruende, risiken, max(1, int(p["gueltig_minuten"][setup]) // schritt), max_kerzen, schritt, markenname,
                 {"atr": a, "rvol": float(z["rvol"]) if np.isfinite(z["rvol"]) else None, "richtung": float(s * z["richtung"]),
                  "atr_rel": float(z["atr_rel"]) if np.isfinite(z["atr_rel"]) else None, "rsi": float(z["rsi"] if s > 0 else 100 - z["rsi"]),
                  "delta": float(s * z["delta"]) if np.isfinite(z["delta"]) else None, "seit": int(z["seit"])}), None

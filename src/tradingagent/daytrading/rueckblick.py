@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .analyse import kennzahlen, marktlage
+from .analyse import _sitzung, kennzahlen, marktlage, saeubern
 from .config import Config, Wert
 from .risiko import Offen, Waechter, groesse, korrelationen
 from .setups import SETUPS, Plan, suchen
@@ -21,21 +21,26 @@ from .verlauf import ZU, Trade
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def ablauf(f: pd.DataFrame, i: int, plan: Plan, kosten: float, arr: dict | None = None) -> Trade:
+def ablauf(a: dict, plan: Plan, kosten: float) -> Trade:
+    """Trade ab dem Ende der Signalkerze mit den Überwachungskerzen `a` (siehe felder) durchspielen."""
     t = Trade(plan, kosten)
-    a = arr or felder(f)
-    for j in range(i + 1, min(len(f), i + 1 + plan.gueltig + plan.max_kerzen + 1)):
+    j0 = int(a["t"].searchsorted(plan.zeit))
+    for j in range(j0, min(len(a["t"]), j0 + plan.gueltig + plan.max_kerzen + 1)):
         t.kerze(a["t"][j], a["o"][j], a["h"][j], a["l"][j], a["c"][j], a["r"][j], bool(a["letzte"][j]))
         if t.status not in ("wartet", "offen"):
             break
     return t
 
 
-def felder(f: pd.DataFrame) -> dict:
-    tag = f["tag"].to_numpy()
-    letzte = np.r_[tag[1:] != tag[:-1], False]
-    return {"t": f.index, "o": f["open"].to_numpy(), "h": f["high"].to_numpy(), "l": f["low"].to_numpy(), "c": f["close"].to_numpy(),
-            "r": f["richtung"].to_numpy(), "letzte": letzte}
+def felder(fein: pd.DataFrame, f: pd.DataFrame, sitzung: str, minuten: int) -> dict:
+    """Überwachungskerzen als Arrays, dazu die zuletzt bekannte Marktrichtung aus den Signalkerzen."""
+    d = saeubern(fein)
+    tag = _sitzung(d.index, sitzung)[0]
+    ende = d.index + pd.Timedelta(minutes=5)
+    k = np.asarray((f.index + pd.Timedelta(minutes=minuten)).searchsorted(ende, side="right")) - 1
+    r = np.where(k >= 0, f["richtung"].to_numpy()[np.maximum(k, 0)], 0.0)
+    return {"t": d.index, "o": d["open"].to_numpy(), "h": d["high"].to_numpy(), "l": d["low"].to_numpy(), "c": d["close"].to_numpy(),
+            "r": r, "letzte": np.r_[tag[1:] != tag[:-1], False]}
 
 
 def einzeln(kurse: dict[str, pd.DataFrame], cfg: Config, minuten: int, *, alle: bool = True, zufall: int = 5, seed: int = 7) -> pd.DataFrame:
@@ -47,7 +52,7 @@ def einzeln(kurse: dict[str, pd.DataFrame], cfg: Config, minuten: int, *, alle: 
         f = kennzahlen(df, w.sitzung, minuten)
         if len(f) < 300:
             continue
-        a, k = felder(f), cfg.kosten(w.klasse)
+        a, k = felder(df, f, w.sitzung, minuten), cfg.kosten(w.klasse)
         plaene, _ = suchen(f, w, cfg, alle=alle)
         frei_ab = f.index[0]
         seit = f["seit"].to_numpy()
@@ -56,7 +61,7 @@ def einzeln(kurse: dict[str, pd.DataFrame], cfg: Config, minuten: int, *, alle: 
         for i, p in plaene:
             if p.zeit < frei_ab:
                 continue
-            t = ablauf(f, i, p, k, a)
+            t = ablauf(a, p, k)
             if t.status != ZU:
                 rows.append({"id": vid, "setup": p.setup, "seite": p.seite, "zeit": p.zeit, "status": t.status, "score": p.score, "crv": p.crv})
                 continue
@@ -67,9 +72,9 @@ def einzeln(kurse: dict[str, pd.DataFrame], cfg: Config, minuten: int, *, alle: 
                     continue
                 d = p.risiko / p.werte["atr"] * atr[j]
                 e = f["close"].iloc[j]
-                q = Plan(vid, w.symbol, "fehlausbruch", p.seite, f.index[j], e, e, (e, e), e - p.seite * d,
-                         [e + p.seite * d * abs(x - p.entry) / p.risiko for x in p.ziele], p.anteile, 0, 0, 0, {}, [], [], 1, p.max_kerzen, minuten)
-                x = ablauf(f, int(j), q, k, a)
+                q = Plan(vid, w.symbol, "fehlausbruch", p.seite, f.index[j] + pd.Timedelta(minutes=minuten), e, e, (e, e), e - p.seite * d,
+                         [e + p.seite * d * abs(x - p.entry) / p.risiko for x in p.ziele], p.anteile, 0, 0, 0, {}, [], [], 1, p.max_kerzen, p.minuten)
+                x = ablauf(a, q, k)
                 if x.status == ZU:
                     z.append(x.r)
             rows.append({"id": vid, "klasse": w.klasse, "setup": p.setup, "seite": p.seite, "zeit": p.zeit, "ende": t.ende_zeit, "status": t.status,

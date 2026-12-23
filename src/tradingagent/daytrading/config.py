@@ -20,6 +20,7 @@ class Wert:
     quelle: str
     waehrung: str
     sitzung: str
+    verzoegerung: int
 
 
 @dataclass(frozen=True)
@@ -44,5 +45,5 @@ def load(path: Path = PATH) -> Config:
     for markt, items in raw["werte"].items():
         m = raw["maerkte"][markt]
         for vid, (sym, name) in items.items():
-            werte[vid] = Wert(vid, sym, name, markt, m["klasse"], m["quelle"], m["waehrung"], m["sitzung"])
+            werte[vid] = Wert(vid, sym, name, markt, m["klasse"], m["quelle"], m["waehrung"], m["sitzung"], int(m["verzoegerung"]))
     return Config(k, raw["plan"], raw["klassen"], raw["freigabe"], werte)
