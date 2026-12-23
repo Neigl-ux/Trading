@@ -1,0 +1,53 @@
+# AI Daytrading: Setups mit echten Kursen testen, sinnvolle Haltedauer messen, Freigabe entscheiden.
+# Ergebnis: app/daytrading_test.json und docs/DAYTRADING.md. Der laufende Betrieb liegt auf dem Server (ta-daytrading@).
+name: Daytrading testen
+
+on:
+  schedule:
+    - cron: "17 5 * * 6"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [src/tradingagent/daytrading/**, config/daytrading.yaml, .github/workflows/daytrading.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daytrading
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Test mit echten Kursen
+        run: python -m tradingagent daytrading | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Dienst kurz mit echten Quellen starten (Probelauf ohne Ausgabe)
+        run: |
+          mkdir -p /tmp/dt
+          for m in kurz lang; do TA_DT_DIR=/tmp/dt TA_EXPORT_DIR=/tmp/dt/data timeout 100 python -m tradingagent.daytrading.dienst $m || true; done
+          python - <<'P'
+          import sqlite3
+          for m in ("kurz", "lang"):
+              c = sqlite3.connect(f"/tmp/dt/daytrading_{m}.sqlite")
+              print(m, "Kerzen", c.execute("select count(*), count(distinct id) from kerzen").fetchone(), "Signale", c.execute("select entscheidung, grund, count(*) from signale group by 1,2").fetchall(), "Trades", c.execute("select id, setup, status from trades").fetchall())
+          P
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "trading-agent-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/DAYTRADING.md app/daytrading_test.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Daytrading: Test mit echten Kursen aktualisiert"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi
