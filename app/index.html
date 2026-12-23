@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=45">
   <script src="vendor/lightweight-charts.standalone.production.js" defer></script>
-  <script type="module" src="app.js?v=44"></script>
+  <script type="module" src="app.js?v=45"></script>
 </head>
 <body>
   <!-- Entsperren -->
@@ -327,6 +327,39 @@
       </div>
     </section>
 
+    <!-- AI Daytrading -->
+    <section id="view-day" class="view" hidden>
+      <div class="day-head"><h2>AI Daytrading</h2>
+        <div class="seg" role="group" aria-label="Haltedauer"><button type="button" data-dmodus="kurz" aria-pressed="true">bis 5 Min.</button><button type="button" data-dmodus="lang" aria-pressed="false">bis 6 Std.</button></div></div>
+      <p id="day-stand" class="day-stand aus"></p>
+      <div id="day-risk" class="day-risk" hidden></div>
+      <div class="seg sim-seg" role="group" aria-label="Bereich wählen">
+        <button type="button" data-dpane="cockpit" aria-pressed="true">Cockpit</button><button type="button" data-dpane="analyse" aria-pressed="false">Analyse</button>
+        <button type="button" data-dpane="lab" aria-pressed="false">Lab</button><button type="button" data-dpane="leistung" aria-pressed="false">Performance</button>
+      </div>
+      <div id="day-cockpit" class="day-pane">
+        <div id="day-verdikt" class="card day-verdikt"></div>
+        <div id="day-signale" class="day-karten"></div>
+        <article id="day-dauer" class="card" hidden><h3>Welche Haltedauer ist am schlauesten?</h3><p id="day-dauer-text"></p><details class="day-setup"><summary><span>Alle Märkte vergleichen</span></summary><div id="day-dauer-tab" class="table-wrap"></div></details></article>
+        <article id="day-proben-box" class="card" hidden><h3>Läuft zur Probe <span id="day-proben-zahl"></span></h3><p class="small">Spielgeld auf dem Server. Bitte nicht nachhandeln.</p><div id="day-proben"></div></article>
+        <article class="card"><h3>Märkte</h3><nav id="day-filter" class="day-filter" aria-label="Marktlage"></nav><div id="day-markt"></div></article>
+        <article class="card"><h3>Wichtige Termine diese Woche</h3><ul id="day-termine" class="day-termine"></ul><p class="small">30 Minuten davor und danach gibt es keine neuen Trades.</p></article>
+        <details class="card day-setup"><summary><span>Mein Kapital und Risiko</span></summary>
+          <div class="day-felder"><label>Kapital in €<input id="day-kapital" type="number" inputmode="decimal" min="100" step="100"></label><label>Risiko je Trade in %<input id="day-risiko" type="number" inputmode="decimal" min="0.1" max="1" step="0.05"></label><label>Tageslimit in %<input id="day-limit" type="number" inputmode="decimal" min="0.5" max="5" step="0.5"></label></div>
+          <p id="day-eins-text" class="small"></p><p class="small">Die Werte bleiben auf diesem Gerät. Damit rechnet die App Stückzahl und Hebel für dich aus. Das Spielgeld-Konto auf dem Server startet immer mit 5.000 €.</p></details>
+      </div>
+      <div id="day-analyse" class="day-pane" hidden>
+        <label class="day-wahl"><span class="visually-hidden">Markt wählen</span><select id="day-wahl"></select></label>
+        <div id="day-an"><article class="card"><div id="day-chart" class="day-chart" role="img" aria-label="Kerzenchart mit Einstieg, Stop und Zielen"></div>
+          <p id="day-legende" class="day-legende"><span style="--c:#f5b041">VWAP</span><span style="--c:#3b82f6">EMA 20</span><span style="--c:#a78bfa">EMA 50</span></p></article>
+          <article id="day-an-text" class="card"></article>
+          <details class="card day-setup"><summary><span>Unterstützungen, Widerstände, Zonen</span></summary><ul id="day-marken" class="day-marken"></ul></details></div>
+      </div>
+      <div id="day-lab" class="day-pane" hidden><div id="day-lab-inhalt" class="day-pane"></div></div>
+      <div id="day-leistung" class="day-pane" hidden><div id="day-leistung-inhalt" class="day-pane"></div></div>
+      <p class="small day-fuss">Alles hier ist Spielgeld und Information, keine Anlageberatung. Die App gibt keine Orders auf.</p>
+    </section>
+
     <!-- Simulator -->
     <section id="view-sim" class="view" hidden>
       <h2>Simulator</h2>
@@ -500,6 +533,7 @@
       <button data-tab="portfolio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7V5h8v2M3 12h18"/></svg><span>Portfolio</span></button>
       <button data-tab="advisor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 1 4 10.5V17H8v-3.5A6 6 0 0 1 12 3zM9 21h6"/></svg><span>Ratgeber</span></button>
       <button data-tab="chat" class="desk-only" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Assistent</span></button>
+      <button data-tab="day" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Daytrading</span></button>
       <button data-tab="sim" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Simulator</span></button>
       <button data-tab="status" class="desk-only" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Einstellungen</span></button>
       <div class="live-box desk-only" aria-live="polite">

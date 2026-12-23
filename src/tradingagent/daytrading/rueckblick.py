@@ -316,7 +316,7 @@ def bericht(r: dict) -> str:
         for f in a["freigabe"]:
             q = f["gesamt"]
             if q["trades"]:
-                t.append(f"| {f['klasse']} | {SETUPS[f['setup']]} | {q['trades']} | {z(q['brutto_r'])} R | {z(q['erwartung_r'])} R | {z(q['zufall_r'])} R | {(q['profit_factor'] or 0):.2f} | {'freigegeben' if f['freigegeben'] else 'nur Probe'} |".replace("0.", "0,"))
+                t.append(f"| {f['klasse']} | {SETUPS[f['setup']]} | {q['trades']} | {z(q['brutto_r'])} R | {z(q['erwartung_r'])} R | {z(q['zufall_r'])} R | {f"{q['profit_factor'] or 0:.2f}".replace('.', ',')} | {'freigegeben' if f['freigegeben'] else 'nur Probe'} |")
     t += ["", "## Grenzen", "", "- Yahoo liefert 5-Minuten-Kerzen nur 60 Tage und 1-Minuten-Kerzen nur 28 Tage zurück. Der Server sammelt ab jetzt weiter; die Datenbasis wächst.",
           "- Kosten sind Annahmen (config/daytrading.yaml). Spread und Ausführung können in schnellen Phasen deutlich schlechter sein.",
           "- Termine wurden im Rückblick nicht berücksichtigt, weil es keine kostenlose Historie dazu gibt.",

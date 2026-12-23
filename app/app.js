@@ -3,6 +3,7 @@ import { FinnhubStream, usMarketOpen } from "./finnhub.js";
 import { CATEGORIES, EMPTY_FILTER, SIGNALS, SORTS, STATUS_LABEL, WINDOWS, dataStatus, dayPerf, onQuote, perfOf, pushQuote, quoteOf, screen, topFlop } from "./engine.js";
 import { candleLabel, tickLabel } from "./format.js";
 import { answer, SUGGESTIONS } from "./assistant.js";
+import { start as dayStart, stop as dayStop } from "./day.js";
 import { RISK, sizePosition, stopFromAtr } from "./risk.js";
 import { fetchQuote, tradegateOpen } from "./tradegate.js";
 import { VIEWS, STEP, TZ as PERF_TZ, computeAll, formatPct, pctClass, periodStart, berlinParts, berlinToUtc } from "./perf.js";
@@ -69,7 +70,7 @@ const shift = (sec) => sec + berlinOffset(sec);
 // Datenquelle: zuerst dein Server (alle 5 Minuten frisch, Einstellungen → Server-Adresse),
 // fällt er aus, automatisch GitHub (alle 15–60 Minuten). Beide sind gleich verschlüsselt.
 // ---------- App-Version: zeigt an, wenn eine neuere Fassung veröffentlicht ist ----------
-const APP_VERSION = 44;
+const APP_VERSION = 45;
 let versionSeen = null;
 async function checkVersion() {
   try {
@@ -500,7 +501,7 @@ function renderStatus() {
 }
 
 // ---------- Tabs ----------
-const TABS = { home: "view-home", markets: "view-markets", portfolio: "view-portfolio", advisor: "view-advisor", chat: "view-chat", sim: "view-sim", status: "view-status" };
+const TABS = { home: "view-home", markets: "view-markets", portfolio: "view-portfolio", advisor: "view-advisor", chat: "view-chat", sim: "view-sim", day: "view-day", status: "view-status" };
 // Jeder Wechsel steht im Browserverlauf: Zurück (Handy-Geste oder Pfeil am PC) geht einen Schritt
 // zurück statt die App zu schließen, und Neuladen landet wieder auf derselben Seite.
 const SCROLL_STORE = "ta.scroll";
@@ -556,6 +557,7 @@ function showTab(tab, sub = "list", active = tab) {
   if (tab === "chat") renderChat();
   if (tab === "status") renderSettings();
   if (tab === "sim") renderSimPane();
+  if (tab === "day") dayStart({ serverUrl, fetchRaw, oeffnen: (doc) => openSealed(state.key, doc) }); else dayStop();
   if (tab === "markets") {
     renderCatBars();
     if (sub === "movers") renderMovers();
@@ -624,6 +626,7 @@ function openChart(entry) { navigate(`chart/${entry.id}`); }
 
 async function showChart(entry) {
   if (!$("view-markets").hidden) listScroll = window.scrollY;
+  dayStop();
   for (const id of Object.values(TABS)) $(id).hidden = true;
   setTabActive("markets");
   document.body.dataset.tab = "chart";
@@ -4416,7 +4419,7 @@ const ki = { report: null, preds: null, earn: null, status: null, timer: null, s
 const SIM_PANES = { over: "over-area", sim: "sim-area", ki: "ki-area", calc: "calc-area" };
 function setSimPane(pane) {
   simPane = pane;
-  document.querySelectorAll(".sim-seg button").forEach((b) => {
+  document.querySelectorAll("#view-sim .sim-seg button").forEach((b) => {
     b.setAttribute("aria-selected", String(b.dataset.pane === pane));
     b.setAttribute("aria-pressed", String(b.dataset.pane === pane));
   });
@@ -4429,7 +4432,7 @@ function renderSimPane() {
   else if (simPane === "sim") renderStrategies();
   else if (simPane === "ki") renderKI();
 }
-document.querySelectorAll(".sim-seg button").forEach((b) => b.addEventListener("click", () => setSimPane(b.dataset.pane)));
+document.querySelectorAll("#view-sim .sim-seg button").forEach((b) => b.addEventListener("click", () => setSimPane(b.dataset.pane)));
 $("ki-pred-more").addEventListener("click", () => { ki.showAll = !ki.showAll; renderKIPredictions(); });
 
 async function kiFetch(name) {

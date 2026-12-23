@@ -460,7 +460,7 @@ class Dienst:
             if p.seite * (k["kurs"] - p.stop) * fx <= 0:
                 hinweis = "Der aktuelle Kurs liegt schon hinter dem Stop: nicht mehr einsteigen"
         gewinn = t.r + t.rest * p.seite * (k["kurs"] - t.einstieg) / p.risiko if t.status == OFFEN and k["kurs"] else None
-        return {"nr": nr, "id": p.id, "symbol": p.symbol, "name": w.name, "klasse": self.cfg.klassen[w.klasse]["name"], "waehrung": w.waehrung, "setup": SETUPS[p.setup], "seite": p.seite,
+        return {"nr": nr, "id": p.id, "symbol": p.symbol, "name": w.name, "klasse": self.cfg.klassen[w.klasse]["name"], "klasse_key": w.klasse, "waehrung": w.waehrung, "setup": SETUPS[p.setup], "seite": p.seite,
                 "probe": m["probe"], "version": m["version"], "zeit": int(p.zeit.timestamp()), "kurs": k, "entry": rund(p.entry, 8), "zone": [rund(x, 8) for x in p.zone], "stop_start": rund(p.stop, 8),
                 "stop": rund(t.stop, 8), "ziele": [rund(x, 8) for x in p.ziele], "anteile": p.anteile, "erreicht": t.ziel, "crv": p.crv, "score": p.score,
                 "teile": [{"name": NAMEN[a], "punkte": b, "von": self._max(a)} for a, b in p.teile.items()], "gruende": p.gruende, "risiken": p.risiken,
@@ -519,7 +519,7 @@ class Dienst:
                 "waechter": {"kapital": rund(self.w.kapital), "heute": rund(self.w.tages_ergebnis, 4), "limit": rund(self.w.kapital * k["tagesverlust_prozent"] / 100), "serie": self.w.serie,
                              "offenes_risiko": rund(sum(o.risiko_eur for o in self.w.offen), 4), "risiko_grenze": rund(self.w.kapital * k["gesamtrisiko_prozent"] / 100), "positionen": len(self.w.offen),
                              "max_positionen": k["max_positionen"], "gesperrt": self.w.tages_ergebnis <= -self.w.kapital * k["tagesverlust_prozent"] / 100 or self.w.serie >= k["verlustserie"]},
-                "leistung": self.leistung(), "usd_eur": rund(self.eur["USD"]), "strom": bool(self.strom and any(time.time() - t < 90 for _, t in self.strom.kurs.values()))}
+                "klassen": self.cfg.klassen, "konto": k, "leistung": self.leistung(), "usd_eur": rund(self.eur["USD"]), "strom": bool(self.strom and any(time.time() - t < 90 for _, t in self.strom.kurs.values()))}
 
     def runde(self, jetzt: pd.Timestamp) -> None:
         self.kalender.aktualisieren()
