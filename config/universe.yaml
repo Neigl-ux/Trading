@@ -1,6 +1,6 @@
 # Automatisch erzeugt mit `python -m tradingagent universe` (Ablauf „Verzeichnis aktualisieren“).
 # Nicht von Hand bearbeiten: eigene Werte gehören in instruments.yaml.
-# Stand: 20.12.2026 11:54, 1067 Werte.
+# Stand: 27.12.2026 12:52, 767 Werte.
 instruments:
 - id: TUI1
   name: TUI AG
@@ -37,13 +37,6 @@ instruments:
   isin: DE0006305006
   wkn: '630500'
   yahoo: DEZ.DE
-- id: SZG
-  name: Salzgitter AG
-  market: xetra
-  kind: aktie
-  isin: DE0006202005
-  wkn: '620200'
-  yahoo: SZG.DE
 - id: SNG
   name: Singulus Technologies AG
   market: xetra
@@ -51,6 +44,13 @@ instruments:
   isin: DE000A1681X5
   wkn: A1681X
   yahoo: SNG.DE
+- id: SZG
+  name: Salzgitter AG
+  market: xetra
+  kind: aktie
+  isin: DE0006202005
+  wkn: '620200'
+  yahoo: SZG.DE
 - id: YSN
   name: secunet Security Networks Aktiengesellschaft
   market: xetra
@@ -58,13 +58,6 @@ instruments:
   isin: DE0007276503
   wkn: '727650'
   yahoo: YSN.DE
-- id: AMV0
-  name: Aumovio SE
-  market: xetra
-  kind: aktie
-  isin: DE000AUM0V10
-  wkn: AUM0V1
-  yahoo: AMV0.DE
 - id: GBF
   name: Bilfinger SE
   market: xetra
@@ -72,20 +65,6 @@ instruments:
   isin: DE0005909006
   wkn: '590900'
   yahoo: GBF.DE
-- id: OHB
-  name: OHB SE
-  market: xetra
-  kind: aktie
-  isin: DE0005936124
-  wkn: '593612'
-  yahoo: OHB.DE
-- id: SMHN
-  name: SUSS MicroTec SE
-  market: xetra
-  kind: aktie
-  isin: DE000A1K0235
-  wkn: A1K023
-  yahoo: SMHN.DE
 - id: NOV
   name: Novo Nordisk A/S
   market: xetra
@@ -93,41 +72,20 @@ instruments:
   isin: DK0062498333
   wkn: A3EU6F
   yahoo: NOV.DE
-- id: AT1
-  name: Aroundtown SA
+- id: AMV0
+  name: Aumovio SE
   market: xetra
   kind: aktie
-  isin: LU1673108939
-  wkn: A2DW8Z
-  yahoo: AT1.DE
-- id: VOW
-  name: Volkswagen AG
+  isin: DE000AUM0V10
+  wkn: AUM0V1
+  yahoo: AMV0.DE
+- id: OHB
+  name: OHB SE
   market: xetra
   kind: aktie
-  isin: DE0007664005
-  wkn: '766400'
-  yahoo: VOW.DE
-- id: FPE3
-  name: Fuchs SE
-  market: xetra
-  kind: aktie
-  isin: DE000A3E5D64
-  wkn: A3E5D6
-  yahoo: FPE3.DE
-- id: TNIE
-  name: tonies SE
-  market: xetra
-  kind: aktie
-  isin: LU2333563281
-  wkn: A3CM2W
-  yahoo: TNIE.DE
-- id: BFSA
-  name: Befesa S.A.
-  market: xetra
-  kind: aktie
-  isin: LU1704650164
-  wkn: A2H5Z1
-  yahoo: BFSA.DE
+  isin: DE0005936124
+  wkn: '593612'
+  yahoo: OHB.DE
 - id: IOS
   name: IONOS Group SE
   market: xetra
@@ -135,6 +93,20 @@ instruments:
   isin: DE000A3E00M1
   wkn: A3E00M
   yahoo: IOS.DE
+- id: SMHN
+  name: SUSS MicroTec SE
+  market: xetra
+  kind: aktie
+  isin: DE000A1K0235
+  wkn: A1K023
+  yahoo: SMHN.DE
+- id: FPE3
+  name: Fuchs SE
+  market: xetra
+  kind: aktie
+  isin: DE000A3E5D64
+  wkn: A3E5D6
+  yahoo: FPE3.DE
 - id: DWS
   name: DWS Group GmbH & Co. KGaA
   market: xetra
@@ -149,20 +121,34 @@ instruments:
   isin: IE000S9YS762
   wkn: A3D7VW
   yahoo: LIN.DE
-- id: DHE1
-  name: Delivery Hero SE              z
+- id: TNIE
+  name: tonies SE
   market: xetra
   kind: aktie
-  isin: DE000A41YH12
-  wkn: A41YH1
-  yahoo: DHE1.DE
-- id: SHA0
-  name: Schaeffler AG
+  isin: LU2333563281
+  wkn: A3CM2W
+  yahoo: TNIE.DE
+- id: BFSA
+  name: Befesa S.A.
   market: xetra
   kind: aktie
-  isin: DE000SHA0100
-  wkn: SHA010
-  yahoo: SHA0.DE
+  isin: LU1704650164
+  wkn: A2H5Z1
+  yahoo: BFSA.DE
+- id: VOW
+  name: Volkswagen AG
+  market: xetra
+  kind: aktie
+  isin: DE0007664005
+  wkn: '766400'
+  yahoo: VOW.DE
+- id: AT1
+  name: Aroundtown SA
+  market: xetra
+  kind: aktie
+  isin: LU1673108939
+  wkn: A2DW8Z
+  yahoo: AT1.DE
 - id: BPE5
   name: BP p.l.c.
   market: xetra
@@ -170,20 +156,20 @@ instruments:
   isin: GB0007980591
   wkn: '850517'
   yahoo: BPE5.DE
-- id: RDC
-  name: Redcare Pharmacy NV
+- id: SHA0
+  name: Schaeffler AG
   market: xetra
   kind: aktie
-  isin: NL0012044747
-  wkn: A2AR94
-  yahoo: RDC.DE
-- id: ELG
-  name: Elmos Semiconductor SE
+  isin: DE000SHA0100
+  wkn: SHA010
+  yahoo: SHA0.DE
+- id: DHE1
+  name: Delivery Hero SE              z
   market: xetra
   kind: aktie
-  isin: DE0005677108
-  wkn: '567710'
-  yahoo: ELG.DE
+  isin: DE000A41YH12
+  wkn: A41YH1
+  yahoo: DHE1.DE
 - id: DUE
   name: Dürr Aktiengesellschaft
   market: xetra
@@ -191,20 +177,20 @@ instruments:
   isin: DE0005565204
   wkn: '556520'
   yahoo: DUE.DE
-- id: YDX
-  name: Nebius Group N.V.
+- id: ELG
+  name: Elmos Semiconductor SE
   market: xetra
   kind: aktie
-  isin: NL0009805522
-  wkn: A1JGSL
-  yahoo: YDX.DE
-- id: RIO1
-  name: Rio Tinto Group
+  isin: DE0005677108
+  wkn: '567710'
+  yahoo: ELG.DE
+- id: RDC
+  name: Redcare Pharmacy NV
   market: xetra
   kind: aktie
-  isin: GB0007188757
-  wkn: '852147'
-  yahoo: RIO1.DE
+  isin: NL0012044747
+  wkn: A2AR94
+  yahoo: RDC.DE
 - id: VH2
   name: Friedrich Vorwerk Group SE
   market: xetra
@@ -212,13 +198,27 @@ instruments:
   isin: DE000A255F11
   wkn: A255F1
   yahoo: VH2.DE
-- id: SFQ
-  name: SAF-Holland SE
+- id: YDX
+  name: Nebius Group N.V.
   market: xetra
   kind: aktie
-  isin: DE000SAFH001
-  wkn: SAFH00
-  yahoo: SFQ.DE
+  isin: NL0009805522
+  wkn: A1JGSL
+  yahoo: YDX.DE
+- id: ITB
+  name: Imperial Brands PLC
+  market: xetra
+  kind: aktie
+  isin: GB0004544929
+  wkn: '903000'
+  yahoo: ITB.DE
+- id: RIO1
+  name: Rio Tinto Group
+  market: xetra
+  kind: aktie
+  isin: GB0007188757
+  wkn: '852147'
+  yahoo: RIO1.DE
 - id: TKCC
   name: tk accelis Group AG & Co. KGaA
   market: xetra
@@ -226,6 +226,13 @@ instruments:
   isin: DE000TKCC1S8
   wkn: TKCC1S
   yahoo: TKCC.DE
+- id: SFQ
+  name: SAF-Holland SE
+  market: xetra
+  kind: aktie
+  isin: DE000SAFH001
+  wkn: SAFH00
+  yahoo: SFQ.DE
 - id: DRW3
   name: Drägerwerk AG & Co. KGaA
   market: xetra
@@ -240,20 +247,6 @@ instruments:
   isin: DE000A41YHG1
   wkn: A41YHG
   yahoo: ACT0.DE
-- id: LPK
-  name: LPKF Laser & Electronics SE
-  market: xetra
-  kind: aktie
-  isin: DE0006450000
-  wkn: '645000'
-  yahoo: LPK.DE
-- id: ITB
-  name: Imperial Brands PLC
-  market: xetra
-  kind: aktie
-  isin: GB0004544929
-  wkn: '903000'
-  yahoo: ITB.DE
 - id: RRTL
   name: RTL Group S.A.
   market: xetra
@@ -268,20 +261,13 @@ instruments:
   isin: DE0006219934
   wkn: '621993'
   yahoo: JUN3.DE
-- id: 2GB
-  name: 2G Energy AG
+- id: LPK
+  name: LPKF Laser & Electronics SE
   market: xetra
   kind: aktie
-  isin: DE000A0HL8N9
-  wkn: A0HL8N
-  yahoo: 2GB.DE
-- id: AHLA
-  name: Alibaba Group Holding Limited
-  market: xetra
-  kind: aktie
-  isin: US01609W1027
-  wkn: A117ME
-  yahoo: AHLA.DE
+  isin: DE0006450000
+  wkn: '645000'
+  yahoo: LPK.DE
 - id: FIE
   name: Fielmann Group AG
   market: xetra
@@ -289,13 +275,6 @@ instruments:
   isin: DE0005772206
   wkn: '577220'
   yahoo: FIE.DE
-- id: SPG
-  name: Springer Nature AG & Co. KGaA
-  market: xetra
-  kind: aktie
-  isin: DE000SPG1003
-  wkn: SPG100
-  yahoo: SPG.DE
 - id: AOF
   name: ATOSS Software SE
   market: xetra
@@ -303,20 +282,6 @@ instruments:
   isin: DE0005104400
   wkn: '510440'
   yahoo: AOF.DE
-- id: VBK
-  name: Verbio SE
-  market: xetra
-  kind: aktie
-  isin: DE000A0JL9W6
-  wkn: A0JL9W
-  yahoo: VBK.DE
-- id: BMT
-  name: British American Tobacco p.l.c.
-  market: xetra
-  kind: aktie
-  isin: GB0002875804
-  wkn: '916018'
-  yahoo: BMT.DE
 - id: 1SXP
   name: SCHOTT Pharma AG & Co. KGaA
   market: xetra
@@ -324,13 +289,34 @@ instruments:
   isin: DE000A3ENQ51
   wkn: A3ENQ5
   yahoo: 1SXP.DE
-- id: COK
-  name: Cancom SE
+- id: AHLA
+  name: Alibaba Group Holding Limited
   market: xetra
   kind: aktie
-  isin: DE0005419105
-  wkn: '541910'
-  yahoo: COK.DE
+  isin: US01609W1027
+  wkn: A117ME
+  yahoo: AHLA.DE
+- id: BMT
+  name: British American Tobacco p.l.c.
+  market: xetra
+  kind: aktie
+  isin: GB0002875804
+  wkn: '916018'
+  yahoo: BMT.DE
+- id: VBK
+  name: Verbio SE
+  market: xetra
+  kind: aktie
+  isin: DE000A0JL9W6
+  wkn: A0JL9W
+  yahoo: VBK.DE
+- id: 2GB
+  name: 2G Energy AG
+  market: xetra
+  kind: aktie
+  isin: DE000A0HL8N9
+  wkn: A0HL8N
+  yahoo: 2GB.DE
 - id: HYQ
   name: Hypoport SE
   market: xetra
@@ -338,20 +324,13 @@ instruments:
   isin: DE0005493365
   wkn: '549336'
   yahoo: HYQ.DE
-- id: OBCK
-  name: Ottobock SE & Co. KGaA
+- id: COK
+  name: Cancom SE
   market: xetra
   kind: aktie
-  isin: DE000BCK2223
-  wkn: BCK222
-  yahoo: OBCK.DE
-- id: KSB3
-  name: KSB SE & Co. KGaA
-  market: xetra
-  kind: aktie
-  isin: DE0006292030
-  wkn: '629203'
-  yahoo: KSB3.DE
+  isin: DE0005419105
+  wkn: '541910'
+  yahoo: COK.DE
 - id: HBH
   name: HORNBACH Holding AG & Co. KGaA
   market: xetra
@@ -359,13 +338,6 @@ instruments:
   isin: DE0006083405
   wkn: '608340'
   yahoo: HBH.DE
-- id: HBC1
-  name: HSBC Holdings plc
-  market: xetra
-  kind: aktie
-  isin: GB0005405286
-  wkn: '923893'
-  yahoo: HBC1.DE
 - id: ADN1
   name: adesso SE
   market: xetra
@@ -373,13 +345,6 @@ instruments:
   isin: DE000A0Z23Q5
   wkn: A0Z23Q
   yahoo: ADN1.DE
-- id: PAT
-  name: PATRIZIA SE
-  market: xetra
-  kind: aktie
-  isin: DE000PAT1AG3
-  wkn: PAT1AG
-  yahoo: PAT.DE
 - id: KTN
   name: Kontron AG
   market: xetra
@@ -387,34 +352,41 @@ instruments:
   isin: AT0000A0E9W5
   wkn: A0X9EJ
   yahoo: KTN.DE
-- id: GFT
-  name: GFT Technologies SE
+- id: KSB3
+  name: KSB SE & Co. KGaA
   market: xetra
   kind: aktie
-  isin: DE0005800601
-  wkn: '580060'
-  yahoo: GFT.DE
-- id: 1AST
-  name: ASTA Energy Solutions AG
+  isin: DE0006292030
+  wkn: '629203'
+  yahoo: KSB3.DE
+- id: PAT
+  name: PATRIZIA SE
   market: xetra
   kind: aktie
-  isin: AT100ASTA001
-  wkn: A4214T
-  yahoo: 1AST.DE
-- id: TPE
-  name: PVA TePla AG
+  isin: DE000PAT1AG3
+  wkn: PAT1AG
+  yahoo: PAT.DE
+- id: HBC1
+  name: HSBC Holdings plc
   market: xetra
   kind: aktie
-  isin: DE0007461006
-  wkn: '746100'
-  yahoo: TPE.DE
-- id: VOS
-  name: Vossloh AG
+  isin: GB0005405286
+  wkn: '923893'
+  yahoo: HBC1.DE
+- id: OBCK
+  name: Ottobock SE & Co. KGaA
   market: xetra
   kind: aktie
-  isin: DE0007667107
-  wkn: '766710'
-  yahoo: VOS.DE
+  isin: DE000BCK2223
+  wkn: BCK222
+  yahoo: OBCK.DE
+- id: SPG
+  name: Springer Nature AG & Co. KGaA
+  market: xetra
+  kind: aktie
+  isin: DE000SPG1003
+  wkn: SPG100
+  yahoo: SPG.DE
 - id: R6C0
   name: Shell plc
   market: xetra
@@ -422,6 +394,20 @@ instruments:
   isin: GB00BP6MXD84
   wkn: A3C99G
   yahoo: R6C0.DE
+- id: VOS
+  name: Vossloh AG
+  market: xetra
+  kind: aktie
+  isin: DE0007667107
+  wkn: '766710'
+  yahoo: VOS.DE
+- id: TPE
+  name: PVA TePla AG
+  market: xetra
+  kind: aktie
+  isin: DE0007461006
+  wkn: '746100'
+  yahoo: TPE.DE
 - id: GLJ
   name: Grenke AG
   market: xetra
@@ -429,20 +415,20 @@ instruments:
   isin: DE000A161N30
   wkn: A161N3
   yahoo: GLJ.DE
-- id: JST
-  name: JOST Werke SE
+- id: KWS
+  name: KWS SAAT SE & Co. KGaA
   market: xetra
   kind: aktie
-  isin: DE000JST4000
-  wkn: JST400
-  yahoo: JST.DE
-- id: NOEJ
-  name: NORMA Group SE
+  isin: DE0007074007
+  wkn: '707400'
+  yahoo: KWS.DE
+- id: GFT
+  name: GFT Technologies SE
   market: xetra
   kind: aktie
-  isin: DE000A1H8BV3
-  wkn: A1H8BV
-  yahoo: NOEJ.DE
+  isin: DE0005800601
+  wkn: '580060'
+  yahoo: GFT.DE
 - id: EUZ
   name: Eckert & Ziegler SE
   market: xetra
@@ -450,20 +436,20 @@ instruments:
   isin: DE0005659700
   wkn: '565970'
   yahoo: EUZ.DE
-- id: INH
-  name: INDUS Holding AG
+- id: JST
+  name: JOST Werke SE
   market: xetra
   kind: aktie
-  isin: DE0006200108
-  wkn: '620010'
-  yahoo: INH.DE
-- id: SRT
-  name: Sartorius Aktiengesellschaft
+  isin: DE000JST4000
+  wkn: JST400
+  yahoo: JST.DE
+- id: 1AST
+  name: ASTA Energy Solutions AG
   market: xetra
   kind: aktie
-  isin: DE0007165607
-  wkn: '716560'
-  yahoo: SRT.DE
+  isin: AT100ASTA001
+  wkn: A4214T
+  yahoo: 1AST.DE
 - id: F3C
   name: SFC Energy AG
   market: xetra
@@ -471,6 +457,13 @@ instruments:
   isin: DE0007568578
   wkn: '756857'
   yahoo: F3C.DE
+- id: NOEJ
+  name: NORMA Group SE
+  market: xetra
+  kind: aktie
+  isin: DE000A1H8BV3
+  wkn: A1H8BV
+  yahoo: NOEJ.DE
 - id: SIX3
   name: Sixt SE
   market: xetra
@@ -478,13 +471,6 @@ instruments:
   isin: DE0007231334
   wkn: '723133'
   yahoo: SIX3.DE
-- id: BSL
-  name: Basler Aktiengesellschaft
-  market: xetra
-  kind: aktie
-  isin: DE0005102008
-  wkn: '510200'
-  yahoo: BSL.DE
 - id: V1NC
   name: Vincorion SE
   market: xetra
@@ -492,55 +478,20 @@ instruments:
   isin: DE000VNC0014
   wkn: VNC001
   yahoo: V1NC.DE
-- id: HLAG
-  name: Hapag-Lloyd Aktiengesellschaft
+- id: SRT
+  name: Sartorius Aktiengesellschaft
   market: xetra
   kind: aktie
-  isin: DE000HLAG475
-  wkn: HLAG47
-  yahoo: HLAG.DE
-- id: MUX
-  name: Mutares SE & Co. KGaA
+  isin: DE0007165607
+  wkn: '716560'
+  yahoo: SRT.DE
+- id: BSL
+  name: Basler Aktiengesellschaft
   market: xetra
   kind: aktie
-  isin: DE000A2NB650
-  wkn: A2NB65
-  yahoo: MUX.DE
-- id: GYC
-  name: Grand City Properties S.A.
-  market: xetra
-  kind: aktie
-  isin: LU0775917882
-  wkn: A1JXCV
-  yahoo: GYC.DE
-- id: VWSB
-  name: Vestas Wind Systems A/S
-  market: xetra
-  kind: aktie
-  isin: DK0061539921
-  wkn: A3CMNS
-  yahoo: VWSB.DE
-- id: CWC
-  name: CEWE Stiftung & Co. KGaA
-  market: xetra
-  kind: aktie
-  isin: DE0005403901
-  wkn: '540390'
-  yahoo: CWC.DE
-- id: SZU
-  name: Südzucker AG
-  market: xetra
-  kind: aktie
-  isin: DE0007297004
-  wkn: '729700'
-  yahoo: SZU.DE
-- id: RRU
-  name: Rolls-Royce Holdings plc
-  market: xetra
-  kind: aktie
-  isin: GB00B63H8491
-  wkn: A1H81L
-  yahoo: RRU.DE
+  isin: DE0005102008
+  wkn: '510200'
+  yahoo: BSL.DE
 - id: PBB
   name: Deutsche Pfandbriefbank AG
   market: xetra
@@ -548,13 +499,97 @@ instruments:
   isin: DE0008019001
   wkn: '801900'
   yahoo: PBB.DE
-- id: GUI
-  name: Diageo plc
+- id: HLAG
+  name: Hapag-Lloyd Aktiengesellschaft
   market: xetra
   kind: aktie
-  isin: GB0002374006
-  wkn: '851247'
-  yahoo: GUI.DE
+  isin: DE000HLAG475
+  wkn: HLAG47
+  yahoo: HLAG.DE
+- id: INH
+  name: INDUS Holding AG
+  market: xetra
+  kind: aktie
+  isin: DE0006200108
+  wkn: '620010'
+  yahoo: INH.DE
+- id: GYC
+  name: Grand City Properties S.A.
+  market: xetra
+  kind: aktie
+  isin: LU0775917882
+  wkn: A1JXCV
+  yahoo: GYC.DE
+- id: CWC
+  name: CEWE Stiftung & Co. KGaA
+  market: xetra
+  kind: aktie
+  isin: DE0005403901
+  wkn: '540390'
+  yahoo: CWC.DE
+- id: RRU
+  name: Rolls-Royce Holdings plc
+  market: xetra
+  kind: aktie
+  isin: GB00B63H8491
+  wkn: A1H81L
+  yahoo: RRU.DE
+- id: SZU
+  name: Südzucker AG
+  market: xetra
+  kind: aktie
+  isin: DE0007297004
+  wkn: '729700'
+  yahoo: SZU.DE
+- id: VWSB
+  name: Vestas Wind Systems A/S
+  market: xetra
+  kind: aktie
+  isin: DK0061539921
+  wkn: A3CMNS
+  yahoo: VWSB.DE
+- id: CHG
+  name: CHAPTERS Group AG
+  market: xetra
+  kind: aktie
+  isin: DE0006618309
+  wkn: '661830'
+  yahoo: CHG.DE
+- id: BSP
+  name: BAE Systems plc
+  market: xetra
+  kind: aktie
+  isin: GB0002634946
+  wkn: '866131'
+  yahoo: BSP.DE
+- id: MUX
+  name: Mutares SE & Co. KGaA
+  market: xetra
+  kind: aktie
+  isin: DE000A2NB650
+  wkn: A2NB65
+  yahoo: MUX.DE
+- id: 1INN
+  name: innoscripta SE
+  market: xetra
+  kind: aktie
+  isin: DE000A40QVM8
+  wkn: A40QVM
+  yahoo: 1INN.DE
+- id: EKT
+  name: Energiekontor AG
+  market: xetra
+  kind: aktie
+  isin: DE0005313506
+  wkn: '531350'
+  yahoo: EKT.DE
+- id: PSM
+  name: ProSiebenSat.1 Media SE
+  market: xetra
+  kind: aktie
+  isin: DE000PSM7770
+  wkn: PSM777
+  yahoo: PSM.DE
 - id: WAC
   name: Wacker Neuson SE
   market: xetra
@@ -569,27 +604,6 @@ instruments:
   isin: DE000A3E5D56
   wkn: A3E5D5
   yahoo: FPE.DE
-- id: EKT
-  name: Energiekontor AG
-  market: xetra
-  kind: aktie
-  isin: DE0005313506
-  wkn: '531350'
-  yahoo: EKT.DE
-- id: 1INN
-  name: innoscripta SE
-  market: xetra
-  kind: aktie
-  isin: DE000A40QVM8
-  wkn: A40QVM
-  yahoo: 1INN.DE
-- id: CHG
-  name: CHAPTERS Group AG
-  market: xetra
-  kind: aktie
-  isin: DE0006618309
-  wkn: '661830'
-  yahoo: CHG.DE
 - id: VODI
   name: Vodafone Group Public Limited Company
   market: xetra
@@ -604,20 +618,6 @@ instruments:
   isin: DE000STRA555
   wkn: STRA55
   yahoo: SBS.DE
-- id: PSM
-  name: ProSiebenSat.1 Media SE
-  market: xetra
-  kind: aktie
-  isin: DE000PSM7770
-  wkn: PSM777
-  yahoo: PSM.DE
-- id: BSP
-  name: BAE Systems plc
-  market: xetra
-  kind: aktie
-  isin: GB0002634946
-  wkn: '866131'
-  yahoo: BSP.DE
 - id: DWNI
   name: Deutsche Wohnen SE
   market: xetra
@@ -625,6 +625,27 @@ instruments:
   isin: DE000A0HN5C6
   wkn: A0HN5C
   yahoo: DWNI.DE
+- id: GUI
+  name: Diageo plc
+  market: xetra
+  kind: aktie
+  isin: GB0002374006
+  wkn: '851247'
+  yahoo: GUI.DE
+- id: STM
+  name: Stabilus SE
+  market: xetra
+  kind: aktie
+  isin: DE000STAB1L8
+  wkn: STAB1L
+  yahoo: STM.DE
+- id: DMP
+  name: Dermapharm Holding SE
+  market: xetra
+  kind: aktie
+  isin: DE000A2GS5D8
+  wkn: A2GS5D
+  yahoo: DMP.DE
 - id: MLP
   name: MLP SE
   market: xetra
@@ -639,62 +660,6 @@ instruments:
   isin: DE000A0JBPG2
   wkn: A0JBPG
   yahoo: PNE3.DE
-- id: STM
-  name: Stabilus SE
-  market: xetra
-  kind: aktie
-  isin: DE000STAB1L8
-  wkn: STAB1L
-  yahoo: STM.DE
-- id: KWS
-  name: KWS SAAT SE & Co. KGaA
-  market: xetra
-  kind: aktie
-  isin: DE0007074007
-  wkn: '707400'
-  yahoo: KWS.DE
-- id: DR0
-  name: Deutsche Rohstoff AG
-  market: xetra
-  kind: aktie
-  isin: DE000A0XYG76
-  wkn: A0XYG7
-  yahoo: DR0.DE
-- id: GS71
-  name: GSK plc
-  market: xetra
-  kind: aktie
-  isin: GB00BN7SWP63
-  wkn: A3DMB5
-  yahoo: GS71.DE
-- id: DMP
-  name: Dermapharm Holding SE
-  market: xetra
-  kind: aktie
-  isin: DE000A2GS5D8
-  wkn: A2GS5D
-  yahoo: DMP.DE
-- id: PCZ
-  name: ProCredit Holding AG
-  market: xetra
-  kind: aktie
-  isin: DE0006223407
-  wkn: '622340'
-  yahoo: PCZ.DE
-- id: SGL
-  name: SGL Carbon SE
-  market: xetra
-  kind: aktie
-  isin: DE0007235301
-  wkn: '723530'
-  yahoo: SGL.DE
-- id: NESR
-  name: Nestlé S.A.
-  market: xetra
-  kind: aktie
-  isin: CH0038863350
-  wkn: A0Q4DC
-  yahoo: NESR.DE
 - id: HABA
   name: Hamborner REIT AG
   market: xetra
@@ -702,20 +667,20 @@ instruments:
   isin: DE000A3H2333
   wkn: A3H233
   yahoo: HABA.DE
-- id: GIL
-  name: DMG MORI AKTIENGESELLSCHAFT
+- id: DR0
+  name: Deutsche Rohstoff AG
   market: xetra
   kind: aktie
-  isin: DE0005878003
-  wkn: '587800'
-  yahoo: GIL.DE
-- id: MUM
-  name: Mensch und Maschine Software SE
+  isin: DE000A0XYG76
+  wkn: A0XYG7
+  yahoo: DR0.DE
+- id: PCZ
+  name: ProCredit Holding AG
   market: xetra
   kind: aktie
-  isin: DE0006580806
-  wkn: '658080'
-  yahoo: MUM.DE
+  isin: DE0006223407
+  wkn: '622340'
+  yahoo: PCZ.DE
 - id: UNV0
   name: Unilever PLC
   market: xetra
@@ -723,6 +688,41 @@ instruments:
   isin: GB00BVZK7T90
   wkn: A41NM1
   yahoo: UNV0.DE
+- id: GIL
+  name: DMG MORI AKTIENGESELLSCHAFT
+  market: xetra
+  kind: aktie
+  isin: DE0005878003
+  wkn: '587800'
+  yahoo: GIL.DE
+- id: SGL
+  name: SGL Carbon SE
+  market: xetra
+  kind: aktie
+  isin: DE0007235301
+  wkn: '723530'
+  yahoo: SGL.DE
+- id: GS71
+  name: GSK plc
+  market: xetra
+  kind: aktie
+  isin: GB00BN7SWP63
+  wkn: A3DMB5
+  yahoo: GS71.DE
+- id: NESR
+  name: Nestlé S.A.
+  market: xetra
+  kind: aktie
+  isin: CH0038863350
+  wkn: A0Q4DC
+  yahoo: NESR.DE
+- id: 3RB0
+  name: Reckitt Benckiser Group plc
+  market: xetra
+  kind: aktie
+  isin: GB00BSZBP530
+  wkn: A420TB
+  yahoo: 3RB0.DE
 - id: MBB
   name: MBB SE
   market: xetra
@@ -744,27 +744,6 @@ instruments:
   isin: DE000A13SX22
   wkn: A13SX2
   yahoo: HLE.DE
-- id: 3RB0
-  name: Reckitt Benckiser Group plc
-  market: xetra
-  kind: aktie
-  isin: GB00BSZBP530
-  wkn: A420TB
-  yahoo: 3RB0.DE
-- id: HDD
-  name: Heidelberger Druckmaschinen Aktiengesellschaft
-  market: xetra
-  kind: aktie
-  isin: DE0007314007
-  wkn: '731400'
-  yahoo: HDD.DE
-- id: SOH1
-  name: Soitec SA
-  market: xetra
-  kind: aktie
-  isin: FR0013227113
-  wkn: A2DKAC
-  yahoo: SOH1.DE
 - id: SLYG
   name: Shelly Group SE
   market: xetra
@@ -772,41 +751,20 @@ instruments:
   isin: BG1100003166
   wkn: A2DGX9
   yahoo: SLYG.DE
-- id: NCH2
-  name: thyssenkrupp nucera AG & Co. KGaA
+- id: HDD
+  name: Heidelberger Druckmaschinen Aktiengesellschaft
   market: xetra
   kind: aktie
-  isin: DE000NCA0001
-  wkn: NCA000
-  yahoo: NCH2.DE
-- id: 1U1
-  name: 1&1 AG
+  isin: DE0007314007
+  wkn: '731400'
+  yahoo: HDD.DE
+- id: MUM
+  name: Mensch und Maschine Software SE
   market: xetra
   kind: aktie
-  isin: DE0005545503
-  wkn: '554550'
-  yahoo: 1U1.DE
-- id: AEU
-  name: Prysmian S.p.A.
-  market: xetra
-  kind: aktie
-  isin: IT0004176001
-  wkn: A0MP84
-  yahoo: AEU.DE
-- id: RY4C
-  name: Ryanair Holdings plc
-  market: xetra
-  kind: aktie
-  isin: IE00BYTBXV33
-  wkn: A1401Z
-  yahoo: RY4C.DE
-- id: WUW
-  name: Wüstenrot & Württembergische AG
-  market: xetra
-  kind: aktie
-  isin: DE0008051004
-  wkn: '805100'
-  yahoo: WUW.DE
+  isin: DE0006580806
+  wkn: '658080'
+  yahoo: MUM.DE
 - id: IXX
   name: init innovation in traffic systems SE
   market: xetra
@@ -814,6 +772,20 @@ instruments:
   isin: DE0005759807
   wkn: '575980'
   yahoo: IXX.DE
+- id: 1U1
+  name: 1&1 AG
+  market: xetra
+  kind: aktie
+  isin: DE0005545503
+  wkn: '554550'
+  yahoo: 1U1.DE
+- id: NCH2
+  name: thyssenkrupp nucera AG & Co. KGaA
+  market: xetra
+  kind: aktie
+  isin: DE000NCA0001
+  wkn: NCA000
+  yahoo: NCH2.DE
 - id: NOT
   name: Novartis AG
   market: xetra
@@ -821,6 +793,20 @@ instruments:
   isin: CH0012005267
   wkn: '904278'
   yahoo: NOT.DE
+- id: SOH1
+  name: Soitec SA
+  market: xetra
+  kind: aktie
+  isin: FR0013227113
+  wkn: A2DKAC
+  yahoo: SOH1.DE
+- id: RY4C
+  name: Ryanair Holdings plc
+  market: xetra
+  kind: aktie
+  isin: IE00BYTBXV33
+  wkn: A1401Z
+  yahoo: RY4C.DE
 - id: CEC
   name: Ceconomy AG
   market: xetra
@@ -828,20 +814,6 @@ instruments:
   isin: DE0007257503
   wkn: '725750'
   yahoo: CEC.DE
-- id: SGM
-  name: STMicroelectronics N.V.
-  market: xetra
-  kind: aktie
-  isin: NL0000226223
-  wkn: '893438'
-  yahoo: SGM.DE
-- id: SR9
-  name: Swiss Re AG
-  market: xetra
-  kind: aktie
-  isin: CH0126881561
-  wkn: A1H81M
-  yahoo: SR9.DE
 - id: FAA
   name: Fabasoft AG
   market: xetra
@@ -849,13 +821,41 @@ instruments:
   isin: AT0000785407
   wkn: '922985'
   yahoo: FAA.DE
-- id: STO3
-  name: Sto SE & Co. KGaA
+- id: WUW
+  name: Wüstenrot & Württembergische AG
   market: xetra
   kind: aktie
-  isin: DE0007274136
-  wkn: '727413'
-  yahoo: STO3.DE
+  isin: DE0008051004
+  wkn: '805100'
+  yahoo: WUW.DE
+- id: SR9
+  name: Swiss Re AG
+  market: xetra
+  kind: aktie
+  isin: CH0126881561
+  wkn: A1H81M
+  yahoo: SR9.DE
+- id: SGM
+  name: STMicroelectronics N.V.
+  market: xetra
+  kind: aktie
+  isin: NL0000226223
+  wkn: '893438'
+  yahoo: SGM.DE
+- id: AEU
+  name: Prysmian S.p.A.
+  market: xetra
+  kind: aktie
+  isin: IT0004176001
+  wkn: A0MP84
+  yahoo: AEU.DE
+- id: PFV
+  name: Pfeiffer Vacuum Technology AG
+  market: xetra
+  kind: aktie
+  isin: DE0006916604
+  wkn: '691660'
+  yahoo: PFV.DE
 - id: AAG
   name: Aumann AG
   market: xetra
@@ -863,13 +863,13 @@ instruments:
   isin: DE000A2DAM03
   wkn: A2DAM0
   yahoo: AAG.DE
-- id: DRW8
-  name: Drägerwerk AG & Co. KGaA
+- id: STO3
+  name: Sto SE & Co. KGaA
   market: xetra
   kind: aktie
-  isin: DE0005550602
-  wkn: '555060'
-  yahoo: DRW8.DE
+  isin: DE0007274136
+  wkn: '727413'
+  yahoo: STO3.DE
 - id: ZIL2
   name: ElringKlinger AG
   market: xetra
@@ -884,13 +884,6 @@ instruments:
   isin: DE000A40ESU3
   wkn: A40ESU
   yahoo: EIN.DE
-- id: '847'
-  name: Seagate Technology Holdings plc
-  market: xetra
-  kind: aktie
-  isin: IE00BKVD2N49
-  wkn: A3CQU7
-  yahoo: 847.DE
 - id: XK4
   name: Gabler Group AG
   market: xetra
@@ -898,27 +891,6 @@ instruments:
   isin: DE000A421RZ9
   wkn: A421RZ
   yahoo: XK4.DE
-- id: RYSD
-  name: NatWest Group plc
-  market: xetra
-  kind: aktie
-  isin: GB00BM8PJY71
-  wkn: A3DS0H
-  yahoo: RYSD.DE
-- id: LLD
-  name: Lloyds Banking Group plc
-  market: xetra
-  kind: aktie
-  isin: GB0008706128
-  wkn: '871784'
-  yahoo: LLD.DE
-- id: IVU
-  name: IVU Traffic Technologies AG
-  market: xetra
-  kind: aktie
-  isin: DE0007448508
-  wkn: '744850'
-  yahoo: IVU.DE
 - id: ADE
   name: Bitcoin Group SE
   market: xetra
@@ -926,41 +898,13 @@ instruments:
   isin: DE000A1TNV91
   wkn: A1TNV9
   yahoo: ADE.DE
-- id: 2DG
-  name: Sivers Semiconductors AB (publ)
+- id: RYSD
+  name: NatWest Group plc
   market: xetra
   kind: aktie
-  isin: SE0003917798
-  wkn: A1W9Z9
-  yahoo: 2DG.DE
-- id: BCY
-  name: Barclays PLC
-  market: xetra
-  kind: aktie
-  isin: GB0031348658
-  wkn: '850403'
-  yahoo: BCY.DE
-- id: ABJ
-  name: ABB Ltd
-  market: xetra
-  kind: aktie
-  isin: CH0012221716
-  wkn: '919730'
-  yahoo: ABJ.DE
-- id: SGE
-  name: Société Générale Société anonyme
-  market: xetra
-  kind: aktie
-  isin: FR0000130809
-  wkn: '873403'
-  yahoo: SGE.DE
-- id: REP
-  name: Repsol, S.A.
-  market: xetra
-  kind: aktie
-  isin: ES0173516115
-  wkn: '876845'
-  yahoo: REP.DE
+  isin: GB00BM8PJY71
+  wkn: A3DS0H
+  yahoo: RYSD.DE
 - id: SJJ
   name: Serviceware SE
   market: xetra
@@ -968,13 +912,41 @@ instruments:
   isin: DE000A2G8X31
   wkn: A2G8X3
   yahoo: SJJ.DE
-- id: GOB
-  name: Compagnie de Saint-Gobain S.A.
+- id: SGE
+  name: Société Générale Société anonyme
   market: xetra
   kind: aktie
-  isin: FR0000125007
-  wkn: '872087'
-  yahoo: GOB.DE
+  isin: FR0000130809
+  wkn: '873403'
+  yahoo: SGE.DE
+- id: BCY
+  name: Barclays PLC
+  market: xetra
+  kind: aktie
+  isin: GB0031348658
+  wkn: '850403'
+  yahoo: BCY.DE
+- id: 2DG
+  name: Sivers Semiconductors AB (publ)
+  market: xetra
+  kind: aktie
+  isin: SE0003917798
+  wkn: A1W9Z9
+  yahoo: 2DG.DE
+- id: IVU
+  name: IVU Traffic Technologies AG
+  market: xetra
+  kind: aktie
+  isin: DE0007448508
+  wkn: '744850'
+  yahoo: IVU.DE
+- id: '847'
+  name: Seagate Technology Holdings plc
+  market: xetra
+  kind: aktie
+  isin: IE00BKVD2N49
+  wkn: A3CQU7
+  yahoo: 847.DE
 - id: DBAN
   name: Deutsche Beteiligungs AG
   market: xetra
@@ -982,20 +954,6 @@ instruments:
   isin: DE000A1TNUT7
   wkn: A1TNUT
   yahoo: DBAN.DE
-- id: OMV
-  name: OMV Aktiengesellschaft
-  market: xetra
-  kind: aktie
-  isin: AT0000743059
-  wkn: '874341'
-  yahoo: OMV.DE
-- id: RHO
-  name: Roche Holding AG
-  market: xetra
-  kind: aktie
-  isin: CH0012032113
-  wkn: '851311'
-  yahoo: RHO.DE
 - id: NNGF
   name: National Grid plc
   market: xetra
@@ -1003,20 +961,34 @@ instruments:
   isin: GB00BDR05C01
   wkn: A2DQWX
   yahoo: NNGF.DE
-- id: M7U
-  name: Nynomic AG
+- id: BVB
+  name: Borussia Dortmund GmbH & Co. Kommanditgesellschaft auf Aktien
   market: xetra
   kind: aktie
-  isin: DE000A0MSN11
-  wkn: A0MSN1
-  yahoo: M7U.DE
-- id: PFV
-  name: Pfeiffer Vacuum Technology AG
+  isin: DE0005493092
+  wkn: '549309'
+  yahoo: BVB.DE
+- id: FQT
+  name: Frequentis AG
   market: xetra
   kind: aktie
-  isin: DE0006916604
-  wkn: '691660'
-  yahoo: PFV.DE
+  isin: ATFREQUENT09
+  wkn: A2PHG5
+  yahoo: FQT.DE
+- id: WSU
+  name: WashTec AG
+  market: xetra
+  kind: aktie
+  isin: DE0007507501
+  wkn: '750750'
+  yahoo: WSU.DE
+- id: DRW8
+  name: Drägerwerk AG & Co. KGaA
+  market: xetra
+  kind: aktie
+  isin: DE0005550602
+  wkn: '555060'
+  yahoo: DRW8.DE
 - id: 4X0
   name: Steyr Motors AG
   market: xetra
@@ -1038,34 +1010,27 @@ instruments:
   isin: DE0007193500
   wkn: '719350'
   yahoo: SKB.DE
-- id: FQT
-  name: Frequentis AG
+- id: ABJ
+  name: ABB Ltd
   market: xetra
   kind: aktie
-  isin: ATFREQUENT09
-  wkn: A2PHG5
-  yahoo: FQT.DE
-- id: WSU
-  name: WashTec AG
+  isin: CH0012221716
+  wkn: '919730'
+  yahoo: ABJ.DE
+- id: M7U
+  name: Nynomic AG
   market: xetra
   kind: aktie
-  isin: DE0007507501
-  wkn: '750750'
-  yahoo: WSU.DE
-- id: BVB
-  name: Borussia Dortmund GmbH & Co. Kommanditgesellschaft auf Aktien
+  isin: DE000A0MSN11
+  wkn: A0MSN1
+  yahoo: M7U.DE
+- id: OMV
+  name: OMV Aktiengesellschaft
   market: xetra
   kind: aktie
-  isin: DE0005493092
-  wkn: '549309'
-  yahoo: BVB.DE
-- id: AAD
-  name: Amadeus FiRe AG
-  market: xetra
-  kind: aktie
-  isin: DE0005093108
-  wkn: '509310'
-  yahoo: AAD.DE
+  isin: AT0000743059
+  wkn: '874341'
+  yahoo: OMV.DE
 - id: WEW
   name: Westwing Group SE
   market: xetra
@@ -1073,48 +1038,20 @@ instruments:
   isin: DE000A2N4H07
   wkn: A2N4H0
   yahoo: WEW.DE
-- id: LS4C
-  name: London Stock Exchange Group plc
+- id: RHO
+  name: Roche Holding AG
   market: xetra
   kind: aktie
-  isin: GB00B0SWJX34
-  wkn: A0JEJF
-  yahoo: LS4C.DE
-- id: NA9
-  name: Nagarro SE
+  isin: CH0012032113
+  wkn: '851311'
+  yahoo: RHO.DE
+- id: LLD
+  name: Lloyds Banking Group plc
   market: xetra
   kind: aktie
-  isin: DE000A3H2200
-  wkn: A3H220
-  yahoo: NA9.DE
-- id: 2M6
-  name: Medtronic plc
-  market: xetra
-  kind: aktie
-  isin: IE00BTN1Y115
-  wkn: A14M2J
-  yahoo: 2M6.DE
-- id: ARRD
-  name: ArcelorMittal S.A.
-  market: xetra
-  kind: aktie
-  isin: LU1598757687
-  wkn: A2DRTZ
-  yahoo: ARRD.DE
-- id: FYB
-  name: Formycon AG
-  market: xetra
-  kind: aktie
-  isin: DE000A1EWVY8
-  wkn: A1EWVY
-  yahoo: FYB.DE
-- id: P2H
-  name: Partners Group Holding AG
-  market: xetra
-  kind: aktie
-  isin: CH0024608827
-  wkn: A0JJY6
-  yahoo: P2H.DE
+  isin: GB0008706128
+  wkn: '871784'
+  yahoo: LLD.DE
 - id: 1F80
   name: Fincantieri S.p.A.
   market: xetra
@@ -1122,27 +1059,27 @@ instruments:
   isin: IT0005599938
   wkn: A40H69
   yahoo: 1F80.DE
-- id: FMNB
-  name: Leonardo S.p.a.
+- id: AAD
+  name: Amadeus FiRe AG
   market: xetra
   kind: aktie
-  isin: IT0003856405
-  wkn: A0ETQX
-  yahoo: FMNB.DE
-- id: CSF
-  name: Thales S.A.
+  isin: DE0005093108
+  wkn: '509310'
+  yahoo: AAD.DE
+- id: GOB
+  name: Compagnie de Saint-Gobain S.A.
   market: xetra
   kind: aktie
-  isin: FR0000121329
-  wkn: '850842'
-  yahoo: CSF.DE
-- id: RAW
-  name: Raiffeisen Bank International AG
+  isin: FR0000125007
+  wkn: '872087'
+  yahoo: GOB.DE
+- id: REP
+  name: Repsol, S.A.
   market: xetra
   kind: aktie
-  isin: AT0000606306
-  wkn: A0D9SU
-  yahoo: RAW.DE
+  isin: ES0173516115
+  wkn: '876845'
+  yahoo: REP.DE
 - id: JDC
   name: JDC Group AG
   market: xetra
@@ -1150,62 +1087,13 @@ instruments:
   isin: DE000A0B9N37
   wkn: A0B9N3
   yahoo: JDC.DE
-- id: RHK
-  name: RHÖN-KLINIKUM Aktiengesellschaft
+- id: FMNB
+  name: Leonardo S.p.a.
   market: xetra
   kind: aktie
-  isin: DE0007042301
-  wkn: '704230'
-  yahoo: RHK.DE
-- id: BKC
-  name: Bkg Property Group Se
-  market: xetra
-  kind: aktie
-  isin: DE000A42MUH5
-  wkn: A42MUH
-  yahoo: BKC.DE
-- id: AXI1
-  name: Atos Group
-  market: xetra
-  kind: aktie
-  isin: FR001400X2S4
-  wkn: A411MH
-  yahoo: AXI1.DE
-- id: 1SMA
-  name: SMAG Mobile Antenna Masts AG
-  market: xetra
-  kind: aktie
-  isin: DE000A42FR12
-  wkn: A42FR1
-  yahoo: 1SMA.DE
-- id: BSI
-  name: BE Semiconductor Industries N.V.
-  market: xetra
-  kind: aktie
-  isin: NL0012866412
-  wkn: A2JLD1
-  yahoo: BSI.DE
-- id: INS
-  name: Instone Real Estate Group SE
-  market: xetra
-  kind: aktie
-  isin: DE000A2NBX80
-  wkn: A2NBX8
-  yahoo: INS.DE
-- id: NW0
-  name: CSG N.V.
-  market: xetra
-  kind: aktie
-  isin: NL0015073TS8
-  wkn: A420X0
-  yahoo: NW0.DE
-- id: 6R9
-  name: Verisure plc
-  market: xetra
-  kind: aktie
-  isin: GB00BVMN1558
-  wkn: A41MLK
-  yahoo: 6R9.DE
+  isin: IT0003856405
+  wkn: A0ETQX
+  yahoo: FMNB.DE
 - id: 4AJ0
   name: ALK-Abelló A/S
   market: xetra
@@ -1213,13 +1101,55 @@ instruments:
   isin: DK0061802139
   wkn: A3DHX9
   yahoo: 4AJ0.DE
-- id: AVS
-  name: ASM International NV
+- id: CSF
+  name: Thales S.A.
   market: xetra
   kind: aktie
-  isin: NL0000334118
-  wkn: '868730'
-  yahoo: AVS.DE
+  isin: FR0000121329
+  wkn: '850842'
+  yahoo: CSF.DE
+- id: BKC
+  name: Bkg Property Group Se
+  market: xetra
+  kind: aktie
+  isin: DE000A42MUH5
+  wkn: A42MUH
+  yahoo: BKC.DE
+- id: 1SMA
+  name: SMAG Mobile Antenna Masts AG
+  market: xetra
+  kind: aktie
+  isin: DE000A42FR12
+  wkn: A42FR1
+  yahoo: 1SMA.DE
+- id: RHK
+  name: RHÖN-KLINIKUM Aktiengesellschaft
+  market: xetra
+  kind: aktie
+  isin: DE0007042301
+  wkn: '704230'
+  yahoo: RHK.DE
+- id: FYB
+  name: Formycon AG
+  market: xetra
+  kind: aktie
+  isin: DE000A1EWVY8
+  wkn: A1EWVY
+  yahoo: FYB.DE
+- id: ARRD
+  name: ArcelorMittal S.A.
+  market: xetra
+  kind: aktie
+  isin: LU1598757687
+  wkn: A2DRTZ
+  yahoo: ARRD.DE
+- id: LS4C
+  name: London Stock Exchange Group plc
+  market: xetra
+  kind: aktie
+  isin: GB00B0SWJX34
+  wkn: A0JEJF
+  yahoo: LS4C.DE
 - id: ZX6
   name: DSM-Firmenich AG
   market: xetra
@@ -1227,13 +1157,55 @@ instruments:
   isin: CH1216478797
   wkn: A3D2TK
   yahoo: ZX6.DE
-- id: ADV
-  name: Adtran Networks SE
+- id: RAW
+  name: Raiffeisen Bank International AG
   market: xetra
   kind: aktie
-  isin: DE0005103006
-  wkn: '510300'
-  yahoo: ADV.DE
+  isin: AT0000606306
+  wkn: A0D9SU
+  yahoo: RAW.DE
+- id: NA9
+  name: Nagarro SE
+  market: xetra
+  kind: aktie
+  isin: DE000A3H2200
+  wkn: A3H220
+  yahoo: NA9.DE
+- id: LGI
+  name: Legal & General Group Plc
+  market: xetra
+  kind: aktie
+  isin: GB0005603997
+  wkn: '851584'
+  yahoo: LGI.DE
+- id: 6R9
+  name: Verisure plc
+  market: xetra
+  kind: aktie
+  isin: GB00BVMN1558
+  wkn: A41MLK
+  yahoo: 6R9.DE
+- id: P2H
+  name: Partners Group Holding AG
+  market: xetra
+  kind: aktie
+  isin: CH0024608827
+  wkn: A0JJY6
+  yahoo: P2H.DE
+- id: NW0
+  name: CSG N.V.
+  market: xetra
+  kind: aktie
+  isin: NL0015073TS8
+  wkn: A420X0
+  yahoo: NW0.DE
+- id: AEIN
+  name: Allgeier SE
+  market: xetra
+  kind: aktie
+  isin: DE000A2GS633
+  wkn: A2GS63
+  yahoo: AEIN.DE
 - id: NGL0
   name: Anglo American plc
   market: xetra
@@ -1248,20 +1220,6 @@ instruments:
   isin: NL0010832176
   wkn: A11602
   yahoo: 1AE.DE
-- id: LGI
-  name: Legal & General Group Plc
-  market: xetra
-  kind: aktie
-  isin: GB0005603997
-  wkn: '851584'
-  yahoo: LGI.DE
-- id: LTEC
-  name: Logitech International S.A.
-  market: xetra
-  kind: aktie
-  isin: CH0025751329
-  wkn: A0J3YT
-  yahoo: LTEC.DE
 - id: TTR1
   name: technotrans SE
   market: xetra
@@ -1269,6 +1227,27 @@ instruments:
   isin: DE000A0XYGA7
   wkn: A0XYGA
   yahoo: TTR1.DE
+- id: INS
+  name: Instone Real Estate Group SE
+  market: xetra
+  kind: aktie
+  isin: DE000A2NBX80
+  wkn: A2NBX8
+  yahoo: INS.DE
+- id: AXI1
+  name: Atos Group
+  market: xetra
+  kind: aktie
+  isin: FR001400X2S4
+  wkn: A411MH
+  yahoo: AXI1.DE
+- id: BSI
+  name: BE Semiconductor Industries N.V.
+  market: xetra
+  kind: aktie
+  isin: NL0012866412
+  wkn: A2JLD1
+  yahoo: BSI.DE
 - id: IJ8
   name: ITM Power Plc
   market: xetra
@@ -1276,27 +1255,6 @@ instruments:
   isin: GB00B0130H42
   wkn: A0B57L
   yahoo: IJ8.DE
-- id: GZF
-  name: Engie SA
-  market: xetra
-  kind: aktie
-  isin: FR0010208488
-  wkn: A0ER6Q
-  yahoo: GZF.DE
-- id: CEK
-  name: CeoTronics AG
-  market: xetra
-  kind: aktie
-  isin: DE0005407407
-  wkn: '540740'
-  yahoo: CEK.DE
-- id: LUS1
-  name: Lang & Schwarz Aktiengesellschaft
-  market: xetra
-  kind: aktie
-  isin: DE000LS1LUS9
-  wkn: LS1LUS
-  yahoo: LUS1.DE
 - id: GE9
   name: Genmab A/S
   market: xetra
@@ -1304,13 +1262,6 @@ instruments:
   isin: DK0010272202
   wkn: '565131'
   yahoo: GE9.DE
-- id: ZFIN
-  name: Zurich Insurance Group AG
-  market: xetra
-  kind: aktie
-  isin: CH0011075394
-  wkn: '579919'
-  yahoo: ZFIN.DE
 - id: ST5
   name: STEICO SE
   market: xetra
@@ -1318,13 +1269,6 @@ instruments:
   isin: DE000A0LR936
   wkn: A0LR93
   yahoo: ST5.DE
-- id: GSC1
-  name: Gesco SE
-  market: xetra
-  kind: aktie
-  isin: DE000A1K0201
-  wkn: A1K020
-  yahoo: GSC1.DE
 - id: UN0
   name: Uniper SE
   market: xetra
@@ -1332,13 +1276,55 @@ instruments:
   isin: DE000UNSE026
   wkn: UNSE02
   yahoo: UN0.DE
-- id: TIMA
-  name: ZEAL Network SE
+- id: CEK
+  name: CeoTronics AG
   market: xetra
   kind: aktie
-  isin: DE000ZEAL241
-  wkn: ZEAL24
-  yahoo: TIMA.DE
+  isin: DE0005407407
+  wkn: '540740'
+  yahoo: CEK.DE
+- id: AVS
+  name: ASM International NV
+  market: xetra
+  kind: aktie
+  isin: NL0000334118
+  wkn: '868730'
+  yahoo: AVS.DE
+- id: GZF
+  name: Engie SA
+  market: xetra
+  kind: aktie
+  isin: FR0010208488
+  wkn: A0ER6Q
+  yahoo: GZF.DE
+- id: 2M6
+  name: Medtronic plc
+  market: xetra
+  kind: aktie
+  isin: IE00BTN1Y115
+  wkn: A14M2J
+  yahoo: 2M6.DE
+- id: LUS1
+  name: Lang & Schwarz Aktiengesellschaft
+  market: xetra
+  kind: aktie
+  isin: DE000LS1LUS9
+  wkn: LS1LUS
+  yahoo: LUS1.DE
+- id: ADV
+  name: Adtran Networks SE
+  market: xetra
+  kind: aktie
+  isin: DE0005103006
+  wkn: '510300'
+  yahoo: ADV.DE
+- id: GSC1
+  name: Gesco SE
+  market: xetra
+  kind: aktie
+  isin: DE000A1K0201
+  wkn: A1K020
+  yahoo: GSC1.DE
 - id: VVD
   name: Veolia Environnement SA
   market: xetra
@@ -1346,20 +1332,13 @@ instruments:
   isin: FR0000124141
   wkn: '501451'
   yahoo: VVD.DE
-- id: CSA
-  name: Accenture plc
+- id: TIMA
+  name: ZEAL Network SE
   market: xetra
   kind: aktie
-  isin: IE00B4BNMY34
-  wkn: A0YAQA
-  yahoo: CSA.DE
-- id: AEIN
-  name: Allgeier SE
-  market: xetra
-  kind: aktie
-  isin: DE000A2GS633
-  wkn: A2GS63
-  yahoo: AEIN.DE
+  isin: DE000ZEAL241
+  wkn: ZEAL24
+  yahoo: TIMA.DE
 - id: D2G
   name: Ørsted A/S
   market: xetra
@@ -1367,27 +1346,20 @@ instruments:
   isin: DK0060094928
   wkn: A0NBLH
   yahoo: D2G.DE
-- id: KSB
-  name: KSB SE & Co. KGaA
+- id: ZFIN
+  name: Zurich Insurance Group AG
   market: xetra
   kind: aktie
-  isin: DE0006292006
-  wkn: '629200'
-  yahoo: KSB.DE
-- id: AHOG
-  name: Koninklijke Ahold Delhaize N.V.
+  isin: CH0011075394
+  wkn: '579919'
+  yahoo: ZFIN.DE
+- id: LTEC
+  name: Logitech International S.A.
   market: xetra
   kind: aktie
-  isin: NL0011794037
-  wkn: A2ANT0
-  yahoo: AHOG.DE
-- id: 0UB
-  name: UBS Group AG
-  market: xetra
-  kind: aktie
-  isin: CH0244767585
-  wkn: A12DFH
-  yahoo: 0UB.DE
+  isin: CH0025751329
+  wkn: A0J3YT
+  yahoo: LTEC.DE
 - id: RNL
   name: Renault SA
   market: xetra
@@ -1395,20 +1367,13 @@ instruments:
   isin: FR0000131906
   wkn: '893113'
   yahoo: RNL.DE
-- id: TNE5
-  name: Telefónica, S.A.
+- id: CSA
+  name: Accenture plc
   market: xetra
   kind: aktie
-  isin: ES0178430E18
-  wkn: '850775'
-  yahoo: TNE5.DE
-- id: VUL
-  name: Vulcan Energy Resources Ltd
-  market: xetra
-  kind: aktie
-  isin: AU0000066086
-  wkn: A2PV3A
-  yahoo: VUL.DE
+  isin: IE00B4BNMY34
+  wkn: A0YAQA
+  yahoo: CSA.DE
 - id: XCA
   name: Crédit Agricole S.A.
   market: xetra
@@ -1416,20 +1381,27 @@ instruments:
   isin: FR0000045072
   wkn: '982285'
   yahoo: XCA.DE
-- id: ERAG
-  name: Ernst Russ AG
+- id: AHOG
+  name: Koninklijke Ahold Delhaize N.V.
   market: xetra
   kind: aktie
-  isin: DE000A161077
-  wkn: A16107
-  yahoo: ERAG.DE
-- id: 7PI
-  name: Poste Italiane S.p.A.
+  isin: NL0011794037
+  wkn: A2ANT0
+  yahoo: AHOG.DE
+- id: TNE5
+  name: Telefónica, S.A.
   market: xetra
   kind: aktie
-  isin: IT0003796171
-  wkn: A14V64
-  yahoo: 7PI.DE
+  isin: ES0178430E18
+  wkn: '850775'
+  yahoo: TNE5.DE
+- id: KSB
+  name: KSB SE & Co. KGaA
+  market: xetra
+  kind: aktie
+  isin: DE0006292006
+  wkn: '629200'
+  yahoo: KSB.DE
 - id: AFR0
   name: Air France-KLM SA
   market: xetra
@@ -1437,27 +1409,41 @@ instruments:
   isin: FR001400J770
   wkn: A3EJGH
   yahoo: AFR0.DE
-- id: BKHT
-  name: Brockhaus Technologies AG
+- id: ERAG
+  name: Ernst Russ AG
   market: xetra
   kind: aktie
-  isin: DE000A2GSU42
-  wkn: A2GSU4
-  yahoo: BKHT.DE
-- id: WOSB
-  name: Wolters Kluwer N.V.
+  isin: DE000A161077
+  wkn: A16107
+  yahoo: ERAG.DE
+- id: H6D0
+  name: Haleon plc
   market: xetra
   kind: aktie
-  isin: NL0000395903
-  wkn: A0J2R1
-  yahoo: WOSB.DE
-- id: EBO
-  name: Erste Group Bank AG
+  isin: GB00BMX86B70
+  wkn: A3DNZQ
+  yahoo: H6D0.DE
+- id: VUL
+  name: Vulcan Energy Resources Ltd
   market: xetra
   kind: aktie
-  isin: AT0000652011
-  wkn: '909943'
-  yahoo: EBO.DE
+  isin: AU0000066086
+  wkn: A2PV3A
+  yahoo: VUL.DE
+- id: 0UB
+  name: UBS Group AG
+  market: xetra
+  kind: aktie
+  isin: CH0244767585
+  wkn: A12DFH
+  yahoo: 0UB.DE
+- id: OPC
+  name: Occidental Petroleum Corporation
+  market: xetra
+  kind: aktie
+  isin: US6745991058
+  wkn: '851921'
+  yahoo: OPC.DE
 - id: TPG0
   name: The Platform Group SE & Co. KGaA
   market: xetra
@@ -1465,6 +1451,27 @@ instruments:
   isin: DE000A40ZW88
   wkn: A40ZW8
   yahoo: TPG0.DE
+- id: 7PI
+  name: Poste Italiane S.p.A.
+  market: xetra
+  kind: aktie
+  isin: IT0003796171
+  wkn: A14V64
+  yahoo: 7PI.DE
+- id: WOSB
+  name: Wolters Kluwer N.V.
+  market: xetra
+  kind: aktie
+  isin: NL0000395903
+  wkn: A0J2R1
+  yahoo: WOSB.DE
+- id: VIB3
+  name: Villeroy & Boch AG
+  market: xetra
+  kind: aktie
+  isin: DE0007657231
+  wkn: '765723'
+  yahoo: VIB3.DE
 - id: AOMD
   name: Alstom SA
   market: xetra
@@ -1472,6 +1479,13 @@ instruments:
   isin: FR0010220475
   wkn: A0F7BK
   yahoo: AOMD.DE
+- id: DEQ
+  name: Deutsche EuroShop SE
+  market: xetra
+  kind: aktie
+  isin: DE0007480204
+  wkn: '748020'
+  yahoo: DEQ.DE
 - id: MED
   name: MEDICLIN Aktiengesellschaft
   market: xetra
@@ -1479,6 +1493,20 @@ instruments:
   isin: DE0006595101
   wkn: '659510'
   yahoo: MED.DE
+- id: EBO
+  name: Erste Group Bank AG
+  market: xetra
+  kind: aktie
+  isin: AT0000652011
+  wkn: '909943'
+  yahoo: EBO.DE
+- id: LEI
+  name: Leifheit Aktiengesellschaft
+  market: xetra
+  kind: aktie
+  isin: DE0006464506
+  wkn: '646450'
+  yahoo: LEI.DE
 - id: RDEB
   name: RELX PLC
   market: xetra
@@ -1493,20 +1521,6 @@ instruments:
   isin: SE0021921269
   wkn: A403UW
   yahoo: SDV1.DE
-- id: EJT1
-  name: easyJet plc
-  market: xetra
-  kind: aktie
-  isin: GB00B7KR2P84
-  wkn: A1JTC1
-  yahoo: EJT1.DE
-- id: 2U3
-  name: Alcon Inc.
-  market: xetra
-  kind: aktie
-  isin: CH0432492467
-  wkn: A2PDXE
-  yahoo: 2U3.DE
 - id: BIJ
   name: Bijou Brigitte modische Accessoires Aktiengesellschaft
   market: xetra
@@ -1514,20 +1528,6 @@ instruments:
   isin: DE0005229504
   wkn: '522950'
   yahoo: BIJ.DE
-- id: LEI
-  name: Leifheit Aktiengesellschaft
-  market: xetra
-  kind: aktie
-  isin: DE0006464506
-  wkn: '646450'
-  yahoo: LEI.DE
-- id: OPC
-  name: Occidental Petroleum Corporation
-  market: xetra
-  kind: aktie
-  isin: US6745991058
-  wkn: '851921'
-  yahoo: OPC.DE
 - id: AUS
   name: AT & S Austria Technologie & Systemtechnik Aktiengesellschaft
   market: xetra
@@ -1535,34 +1535,6 @@ instruments:
   isin: AT0000969985
   wkn: '922230'
   yahoo: AUS.DE
-- id: 93M1
-  name: MPH Health Care AG
-  market: xetra
-  kind: aktie
-  isin: DE000A289V03
-  wkn: A289V0
-  yahoo: 93M1.DE
-- id: DEQ
-  name: Deutsche EuroShop SE
-  market: xetra
-  kind: aktie
-  isin: DE0007480204
-  wkn: '748020'
-  yahoo: DEQ.DE
-- id: NP5
-  name: Newron Pharmaceuticals S.p.A.
-  market: xetra
-  kind: aktie
-  isin: IT0004147952
-  wkn: A0LF18
-  yahoo: NP5.DE
-- id: SIKA
-  name: Sika AG
-  market: xetra
-  kind: aktie
-  isin: CH0418792922
-  wkn: A2JNV8
-  yahoo: SIKA.DE
 - id: 6IV
   name: Inventiva S.A.
   market: xetra
@@ -1570,6 +1542,13 @@ instruments:
   isin: FR0013233012
   wkn: A2DLV9
   yahoo: 6IV.DE
+- id: 93M1
+  name: MPH Health Care AG
+  market: xetra
+  kind: aktie
+  isin: DE000A289V03
+  wkn: A289V0
+  yahoo: 93M1.DE
 - id: VME
   name: Viromed Medical AG
   market: xetra
@@ -1577,20 +1556,27 @@ instruments:
   isin: DE000A40ZVN7
   wkn: A40ZVN
   yahoo: VME.DE
-- id: VIB3
-  name: Villeroy & Boch AG
+- id: 2U3
+  name: Alcon Inc.
   market: xetra
   kind: aktie
-  isin: DE0007657231
-  wkn: '765723'
-  yahoo: VIB3.DE
-- id: M12
-  name: M1 Kliniken AG
+  isin: CH0432492467
+  wkn: A2PDXE
+  yahoo: 2U3.DE
+- id: BKHT
+  name: Brockhaus Technologies AG
   market: xetra
   kind: aktie
-  isin: DE000A0STSQ8
-  wkn: A0STSQ
-  yahoo: M12.DE
+  isin: DE000A2GSU42
+  wkn: A2GSU4
+  yahoo: BKHT.DE
+- id: NP5
+  name: Newron Pharmaceuticals S.p.A.
+  market: xetra
+  kind: aktie
+  isin: IT0004147952
+  wkn: A0LF18
+  yahoo: NP5.DE
 - id: BEZ
   name: Berentzen-Gruppe Aktiengesellschaft
   market: xetra
@@ -1598,13 +1584,6 @@ instruments:
   isin: DE0005201602
   wkn: '520160'
   yahoo: BEZ.DE
-- id: H6D0
-  name: Haleon plc
-  market: xetra
-  kind: aktie
-  isin: GB00BMX86B70
-  wkn: A3DNZQ
-  yahoo: H6D0.DE
 - id: V6C
   name: Viscom SE
   market: xetra
@@ -1612,20 +1591,13 @@ instruments:
   isin: DE0007846867
   wkn: '784686'
   yahoo: V6C.DE
-- id: 690D
-  name: Haier Smart Home Co., Ltd.
+- id: EJT1
+  name: easyJet plc
   market: xetra
   kind: aktie
-  isin: CNE1000031C1
-  wkn: A2JM2W
-  yahoo: 690D.DE
-- id: E3B
-  name: Eutelsat Communications S.A.
-  market: xetra
-  kind: aktie
-  isin: FR0010221234
-  wkn: A0HGPT
-  yahoo: E3B.DE
+  isin: GB00B7KR2P84
+  wkn: A1JTC1
+  yahoo: EJT1.DE
 - id: REJA
   name: Reply S.p.A.
   market: xetra
@@ -1633,13 +1605,13 @@ instruments:
   isin: IT0005282865
   wkn: A2G9K9
   yahoo: REJA.DE
-- id: VRV
-  name: Verve Group Media SE
+- id: VAD
+  name: VANEA AG
   market: xetra
   kind: aktie
-  isin: IE000ZVY0237
-  wkn: A42NLV
-  yahoo: VRV.DE
+  isin: DE000A12UPJ7
+  wkn: A12UPJ
+  yahoo: VAD.DE
 - id: VRL
   name: Net-Digital AG
   market: xetra
@@ -1647,132 +1619,6 @@ instruments:
   isin: DE000A2BPK34
   wkn: A2BPK3
   yahoo: VRL.DE
-- id: UEN
-  name: Ubisoft Entertainment SA
-  market: xetra
-  kind: aktie
-  isin: FR0000054470
-  wkn: '901581'
-  yahoo: UEN.DE
-- id: CSH
-  name: CENIT Aktiengesellschaft
-  market: xetra
-  kind: aktie
-  isin: DE0005407100
-  wkn: '540710'
-  yahoo: CSH.DE
-- id: 27M
-  name: Melrose Industries PLC
-  market: xetra
-  kind: aktie
-  isin: GB00BNGDN821
-  wkn: A3D648
-  yahoo: 27M.DE
-- id: 2X1
-  name: ABIVAX Société Anonyme
-  market: xetra
-  kind: aktie
-  isin: FR0012333284
-  wkn: A14UQC
-  yahoo: 2X1.DE
-- id: 04Q
-  name: Nordea Bank Abp
-  market: xetra
-  kind: aktie
-  isin: FI4000297767
-  wkn: A2N6F4
-  yahoo: 04Q.DE
-- id: NXS
-  name: Nexans S.A.
-  market: xetra
-  kind: aktie
-  isin: FR0000044448
-  wkn: '676168'
-  yahoo: NXS.DE
-- id: LO3
-  name: Lonza Group AG
-  market: xetra
-  kind: aktie
-  isin: CH0013841017
-  wkn: '928619'
-  yahoo: LO3.DE
-- id: FTE
-  name: Orange S.A.
-  market: xetra
-  kind: aktie
-  isin: FR0000133308
-  wkn: '906849'
-  yahoo: FTE.DE
-- id: HT3
-  name: AngloGold Ashanti plc
-  market: xetra
-  kind: aktie
-  isin: GB00BRXH2664
-  wkn: A3EQAK
-  yahoo: HT3.DE
-- id: 8ZQ
-  name: Ferrovial N.V.
-  market: xetra
-  kind: aktie
-  isin: NL0015001FS8
-  wkn: A3EG0H
-  yahoo: 8ZQ.DE
-- id: 2NN
-  name: NN Group N.V.
-  market: xetra
-  kind: aktie
-  isin: NL0010773842
-  wkn: A115DY
-  yahoo: 2NN.DE
-- id: WIB
-  name: Wienerberger AG
-  market: xetra
-  kind: aktie
-  isin: AT0000831706
-  wkn: '852894'
-  yahoo: WIB.DE
-- id: BDT
-  name: Bertrandt Aktiengesellschaft
-  market: xetra
-  kind: aktie
-  isin: DE0005232805
-  wkn: '523280'
-  yahoo: BDT.DE
-- id: AB9
-  name: ABO Energy GmbH & Co. KGaA
-  market: xetra
-  kind: aktie
-  isin: DE0005760029
-  wkn: '576002'
-  yahoo: AB9.DE
-- id: R902
-  name: Rockwool A/S
-  market: xetra
-  kind: aktie
-  isin: DK0063855168
-  wkn: A41BEB
-  yahoo: R902.DE
-- id: 6E2
-  name: Endeavour Mining plc
-  market: xetra
-  kind: aktie
-  isin: GB00BL6K5J42
-  wkn: A3CSCF
-  yahoo: 6E2.DE
-- id: ENXB
-  name: Euronext N.V.
-  market: xetra
-  kind: aktie
-  isin: NL0006294274
-  wkn: A115MJ
-  yahoo: ENXB.DE
-- id: HRPK
-  name: 7C Solarparken AG
-  market: xetra
-  kind: aktie
-  isin: DE000A11QW68
-  wkn: A11QW6
-  yahoo: HRPK.DE
 - id: LEOW
   name: Leo International Precision Health AG
   market: xetra
@@ -1780,13 +1626,27 @@ instruments:
   isin: DE0005490601
   wkn: '549060'
   yahoo: LEOW.DE
-- id: FG1
-  name: Antofagasta plc
+- id: VIH1
+  name: VIB Vermögen AG
   market: xetra
   kind: aktie
-  isin: GB0000456144
-  wkn: '867578'
-  yahoo: FG1.DE
+  isin: DE000A2YPDD0
+  wkn: A2YPDD
+  yahoo: VIH1.DE
+- id: NXS
+  name: Nexans S.A.
+  market: xetra
+  kind: aktie
+  isin: FR0000044448
+  wkn: '676168'
+  yahoo: NXS.DE
+- id: BDT
+  name: Bertrandt Aktiengesellschaft
+  market: xetra
+  kind: aktie
+  isin: DE0005232805
+  wkn: '523280'
+  yahoo: BDT.DE
 - id: 5WV
   name: Svea Mining AB (publ)
   market: xetra
@@ -1794,20 +1654,13 @@ instruments:
   isin: SE0030252599
   wkn: A42NH6
   yahoo: 5WV.DE
-- id: P4O
-  name: Planoptik AG
+- id: M12
+  name: M1 Kliniken AG
   market: xetra
   kind: aktie
-  isin: DE000A0HGQS8
-  wkn: A0HGQS
-  yahoo: P4O.DE
-- id: PQQ0
-  name: Harbour Energy plc
-  market: xetra
-  kind: aktie
-  isin: GB00BMBVGQ36
-  wkn: A3CRBA
-  yahoo: PQQ0.DE
+  isin: DE000A0STSQ8
+  wkn: A0STSQ
+  yahoo: M12.DE
 - id: SB1
   name: Smartbroker Holding AG
   market: xetra
@@ -1822,104 +1675,83 @@ instruments:
   isin: GB0003718474
   wkn: '900512'
   yahoo: G7W.DE
-- id: DSYA
-  name: Dassault Systèmes SE
+- id: 8ZQ
+  name: Ferrovial N.V.
   market: xetra
   kind: aktie
-  isin: FR0014003TT8
-  wkn: A3CRC5
-  yahoo: DSYA.DE
-- id: CA1
-  name: Circus SE
+  isin: NL0015001FS8
+  wkn: A3EG0H
+  yahoo: 8ZQ.DE
+- id: 04Q
+  name: Nordea Bank Abp
   market: xetra
   kind: aktie
-  isin: DE000A2YN355
-  wkn: A2YN35
-  yahoo: CA1.DE
-- id: 1BF
-  name: Standard Life plc
+  isin: FI4000297767
+  wkn: A2N6F4
+  yahoo: 04Q.DE
+- id: FTE
+  name: Orange S.A.
   market: xetra
   kind: aktie
-  isin: GB00BGXQNP29
-  wkn: A2N805
-  yahoo: 1BF.DE
-- id: VIH1
-  name: VIB Vermögen AG
+  isin: FR0000133308
+  wkn: '906849'
+  yahoo: FTE.DE
+- id: 27M
+  name: Melrose Industries PLC
   market: xetra
   kind: aktie
-  isin: DE000A2YPDD0
-  wkn: A2YPDD
-  yahoo: VIH1.DE
-- id: MULT
-  name: Multitude AG
+  isin: GB00BNGDN821
+  wkn: A3D648
+  yahoo: 27M.DE
+- id: CSH
+  name: CENIT Aktiengesellschaft
   market: xetra
   kind: aktie
-  isin: CH1398992755
-  wkn: A40VJN
-  yahoo: MULT.DE
-- id: HIGH
-  name: Cantourage Group SE
+  isin: DE0005407100
+  wkn: '540710'
+  yahoo: CSH.DE
+- id: VRV
+  name: Verve Group Media SE
   market: xetra
   kind: aktie
-  isin: DE000A3DSV01
-  wkn: A3DSV0
-  yahoo: HIGH.DE
-- id: EVAC
-  name: electrovac AG
+  isin: IE000ZVY0237
+  wkn: A42NLV
+  yahoo: VRV.DE
+- id: AB9
+  name: ABO Energy GmbH & Co. KGaA
   market: xetra
   kind: aktie
-  isin: DE000A420ZL4
-  wkn: A420ZL
-  yahoo: EVAC.DE
-- id: UNC
-  name: UCB SA
+  isin: DE0005760029
+  wkn: '576002'
+  yahoo: AB9.DE
+- id: 690D
+  name: Haier Smart Home Co., Ltd.
   market: xetra
   kind: aktie
-  isin: BE0003739530
-  wkn: '852738'
-  yahoo: UNC.DE
-- id: 44B
-  name: Vistry Group PLC
+  isin: CNE1000031C1
+  wkn: A2JM2W
+  yahoo: 690D.DE
+- id: HRPK
+  name: 7C Solarparken AG
   market: xetra
   kind: aktie
-  isin: GB0001859296
-  wkn: '911164'
-  yahoo: 44B.DE
-- id: XTP
-  name: Sino AG
+  isin: DE000A11QW68
+  wkn: A11QW6
+  yahoo: HRPK.DE
+- id: E3B
+  name: Eutelsat Communications S.A.
   market: xetra
   kind: aktie
-  isin: DE0005765507
-  wkn: '576550'
-  yahoo: XTP.DE
-- id: BRNK
-  name: Branicks Group AG
+  isin: FR0010221234
+  wkn: A0HGPT
+  yahoo: E3B.DE
+- id: ENXB
+  name: Euronext N.V.
   market: xetra
   kind: aktie
-  isin: DE000A1X3XX4
-  wkn: A1X3XX
-  yahoo: BRNK.DE
-- id: 7LB
-  name: Lotus Bakeries NV
-  market: xetra
-  kind: aktie
-  isin: BE0003604155
-  wkn: '877480'
-  yahoo: 7LB.DE
-- id: 2HRA
-  name: H&R GmbH & Co. KGaA
-  market: xetra
-  kind: aktie
-  isin: DE000A2E4T77
-  wkn: A2E4T7
-  yahoo: 2HRA.DE
-- id: 0B2
-  name: BAWAG Group AG
-  market: xetra
-  kind: aktie
-  isin: AT0000BAWAG2
-  wkn: A2DYJN
-  yahoo: 0B2.DE
+  isin: NL0006294274
+  wkn: A115MJ
+  yahoo: ENXB.DE
 - id: NVJP
   name: Umicore SA
   market: xetra
@@ -1927,34 +1759,20 @@ instruments:
   isin: BE0974320526
   wkn: A2H5A3
   yahoo: NVJP.DE
-- id: MPI0
-  name: Banca Monte dei Paschi di Siena S.p.A.
+- id: UEN
+  name: Ubisoft Entertainment SA
   market: xetra
   kind: aktie
-  isin: IT0005508921
-  wkn: A3DU7S
-  yahoo: MPI0.DE
-- id: CBHD
-  name: Coloplast A/S
+  isin: FR0000054470
+  wkn: '901581'
+  yahoo: UEN.DE
+- id: P4O
+  name: Planoptik AG
   market: xetra
   kind: aktie
-  isin: DK0060448595
-  wkn: A1KAGC
-  yahoo: CBHD.DE
-- id: BYW6
-  name: BayWa Aktiengesellschaft
-  market: xetra
-  kind: aktie
-  isin: DE0005194062
-  wkn: '519406'
-  yahoo: BYW6.DE
-- id: GFG
-  name: Global Fashion Group S.A.
-  market: xetra
-  kind: aktie
-  isin: LU2010095458
-  wkn: A2PLUG
-  yahoo: GFG.DE
+  isin: DE000A0HGQS8
+  wkn: A0HGQS
+  yahoo: P4O.DE
 - id: SCE
   name: Schweizer Electronic AG
   market: xetra
@@ -1962,48 +1780,132 @@ instruments:
   isin: DE0005156236
   wkn: '515623'
   yahoo: SCE.DE
-- id: CGM
-  name: Capgemini SE
+- id: SIKA
+  name: Sika AG
   market: xetra
   kind: aktie
-  isin: FR0000125338
-  wkn: '869858'
-  yahoo: CGM.DE
-- id: 48CA
-  name: CaixaBank, S.A.
+  isin: CH0418792922
+  wkn: A2JNV8
+  yahoo: SIKA.DE
+- id: 2X1
+  name: ABIVAX Société Anonyme
   market: xetra
   kind: aktie
-  isin: ES0140609019
-  wkn: A0MZR4
-  yahoo: 48CA.DE
-- id: VNX
-  name: NXP Semiconductors N.V.
+  isin: FR0012333284
+  wkn: A14UQC
+  yahoo: 2X1.DE
+- id: WIB
+  name: Wienerberger AG
   market: xetra
   kind: aktie
-  isin: NL0009538784
-  wkn: A1C5WJ
-  yahoo: VNX.DE
-- id: LIK
-  name: LIMES Schlosskliniken AG
+  isin: AT0000831706
+  wkn: '852894'
+  yahoo: WIB.DE
+- id: DP4B
+  name: A.P. Møller - Mærsk A/S
   market: xetra
   kind: aktie
-  isin: DE000A0JDBC7
-  wkn: A0JDBC
-  yahoo: LIK.DE
-- id: VAD
-  name: VANEA AG
+  isin: DK0010244508
+  wkn: '861837'
+  yahoo: DP4B.DE
+- id: BRNK
+  name: Branicks Group AG
   market: xetra
   kind: aktie
-  isin: DE000A12UPJ7
-  wkn: A12UPJ
-  yahoo: VAD.DE
-- id: IVSD
-  name: Investor AB (publ)
+  isin: DE000A1X3XX4
+  wkn: A1X3XX
+  yahoo: BRNK.DE
+- id: 6E2
+  name: Endeavour Mining plc
   market: xetra
   kind: aktie
-  isin: SE0015811963
-  wkn: A3CMTG
-  yahoo: IVSD.DE
+  isin: GB00BL6K5J42
+  wkn: A3CSCF
+  yahoo: 6E2.DE
+- id: MPI0
+  name: Banca Monte dei Paschi di Siena S.p.A.
+  market: xetra
+  kind: aktie
+  isin: IT0005508921
+  wkn: A3DU7S
+  yahoo: MPI0.DE
+- id: 0B2
+  name: BAWAG Group AG
+  market: xetra
+  kind: aktie
+  isin: AT0000BAWAG2
+  wkn: A2DYJN
+  yahoo: 0B2.DE
+- id: HIGH
+  name: Cantourage Group SE
+  market: xetra
+  kind: aktie
+  isin: DE000A3DSV01
+  wkn: A3DSV0
+  yahoo: HIGH.DE
+- id: FG1
+  name: Antofagasta plc
+  market: xetra
+  kind: aktie
+  isin: GB0000456144
+  wkn: '867578'
+  yahoo: FG1.DE
+- id: BYW6
+  name: BayWa Aktiengesellschaft
+  market: xetra
+  kind: aktie
+  isin: DE0005194062
+  wkn: '519406'
+  yahoo: BYW6.DE
+- id: 1BF
+  name: Standard Life plc
+  market: xetra
+  kind: aktie
+  isin: GB00BGXQNP29
+  wkn: A2N805
+  yahoo: 1BF.DE
+- id: AXNA
+  name: Amplifon S.p.A.
+  market: xetra
+  kind: aktie
+  isin: IT0004056880
+  wkn: A0JMJX
+  yahoo: AXNA.DE
+- id: 2NN
+  name: NN Group N.V.
+  market: xetra
+  kind: aktie
+  isin: NL0010773842
+  wkn: A115DY
+  yahoo: 2NN.DE
+- id: UNC
+  name: UCB SA
+  market: xetra
+  kind: aktie
+  isin: BE0003739530
+  wkn: '852738'
+  yahoo: UNC.DE
+- id: GU81
+  name: Aviva plc
+  market: xetra
+  kind: aktie
+  isin: GB00BPQY8M80
+  wkn: A3DJ6W
+  yahoo: GU81.DE
+- id: CA1
+  name: Circus SE
+  market: xetra
+  kind: aktie
+  isin: DE000A2YN355
+  wkn: A2YN35
+  yahoo: CA1.DE
+- id: EVAC
+  name: electrovac AG
+  market: xetra
+  kind: aktie
+  isin: DE000A420ZL4
+  wkn: A420ZL
+  yahoo: EVAC.DE
 - id: TCO0
   name: Tesco PLC
   market: xetra
@@ -2011,41 +1913,6 @@ instruments:
   isin: GB00BLGZ9862
   wkn: A2QQMK
   yahoo: TCO0.DE
-- id: IDA
-  name: Indra Sistemas, S.A.
-  market: xetra
-  kind: aktie
-  isin: ES0118594417
-  wkn: '873570'
-  yahoo: IDA.DE
-- id: FOT
-  name: Fortum Oyj
-  market: xetra
-  kind: aktie
-  isin: FI0009007132
-  wkn: '916660'
-  yahoo: FOT.DE
-- id: HLBN
-  name: Holcim AG
-  market: xetra
-  kind: aktie
-  isin: CH0012214059
-  wkn: '869898'
-  yahoo: HLBN.DE
-- id: X4Z
-  name: Metlen Energy & Metals PLC
-  market: xetra
-  kind: aktie
-  isin: GB00BTQGS779
-  wkn: A41CD0
-  yahoo: X4Z.DE
-- id: EMH
-  name: pferdewetten.de AG
-  market: xetra
-  kind: aktie
-  isin: DE000A2YN777
-  wkn: A2YN77
-  yahoo: EMH.DE
 - id: HTG
   name: HomeToGo SE
   market: xetra
@@ -2053,6 +1920,69 @@ instruments:
   isin: LU2290523658
   wkn: A2QM3K
   yahoo: HTG.DE
+- id: LIK
+  name: LIMES Schlosskliniken AG
+  market: xetra
+  kind: aktie
+  isin: DE000A0JDBC7
+  wkn: A0JDBC
+  yahoo: LIK.DE
+- id: GFG
+  name: Global Fashion Group S.A.
+  market: xetra
+  kind: aktie
+  isin: LU2010095458
+  wkn: A2PLUG
+  yahoo: GFG.DE
+- id: CGM
+  name: Capgemini SE
+  market: xetra
+  kind: aktie
+  isin: FR0000125338
+  wkn: '869858'
+  yahoo: CGM.DE
+- id: 44B
+  name: Vistry Group PLC
+  market: xetra
+  kind: aktie
+  isin: GB0001859296
+  wkn: '911164'
+  yahoo: 44B.DE
+- id: CBHD
+  name: Coloplast A/S
+  market: xetra
+  kind: aktie
+  isin: DK0060448595
+  wkn: A1KAGC
+  yahoo: CBHD.DE
+- id: 7LB
+  name: Lotus Bakeries NV
+  market: xetra
+  kind: aktie
+  isin: BE0003604155
+  wkn: '877480'
+  yahoo: 7LB.DE
+- id: 7MP
+  name: M&G plc
+  market: xetra
+  kind: aktie
+  isin: GB00BKFB1C65
+  wkn: A2PSZW
+  yahoo: 7MP.DE
+- id: IVSD
+  name: Investor AB (publ)
+  market: xetra
+  kind: aktie
+  isin: SE0015811963
+  wkn: A3CMTG
+  yahoo: IVSD.DE
+- id: FOT
+  name: Fortum Oyj
+  market: xetra
+  kind: aktie
+  isin: FI0009007132
+  wkn: '916660'
+  yahoo: FOT.DE
 - id: IBU
   name: IBU-tec advanced materials AG
   market: xetra
@@ -2060,6 +1990,76 @@ instruments:
   isin: DE000A0XYHT5
   wkn: A0XYHT
   yahoo: IBU.DE
+- id: 2HRA
+  name: H&R GmbH & Co. KGaA
+  market: xetra
+  kind: aktie
+  isin: DE000A2E4T77
+  wkn: A2E4T7
+  yahoo: 2HRA.DE
+- id: 1MS
+  name: Munters Group AB (publ)
+  market: xetra
+  kind: aktie
+  isin: SE0009806607
+  wkn: A2DRVZ
+  yahoo: 1MS.DE
+- id: TTK
+  name: TAKKT AG
+  market: xetra
+  kind: aktie
+  isin: DE0007446007
+  wkn: '744600'
+  yahoo: TTK.DE
+- id: MULT
+  name: Multitude AG
+  market: xetra
+  kind: aktie
+  isin: CH1398992755
+  wkn: A40VJN
+  yahoo: MULT.DE
+- id: NTG
+  name: Nabaltec AG
+  market: xetra
+  kind: aktie
+  isin: DE000A0KPPR7
+  wkn: A0KPPR
+  yahoo: NTG.DE
+- id: EMH
+  name: pferdewetten.de AG
+  market: xetra
+  kind: aktie
+  isin: DE000A2YN777
+  wkn: A2YN77
+  yahoo: EMH.DE
+- id: KTA
+  name: Knaus Tabbert AG
+  market: xetra
+  kind: aktie
+  isin: DE000A2YN504
+  wkn: A2YN50
+  yahoo: KTA.DE
+- id: 48CA
+  name: CaixaBank, S.A.
+  market: xetra
+  kind: aktie
+  isin: ES0140609019
+  wkn: A0MZR4
+  yahoo: 48CA.DE
+- id: BTQ
+  name: BT Group plc
+  market: xetra
+  kind: aktie
+  isin: GB0030913577
+  wkn: '794796'
+  yahoo: BTQ.DE
+- id: IDA
+  name: Indra Sistemas, S.A.
+  market: xetra
+  kind: aktie
+  isin: ES0118594417
+  wkn: '873570'
+  yahoo: IDA.DE
 - id: AEX-2
   name: Chubb Limited
   market: xetra
@@ -2074,34 +2074,34 @@ instruments:
   isin: DE000A2G8ZX8
   wkn: A2G8ZX
   yahoo: PYR.DE
-- id: WO61
-  name: Worldline S.A.                A
+- id: EXL
+  name: Exasol AG
   market: xetra
   kind: aktie
-  isin: FR00140182K6
-  wkn: A41YZ9
-  yahoo: WO61.DE
-- id: 7MP
-  name: M&G plc
+  isin: DE000A0LR9G9
+  wkn: A0LR9G
+  yahoo: EXL.DE
+- id: K8B
+  name: Technoprobe S.p.A.
   market: xetra
   kind: aktie
-  isin: GB00BKFB1C65
-  wkn: A2PSZW
-  yahoo: 7MP.DE
-- id: AXNA
-  name: Amplifon S.p.A.
+  isin: IT0005482333
+  wkn: A3DES7
+  yahoo: K8B.DE
+- id: 2IS
+  name: Trane Technologies plc
   market: xetra
   kind: aktie
-  isin: IT0004056880
-  wkn: A0JMJX
-  yahoo: AXNA.DE
-- id: H1W
-  name: Klarna Group plc
+  isin: IE00BK9ZQ967
+  wkn: A2P09K
+  yahoo: 2IS.DE
+- id: DSYA
+  name: Dassault Systèmes SE
   market: xetra
   kind: aktie
-  isin: GB00BMHVL512
-  wkn: A414N7
-  yahoo: H1W.DE
+  isin: FR0014003TT8
+  wkn: A3CRC5
+  yahoo: DSYA.DE
 - id: EXW1
   name: iShares Core EURO STOXX 50 UCITS ETF (DE)
   market: xetra
@@ -2130,13 +2130,13 @@ instruments:
   isin: IE00B3YLTY66
   wkn: A1JJTD
   yahoo: SPYI.DE
-- id: VDIV
-  name: VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF
+- id: LYP6
+  name: Amundi Core Stoxx Europe 600 UCITS ETF Acc
   market: xetra
   kind: etf
-  isin: NL0011683594
-  wkn: A2JAHJ
-  yahoo: VDIV.DE
+  isin: LU0908500753
+  wkn: LYX0Q0
+  yahoo: LYP6.DE
 - id: SEC0
   name: iShares MSCI Global Semiconductors UCITS ETF USD Acc
   market: xetra
@@ -2158,13 +2158,6 @@ instruments:
   isin: IE000VAHT5T0
   wkn: A42B1M
   yahoo: VGLA.DE
-- id: LYP6
-  name: Amundi Core Stoxx Europe 600 UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: LU0908500753
-  wkn: LYX0Q0
-  yahoo: LYP6.DE
 - id: EUDF
   name: WisdomTree Europe Defence UCITS ETF - EUR Acc
   market: xetra
@@ -2172,6 +2165,13 @@ instruments:
   isin: IE0002Y8CX98
   wkn: A40Y9K
   yahoo: EUDF.DE
+- id: VDIV
+  name: VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF
+  market: xetra
+  kind: etf
+  isin: NL0011683594
+  wkn: A2JAHJ
+  yahoo: VDIV.DE
 - id: XDEW
   name: Xtrackers S&P 500 Equal Weight UCITS ETF 1C
   market: xetra
@@ -2186,13 +2186,6 @@ instruments:
   isin: IE00B44Z5B48
   wkn: A1JJTC
   yahoo: SPYY.DE
-- id: XMME
-  name: Xtrackers MSCI Emerging Markets UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BTJRMP35
-  wkn: A12GVR
-  yahoo: XMME.DE
 - id: ELFW
   name: Deka MSCI World UCITS ETF
   market: xetra
@@ -2200,13 +2193,13 @@ instruments:
   isin: DE000ETFL508
   wkn: ETFL50
   yahoo: ELFW.DE
-- id: DFEN
-  name: VanEck Defense ETF A USD Acc
+- id: XMME
+  name: Xtrackers MSCI Emerging Markets UCITS ETF 1C
   market: xetra
   kind: etf
-  isin: IE000YYE6WK5
-  wkn: A3D9M1
-  yahoo: DFEN.DE
+  isin: IE00BTJRMP35
+  wkn: A12GVR
+  yahoo: XMME.DE
 - id: EXV1
   name: iShares STOXX Europe 600 Banks UCITS ETF (DE) (Dist)
   market: xetra
@@ -2214,6 +2207,13 @@ instruments:
   isin: DE000A0F5UJ7
   wkn: A0F5UJ
   yahoo: EXV1.DE
+- id: DFEN
+  name: VanEck Defense ETF A USD Acc
+  market: xetra
+  kind: etf
+  isin: IE000YYE6WK5
+  wkn: A3D9M1
+  yahoo: DFEN.DE
 - id: XAIX
   name: Xtrackers Artificial Intelligence & Big Data UCITS ETF 1C
   market: xetra
@@ -2221,13 +2221,6 @@ instruments:
   isin: IE00BGV5VN51
   wkn: A2N6LC
   yahoo: XAIX.DE
-- id: NQSE
-  name: iShares VII PLC - iShares NASDAQ 100 ETF EUR Hdg Acc
-  market: xetra
-  kind: etf
-  isin: IE00BYVQ9F29
-  wkn: A2N34W
-  yahoo: NQSE.DE
 - id: XESC
   name: Xtrackers Euro Stoxx 50 UCITS ETF 1C
   market: xetra
@@ -2235,13 +2228,6 @@ instruments:
   isin: LU0380865021
   wkn: DBX1ET
   yahoo: XESC.DE
-- id: XNAS
-  name: Xtrackers NASDAQ 100 UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BMFKG444
-  wkn: A2QJU3
-  yahoo: XNAS.DE
 - id: EXX1
   name: iShares EURO STOXX Banks 30-15 UCITS ETF (DE)
   market: xetra
@@ -2249,27 +2235,6 @@ instruments:
   isin: DE0006289309
   wkn: '628930'
   yahoo: EXX1.DE
-- id: I500
-  name: iShares S&P 500 Swap UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BMTX1Y45
-  wkn: A2QAJB
-  yahoo: I500.DE
-- id: SPYL
-  name: State Street SPDR S&P 500 UCITS ETF USD Accumulation UnHedged
-  market: xetra
-  kind: etf
-  isin: IE000XZSV718
-  wkn: A3EUC1
-  yahoo: SPYL.DE
-- id: CEBL
-  name: iShares VII PLC - iShares MSCI EM Asia ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE00B5L8K969
-  wkn: A1C1H5
-  yahoo: CEBL.DE
 - id: ERNX
   name: iShares € Ultrashort Bond UCITS ETF EUR (Acc)
   market: xetra
@@ -2277,13 +2242,13 @@ instruments:
   isin: IE000RHYOR04
   wkn: A3DJQJ
   yahoo: ERNX.DE
-- id: SPY5
-  name: State Street SPDR S&P 500 UCITS ETF USD Distribution UnHedged
+- id: XNAS
+  name: Xtrackers NASDAQ 100 UCITS ETF 1C
   market: xetra
   kind: etf
-  isin: IE00B6YX5C33
-  wkn: A1JULM
-  yahoo: SPY5.DE
+  isin: IE00BMFKG444
+  wkn: A2QJU3
+  yahoo: XNAS.DE
 - id: USPY
   name: L&G Cyber Security UCITS ETF
   market: xetra
@@ -2291,20 +2256,20 @@ instruments:
   isin: IE00BYPLS672
   wkn: A14WU5
   yahoo: USPY.DE
-- id: XDWT
-  name: Xtrackers MSCI World Information Technology UCITS ETF 1C
+- id: CEBL
+  name: iShares VII PLC - iShares MSCI EM Asia ETF USD Acc
   market: xetra
   kind: etf
-  isin: IE00BM67HT60
-  wkn: A113FM
-  yahoo: XDWT.DE
-- id: EXUS
-  name: Xtrackers MSCI World ex USA UCITS ETF 1C USD
+  isin: IE00B5L8K969
+  wkn: A1C1H5
+  yahoo: CEBL.DE
+- id: SPYL
+  name: State Street SPDR S&P 500 UCITS ETF USD Accumulation UnHedged
   market: xetra
   kind: etf
-  isin: IE0006WW1TQ4
-  wkn: DBX0VH
-  yahoo: EXUS.DE
+  isin: IE000XZSV718
+  wkn: A3EUC1
+  yahoo: SPYL.DE
 - id: LYOR
   name: Multi Units Luxembourg - Amundi Smart Overnight Return UCITS ETF Acc
   market: xetra
@@ -2312,20 +2277,27 @@ instruments:
   isin: LU1190417599
   wkn: LYX0WM
   yahoo: LYOR.DE
-- id: 18MF
-  name: Amundi MSCI USA Daily (2x) Leveraged UCITS ETF Acc
+- id: NQSE
+  name: iShares VII PLC - iShares NASDAQ 100 ETF EUR Hdg Acc
   market: xetra
   kind: etf
-  isin: FR0010755611
-  wkn: A0X8ZS
-  yahoo: 18MF.DE
-- id: SPPW
-  name: State Street SPDR MSCI World UCITS ETF
+  isin: IE00BYVQ9F29
+  wkn: A2N34W
+  yahoo: NQSE.DE
+- id: SPY5
+  name: State Street SPDR S&P 500 UCITS ETF USD Distribution UnHedged
   market: xetra
   kind: etf
-  isin: IE00BFY0GT14
-  wkn: A2N6CW
-  yahoo: SPPW.DE
+  isin: IE00B6YX5C33
+  wkn: A1JULM
+  yahoo: SPY5.DE
+- id: I500
+  name: iShares S&P 500 Swap UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BMTX1Y45
+  wkn: A2QAJB
+  yahoo: I500.DE
 - id: SNAW
   name: iShares MSCI World Screened UCITS ETF USD (Acc)
   market: xetra
@@ -2340,20 +2312,27 @@ instruments:
   isin: IE00BHZRR030
   wkn: A2PB5X
   yahoo: FLXK.DE
-- id: EUNM
-  name: iShares MSCI EM UCITS ETF USD (Acc)
+- id: XDWT
+  name: Xtrackers MSCI World Information Technology UCITS ETF 1C
   market: xetra
   kind: etf
-  isin: IE00B4L5YC18
-  wkn: A0RPWJ
-  yahoo: EUNM.DE
-- id: G2X
-  name: VanEck Gold Miners UCITS ETF
+  isin: IE00BM67HT60
+  wkn: A113FM
+  yahoo: XDWT.DE
+- id: 18MF
+  name: Amundi MSCI USA Daily (2x) Leveraged UCITS ETF Acc
   market: xetra
   kind: etf
-  isin: IE00BQQP9F84
-  wkn: A12CCL
-  yahoo: G2X.DE
+  isin: FR0010755611
+  wkn: A0X8ZS
+  yahoo: 18MF.DE
+- id: EXUS
+  name: Xtrackers MSCI World ex USA UCITS ETF 1C USD
+  market: xetra
+  kind: etf
+  isin: IE0006WW1TQ4
+  wkn: DBX0VH
+  yahoo: EXUS.DE
 - id: XDEV
   name: Xtrackers MSCI World Value UCITS ETF 1C
   market: xetra
@@ -2368,20 +2347,27 @@ instruments:
   isin: IE00BHZPJ239
   wkn: A2PCB0
   yahoo: EDM2.DE
-- id: VGWE
-  name: Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Accumulation
+- id: G2X
+  name: VanEck Gold Miners UCITS ETF
   market: xetra
   kind: etf
-  isin: IE00BK5BR626
-  wkn: A2PLTB
-  yahoo: VGWE.DE
-- id: UETW
-  name: UBS Core MSCI World UCITS ETF USD acc
+  isin: IE00BQQP9F84
+  wkn: A12CCL
+  yahoo: G2X.DE
+- id: SPPW
+  name: State Street SPDR MSCI World UCITS ETF
   market: xetra
   kind: etf
-  isin: IE00BD4TXV59
-  wkn: A2PK5J
-  yahoo: UETW.DE
+  isin: IE00BFY0GT14
+  wkn: A2N6CW
+  yahoo: SPPW.DE
+- id: EUNM
+  name: iShares MSCI EM UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00B4L5YC18
+  wkn: A0RPWJ
+  yahoo: EUNM.DE
 - id: IS0E
   name: iShares Gold Producers UCITS ETF USD (Acc)
   market: xetra
@@ -2389,104 +2375,6 @@ instruments:
   isin: IE00B6R52036
   wkn: A1JKQJ
   yahoo: IS0E.DE
-- id: IS3R
-  name: iShares Edge MSCI World Momentum Factor UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BP3QZ825
-  wkn: A12ATF
-  yahoo: IS3R.DE
-- id: IUSA
-  name: iShares Core S&P 500 UCITS ETF B USD Distributing
-  market: xetra
-  kind: etf
-  isin: IE0031442068
-  wkn: '622391'
-  yahoo: IUSA.DE
-- id: XDWH
-  name: Xtrackers MSCI World Health Care UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BM67HK77
-  wkn: A113FD
-  yahoo: XDWH.DE
-- id: LYMS
-  name: Amundi Core Nasdaq-100 Swap UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: LU1829221024
-  wkn: LYX00F
-  yahoo: LYMS.DE
-- id: DEAM
-  name: Invesco MDAX UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: IE00BHJYDV33
-  wkn: A2N7NF
-  yahoo: DEAM.DE
-- id: YCSH
-  name: iShares € Cash UCITS ETF EUR Acc
-  market: xetra
-  kind: etf
-  isin: IE000JJPY166
-  wkn: A40GM1
-  yahoo: YCSH.DE
-- id: IBCH
-  name: iShares MSCI World EUR Hedged UCITS ETF (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00B441G979
-  wkn: A1C5E7
-  yahoo: IBCH.DE
-- id: 2B7K
-  name: iShares MSCI World SRI UCITS ETF EUR (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BYX2JD69
-  wkn: A2DVB9
-  yahoo: 2B7K.DE
-- id: XD9U
-  name: Xtrackers MSCI USA UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BJ0KDR00
-  wkn: A1XB5V
-  yahoo: XD9U.DE
-- id: VUSA
-  name: Vanguard S&P 500 UCITS ETF
-  market: xetra
-  kind: etf
-  isin: IE00B3XXRP09
-  wkn: A1JX53
-  yahoo: VUSA.DE
-- id: JEDI
-  name: VanEck Space Innovators UCITS ETF A USD Acc
-  market: xetra
-  kind: etf
-  isin: IE000YU9K6K2
-  wkn: A3DP9J
-  yahoo: JEDI.DE
-- id: SPPE
-  name: State Street SPDR S&P 500 UCITS ETF EUR Accumulation Hedged
-  market: xetra
-  kind: etf
-  isin: IE00BYYW2V44
-  wkn: A2AGXP
-  yahoo: SPPE.DE
-- id: SLVR
-  name: Global X Silver Miners UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE000UL6CLP7
-  wkn: A3DC8R
-  yahoo: SLVR.DE
-- id: LSMC
-  name: Amundi MSCI Semiconductors ESG Screened UCITS ETF
-  market: xetra
-  kind: etf
-  isin: LU1900066033
-  wkn: LYX018
-  yahoo: LSMC.DE
 - id: EL4W
   name: Deka Deutsche Börse EUROGOV Germany Money Market UCITS ETF
   market: xetra
@@ -2494,13 +2382,90 @@ instruments:
   isin: DE000ETFL227
   wkn: ETFL22
   yahoo: EL4W.DE
-- id: EXH1
-  name: iShares STOXX Europe 600 Oil & Gas UCITS ETF (DE)
+- id: VGWE
+  name: Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Accumulation
   market: xetra
   kind: etf
-  isin: DE000A0H08M3
-  wkn: A0H08M
-  yahoo: EXH1.DE
+  isin: IE00BK5BR626
+  wkn: A2PLTB
+  yahoo: VGWE.DE
+- id: XDWH
+  name: Xtrackers MSCI World Health Care UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: IE00BM67HK77
+  wkn: A113FD
+  yahoo: XDWH.DE
+- id: W1TB
+  name: WisdomTree Cybersecurity UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00BLPK3577
+  wkn: A2QGAH
+  yahoo: W1TB.DE
+- id: UETW
+  name: UBS Core MSCI World UCITS ETF USD acc
+  market: xetra
+  kind: etf
+  isin: IE00BD4TXV59
+  wkn: A2PK5J
+  yahoo: UETW.DE
+- id: YCSH
+  name: iShares € Cash UCITS ETF EUR Acc
+  market: xetra
+  kind: etf
+  isin: IE000JJPY166
+  wkn: A40GM1
+  yahoo: YCSH.DE
+- id: 2B7K
+  name: iShares MSCI World SRI UCITS ETF EUR (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BYX2JD69
+  wkn: A2DVB9
+  yahoo: 2B7K.DE
+- id: IUSA
+  name: iShares Core S&P 500 UCITS ETF B USD Distributing
+  market: xetra
+  kind: etf
+  isin: IE0031442068
+  wkn: '622391'
+  yahoo: IUSA.DE
+- id: IS3R
+  name: iShares Edge MSCI World Momentum Factor UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BP3QZ825
+  wkn: A12ATF
+  yahoo: IS3R.DE
+- id: XD9U
+  name: Xtrackers MSCI USA UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: IE00BJ0KDR00
+  wkn: A1XB5V
+  yahoo: XD9U.DE
+- id: DEAM
+  name: Invesco MDAX UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: IE00BHJYDV33
+  wkn: A2N7NF
+  yahoo: DEAM.DE
+- id: SLVR
+  name: Global X Silver Miners UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE000UL6CLP7
+  wkn: A3DC8R
+  yahoo: SLVR.DE
+- id: JEDI
+  name: VanEck Space Innovators UCITS ETF A USD Acc
+  market: xetra
+  kind: etf
+  isin: IE000YU9K6K2
+  wkn: A3DP9J
+  yahoo: JEDI.DE
 - id: MWRE
   name: Amundi Core MSCI World UCITS ETF Acc
   market: xetra
@@ -2508,6 +2473,41 @@ instruments:
   isin: IE000BI8OT95
   wkn: ETF146
   yahoo: MWRE.DE
+- id: EXH1
+  name: iShares STOXX Europe 600 Oil & Gas UCITS ETF (DE)
+  market: xetra
+  kind: etf
+  isin: DE000A0H08M3
+  wkn: A0H08M
+  yahoo: EXH1.DE
+- id: LYMS
+  name: Amundi Core Nasdaq-100 Swap UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: LU1829221024
+  wkn: LYX00F
+  yahoo: LYMS.DE
+- id: IBCH
+  name: iShares MSCI World EUR Hedged UCITS ETF (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00B441G979
+  wkn: A1C5E7
+  yahoo: IBCH.DE
+- id: MWEQ
+  name: Invesco MSCI World Equal Weight UCITS ETF USD Accumulating
+  market: xetra
+  kind: etf
+  isin: IE000OEF25S1
+  wkn: A40G12
+  yahoo: MWEQ.DE
+- id: SPPE
+  name: State Street SPDR S&P 500 UCITS ETF EUR Accumulation Hedged
+  market: xetra
+  kind: etf
+  isin: IE00BYYW2V44
+  wkn: A2AGXP
+  yahoo: SPPE.DE
 - id: EQQQ
   name: Invesco EQQQ NASDAQ-100 UCITS ETF
   market: xetra
@@ -2522,20 +2522,6 @@ instruments:
   isin: IE00BP3QZB59
   wkn: A12ATG
   yahoo: IS3S.DE
-- id: W1TB
-  name: WisdomTree Cybersecurity UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE00BLPK3577
-  wkn: A2QGAH
-  yahoo: W1TB.DE
-- id: 5MVL
-  name: iShares Edge MSCI EM Value Factor UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BG0SKF03
-  wkn: A2JJAQ
-  yahoo: 5MVL.DE
 - id: QDV5
   name: iShares MSCI India UCITS ETF USD Acc
   market: xetra
@@ -2543,20 +2529,6 @@ instruments:
   isin: IE00BZCQB185
   wkn: A2AFCY
   yahoo: QDV5.DE
-- id: EUNW
-  name: iShares € High Yield Corp Bond UCITS ETF EUR (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00B66F4759
-  wkn: A1C3NE
-  yahoo: EUNW.DE
-- id: MWEQ
-  name: Invesco MSCI World Equal Weight UCITS ETF USD Accumulating
-  market: xetra
-  kind: etf
-  isin: IE000OEF25S1
-  wkn: A40G12
-  yahoo: MWEQ.DE
 - id: IS3Q
   name: iShares Edge MSCI World Quality Factor UCITS ETF USD (Acc)
   market: xetra
@@ -2564,13 +2536,13 @@ instruments:
   isin: IE00BP3QZ601
   wkn: A12ATE
   yahoo: IS3Q.DE
-- id: WINC
-  name: iShares World Equity High Income Active UCITS ETF USD Inc
+- id: VUSA
+  name: Vanguard S&P 500 UCITS ETF
   market: xetra
   kind: etf
-  isin: IE000KJPDY61
-  wkn: A40121
-  yahoo: WINC.DE
+  isin: IE00B3XXRP09
+  wkn: A1JX53
+  yahoo: VUSA.DE
 - id: IQQY
   name: iShares Core MSCI Europe UCITS ETF EUR (Dist)
   market: xetra
@@ -2578,6 +2550,34 @@ instruments:
   isin: IE00B1YZSC51
   wkn: A0MZWQ
   yahoo: IQQY.DE
+- id: NADQ
+  name: Amundi Core Nasdaq-100 Swap UCITS ETF Dist
+  market: xetra
+  kind: etf
+  isin: LU2197908721
+  wkn: LYX05V
+  yahoo: NADQ.DE
+- id: LSMC
+  name: Amundi MSCI Semiconductors ESG Screened UCITS ETF
+  market: xetra
+  kind: etf
+  isin: LU1900066033
+  wkn: LYX018
+  yahoo: LSMC.DE
+- id: 5MVL
+  name: iShares Edge MSCI EM Value Factor UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BG0SKF03
+  wkn: A2JJAQ
+  yahoo: 5MVL.DE
+- id: WINC
+  name: iShares World Equity High Income Active UCITS ETF USD Inc
+  market: xetra
+  kind: etf
+  isin: IE000KJPDY61
+  wkn: A40121
+  yahoo: WINC.DE
 - id: XDEQ
   name: Xtrackers MSCI World Quality UCITS ETF 1C
   market: xetra
@@ -2585,6 +2585,13 @@ instruments:
   isin: IE00BL25JL35
   wkn: A1103D
   yahoo: XDEQ.DE
+- id: SLMC
+  name: iShares MSCI Europe Screened UCITS ETF EUR (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BFNM3D14
+  wkn: A2N48D
+  yahoo: SLMC.DE
 - id: XESX
   name: Xtrackers Euro Stoxx 50 UCITS ETF 1D
   market: xetra
@@ -2599,118 +2606,6 @@ instruments:
   isin: IE000NFR7C63
   wkn: A3CU00
   yahoo: CBUK.DE
-- id: SC0J
-  name: Invesco MSCI World UCITS ETF
-  market: xetra
-  kind: etf
-  isin: IE00B60SX394
-  wkn: A0RGCS
-  yahoo: SC0J.DE
-- id: SLMC
-  name: iShares MSCI Europe Screened UCITS ETF EUR (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BFNM3D14
-  wkn: A2N48D
-  yahoo: SLMC.DE
-- id: P500
-  name: Invesco S&P 500 UCITS ETF
-  market: xetra
-  kind: etf
-  isin: IE00B3YCGJ38
-  wkn: A1CYW7
-  yahoo: P500.DE
-- id: H4ZJ
-  name: HSBC MSCI World UCITS ETF
-  market: xetra
-  kind: etf
-  isin: IE00B4X9L533
-  wkn: A1C9KK
-  yahoo: H4ZJ.DE
-- id: NADQ
-  name: Amundi Core Nasdaq-100 Swap UCITS ETF Dist
-  market: xetra
-  kind: etf
-  isin: LU2197908721
-  wkn: LYX05V
-  yahoo: NADQ.DE
-- id: LYBK
-  name: Amundi Euro Stoxx Banks UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: LU1829219390
-  wkn: LYX0Z5
-  yahoo: LYBK.DE
-- id: L8I7
-  name: Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: FR0010342592
-  wkn: A0LC12
-  yahoo: L8I7.DE
-- id: EDMU
-  name: iShares MSCI USA CTB Enhanced ESG UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE00BHZPJ908
-  wkn: A2PCB3
-  yahoo: EDMU.DE
-- id: UBU7
-  name: UBS Core MSCI World UCITS ETF USD dis
-  market: xetra
-  kind: etf
-  isin: IE00B7KQ7B66
-  wkn: A1JVCA
-  yahoo: UBU7.DE
-- id: IBC6
-  name: iShares MSCI Australia UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00B5377D42
-  wkn: A0YJ80
-  yahoo: IBC6.DE
-- id: JEQP
-  name: JPM Nasdaq Equity Premium Income Active UCITS ETF USD Dist
-  market: xetra
-  kind: etf
-  isin: IE000U9J8HX9
-  wkn: A40FFF
-  yahoo: JEQP.DE
-- id: EXS3
-  name: iShares MDAX UCITS ETF (DE)
-  market: xetra
-  kind: etf
-  isin: DE0005933923
-  wkn: '593392'
-  yahoo: EXS3.DE
-- id: AVWS
-  name: Avantis Global Small Cap Value UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE0003R87OG3
-  wkn: A40GB9
-  yahoo: AVWS.DE
-- id: DBXJ
-  name: Xtrackers MSCI Japan UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0274209740
-  wkn: DBX1MJ
-  yahoo: DBXJ.DE
-- id: DBPG
-  name: Xtrackers S&P 500 2x Leveraged Daily Swap UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0411078552
-  wkn: DBX0B5
-  yahoo: DBPG.DE
-- id: XXSC
-  name: Xtrackers MSCI Europe Small Cap UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0322253906
-  wkn: DBX1AU
-  yahoo: XXSC.DE
 - id: EUN5
   name: iShares Core € Corp Bond UCITS ETF EUR (Dist)
   market: xetra
@@ -2718,6 +2613,76 @@ instruments:
   isin: IE00B3F81R35
   wkn: A0RGEP
   yahoo: EUN5.DE
+- id: EDMU
+  name: iShares MSCI USA CTB Enhanced ESG UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00BHZPJ908
+  wkn: A2PCB3
+  yahoo: EDMU.DE
+- id: SC0H
+  name: Invesco MSCI USA UCITS ETF
+  market: xetra
+  kind: etf
+  isin: IE00B60SX170
+  wkn: A0RGCQ
+  yahoo: SC0H.DE
+- id: SC0J
+  name: Invesco MSCI World UCITS ETF
+  market: xetra
+  kind: etf
+  isin: IE00B60SX394
+  wkn: A0RGCS
+  yahoo: SC0J.DE
+- id: LYBK
+  name: Amundi Euro Stoxx Banks UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: LU1829219390
+  wkn: LYX0Z5
+  yahoo: LYBK.DE
+- id: IBC6
+  name: iShares MSCI Australia UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00B5377D42
+  wkn: A0YJ80
+  yahoo: IBC6.DE
+- id: P500
+  name: Invesco S&P 500 UCITS ETF
+  market: xetra
+  kind: etf
+  isin: IE00B3YCGJ38
+  wkn: A1CYW7
+  yahoo: P500.DE
+- id: XXSC
+  name: Xtrackers MSCI Europe Small Cap UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0322253906
+  wkn: DBX1AU
+  yahoo: XXSC.DE
+- id: DBXJ
+  name: Xtrackers MSCI Japan UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0274209740
+  wkn: DBX1MJ
+  yahoo: DBXJ.DE
+- id: AVWS
+  name: Avantis Global Small Cap Value UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE0003R87OG3
+  wkn: A40GB9
+  yahoo: AVWS.DE
+- id: D5BM
+  name: Xtrackers S&P 500 Swap UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0490618542
+  wkn: DBX0F2
+  yahoo: D5BM.DE
 - id: SGAS
   name: iShares MSCI USA Screened UCITS ETF USD Accumulation
   market: xetra
@@ -2732,6 +2697,153 @@ instruments:
   isin: DE000A0F5UK5
   wkn: A0F5UK
   yahoo: EXV6.DE
+- id: EUNW
+  name: iShares € High Yield Corp Bond UCITS ETF EUR (Dist)
+  market: xetra
+  kind: etf
+  isin: IE00B66F4759
+  wkn: A1C3NE
+  yahoo: EUNW.DE
+- id: JEQP
+  name: JPM Nasdaq Equity Premium Income Active UCITS ETF USD Dist
+  market: xetra
+  kind: etf
+  isin: IE000U9J8HX9
+  wkn: A40FFF
+  yahoo: JEQP.DE
+- id: XMEU
+  name: Xtrackers MSCI Europe UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0274209237
+  wkn: DBX1ME
+  yahoo: XMEU.DE
+- id: AYEM
+  name: iShares MSCI EM IMI Screened UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BFNM3P36
+  wkn: A2N6TH
+  yahoo: AYEM.DE
+- id: E500
+  name: Invesco S&P 500 UCITS ETF (EUR Hdg)
+  market: xetra
+  kind: etf
+  isin: IE00BRKWGL70
+  wkn: A12DYR
+  yahoo: E500.DE
+- id: XEOD
+  name: Xtrackers II EUR Overnight Rate Swap UCITS ETF 1D
+  market: xetra
+  kind: etf
+  isin: LU0335044896
+  wkn: DBX0A2
+  yahoo: XEOD.DE
+- id: CEBZ
+  name: iShares Core MSCI Europe UCITS ETF EUR(Acc)
+  market: xetra
+  kind: etf
+  isin: IE000MAO75G5
+  wkn: A406QE
+  yahoo: CEBZ.DE
+- id: EDMW
+  name: iShares MSCI World CTB Enhanced ESG UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00BHZPJ569
+  wkn: A2PCB4
+  yahoo: EDMW.DE
+- id: D6RP
+  name: Deka MSCI World Climate Change ESG CTB UCITS ETF
+  market: xetra
+  kind: etf
+  isin: DE000ETFL581
+  wkn: ETFL58
+  yahoo: D6RP.DE
+- id: SC0D
+  name: Invesco EURO STOXX 50 UCITS ETF
+  market: xetra
+  kind: etf
+  isin: IE00B60SWX25
+  wkn: A0RGCL
+  yahoo: SC0D.DE
+- id: H4ZJ
+  name: HSBC MSCI World UCITS ETF
+  market: xetra
+  kind: etf
+  isin: IE00B4X9L533
+  wkn: A1C9KK
+  yahoo: H4ZJ.DE
+- id: UBU7
+  name: UBS Core MSCI World UCITS ETF USD dis
+  market: xetra
+  kind: etf
+  isin: IE00B7KQ7B66
+  wkn: A1JVCA
+  yahoo: UBU7.DE
+- id: CBUI
+  name: iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE000H1H16W5
+  wkn: A3CUJR
+  yahoo: CBUI.DE
+- id: EXS3
+  name: iShares MDAX UCITS ETF (DE)
+  market: xetra
+  kind: etf
+  isin: DE0005933923
+  wkn: '593392'
+  yahoo: EXS3.DE
+- id: XB4A
+  name: Xtrackers ATX UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0659579063
+  wkn: DBX0KJ
+  yahoo: XB4A.DE
+- id: N1ES
+  name: Invesco Markets II plc - Invesco NASDAQ-100 ESG UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE000COQKPO9
+  wkn: A3CZGT
+  yahoo: N1ES.DE
+- id: VWCG
+  name: Vanguard FTSE Developed Europe UCITS ETF EUR Accumulation
+  market: xetra
+  kind: etf
+  isin: IE00BK5BQX27
+  wkn: A2PLBK
+  yahoo: VWCG.DE
+- id: DBPG
+  name: Xtrackers S&P 500 2x Leveraged Daily Swap UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0411078552
+  wkn: DBX0B5
+  yahoo: DBPG.DE
+- id: UIMI
+  name: UBS Core MSCI EM UCITS ETF USD dis
+  market: xetra
+  kind: etf
+  isin: LU0480132876
+  wkn: UB42AA
+  yahoo: UIMI.DE
+- id: NUKL
+  name: VanEck Uranium and Nuclear Technologies UCITS ETF A USD Acc
+  market: xetra
+  kind: etf
+  isin: IE000M7V94E1
+  wkn: A3D47K
+  yahoo: NUKL.DE
+- id: L0CK
+  name: iShares Digital Security UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00BG0J4C88
+  wkn: A2JMGE
+  yahoo: L0CK.DE
 - id: FLXI
   name: Franklin FTSE India UCITS ETF
   market: xetra
@@ -2746,272 +2858,6 @@ instruments:
   isin: IE000J80JTL1
   wkn: A3DGK5
   yahoo: GRID.DE
-- id: EDMW
-  name: iShares MSCI World CTB Enhanced ESG UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE00BHZPJ569
-  wkn: A2PCB4
-  yahoo: EDMW.DE
-- id: D5BM
-  name: Xtrackers S&P 500 Swap UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0490618542
-  wkn: DBX0F2
-  yahoo: D5BM.DE
-- id: CEBZ
-  name: iShares Core MSCI Europe UCITS ETF EUR(Acc)
-  market: xetra
-  kind: etf
-  isin: IE000MAO75G5
-  wkn: A406QE
-  yahoo: CEBZ.DE
-- id: XMEU
-  name: Xtrackers MSCI Europe UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0274209237
-  wkn: DBX1ME
-  yahoo: XMEU.DE
-- id: E500
-  name: Invesco S&P 500 UCITS ETF (EUR Hdg)
-  market: xetra
-  kind: etf
-  isin: IE00BRKWGL70
-  wkn: A12DYR
-  yahoo: E500.DE
-- id: QDVG
-  name: iShares S&P 500 Health Care Sector UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00B43HR379
-  wkn: A142NZ
-  yahoo: QDVG.DE
-- id: AYEM
-  name: iShares MSCI EM IMI Screened UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BFNM3P36
-  wkn: A2N6TH
-  yahoo: AYEM.DE
-- id: VWCG
-  name: Vanguard FTSE Developed Europe UCITS ETF EUR Accumulation
-  market: xetra
-  kind: etf
-  isin: IE00BK5BQX27
-  wkn: A2PLBK
-  yahoo: VWCG.DE
-- id: NUKL
-  name: VanEck Uranium and Nuclear Technologies UCITS ETF A USD Acc
-  market: xetra
-  kind: etf
-  isin: IE000M7V94E1
-  wkn: A3D47K
-  yahoo: NUKL.DE
-- id: IBCF
-  name: iShares S&P 500 EUR Hedged UCITS ETF (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00B3ZW0K18
-  wkn: A1C5E9
-  yahoo: IBCF.DE
-- id: XMAW
-  name: Xtrackers MSCI AC World Screened UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BGHQ0G80
-  wkn: A1W8SB
-  yahoo: XMAW.DE
-- id: VNRA
-  name: Vanguard FTSE North America UCITS ETF USD Accumulation
-  market: xetra
-  kind: etf
-  isin: IE00BK5BQW10
-  wkn: A2PLBJ
-  yahoo: VNRA.DE
-- id: 2B70
-  name: iShares Nasdaq US Biotechnology UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BYXG2H39
-  wkn: A2DWAW
-  yahoo: 2B70.DE
-- id: XB4A
-  name: Xtrackers ATX UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0659579063
-  wkn: DBX0KJ
-  yahoo: XB4A.DE
-- id: SC0D
-  name: Invesco EURO STOXX 50 UCITS ETF
-  market: xetra
-  kind: etf
-  isin: IE00B60SWX25
-  wkn: A0RGCL
-  yahoo: SC0D.DE
-- id: N1ES
-  name: Invesco Markets II plc - Invesco NASDAQ-100 ESG UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE000COQKPO9
-  wkn: A3CZGT
-  yahoo: N1ES.DE
-- id: AHYQ
-  name: Amundi Index Solutions - Amundi Core MSCI World Swap UCITS ETF Dist
-  market: xetra
-  kind: etf
-  isin: LU2572257124
-  wkn: ETF018
-  yahoo: AHYQ.DE
-- id: UIMI
-  name: UBS Core MSCI EM UCITS ETF USD dis
-  market: xetra
-  kind: etf
-  isin: LU0480132876
-  wkn: UB42AA
-  yahoo: UIMI.DE
-- id: IUSK
-  name: iShares MSCI Europe SRI UCITS ETF EUR (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00B52VJ196
-  wkn: A1H7ZS
-  yahoo: IUSK.DE
-- id: L0CK
-  name: iShares Digital Security UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE00BG0J4C88
-  wkn: A2JMGE
-  yahoo: L0CK.DE
-- id: AE5A
-  name: Amundi Core MSCI Emerging Markets Swap UCITS ETF Dist
-  market: xetra
-  kind: etf
-  isin: LU2573966905
-  wkn: ETF019
-  yahoo: AE5A.DE
-- id: XEOD
-  name: Xtrackers II EUR Overnight Rate Swap UCITS ETF 1D
-  market: xetra
-  kind: etf
-  isin: LU0335044896
-  wkn: DBX0A2
-  yahoo: XEOD.DE
-- id: XSX6
-  name: Xtrackers Stoxx Europe 600 UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0328475792
-  wkn: DBX1A7
-  yahoo: XSX6.DE
-- id: SC0H
-  name: Invesco MSCI USA UCITS ETF
-  market: xetra
-  kind: etf
-  isin: IE00B60SX170
-  wkn: A0RGCQ
-  yahoo: SC0H.DE
-- id: IQQE
-  name: iShares MSCI EM UCITS ETF USD (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00B0M63177
-  wkn: A0HGWC
-  yahoo: IQQE.DE
-- id: LCUJ
-  name: Amundi Core MSCI Japan UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: LU1781541252
-  wkn: LYX0YC
-  yahoo: LCUJ.DE
-- id: QDVI
-  name: iShares Edge MSCI USA Value Factor UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BD1F4M44
-  wkn: A2AP35
-  yahoo: QDVI.DE
-- id: EXVM
-  name: iShares € Germany Govt Bond 0-1yr UCITS ETF (DE)
-  market: xetra
-  kind: etf
-  isin: DE000A0Q4RZ9
-  wkn: A0Q4RZ
-  yahoo: EXVM.DE
-- id: LYYA
-  name: Amundi MSCI World Swap II UCITS ETF Dist
-  market: xetra
-  kind: etf
-  isin: FR0010315770
-  wkn: LYX0AG
-  yahoo: LYYA.DE
-- id: D6RP
-  name: Deka MSCI World Climate Change ESG CTB UCITS ETF
-  market: xetra
-  kind: etf
-  isin: DE000ETFL581
-  wkn: ETFL58
-  yahoo: D6RP.DE
-- id: XDEM
-  name: Xtrackers MSCI World Momentum UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BL25JP72
-  wkn: A1103G
-  yahoo: XDEM.DE
-- id: 2B7A
-  name: iShares S&P 500 Utilities Sector UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00B4KBBD01
-  wkn: A142N3
-  yahoo: 2B7A.DE
-- id: CBUI
-  name: iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE000H1H16W5
-  wkn: A3CUJR
-  yahoo: CBUI.DE
-- id: IQQW
-  name: iShares MSCI World UCITS ETF USD (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00B0M62Q58
-  wkn: A0HGV0
-  yahoo: IQQW.DE
-- id: L8I3
-  name: Amundi EUR Overnight Return UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: FR0010510800
-  wkn: LYX0B6
-  yahoo: L8I3.DE
-- id: 4COP
-  name: Global X Copper Miners UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE0003Z9E2Y3
-  wkn: A3C7FZ
-  yahoo: 4COP.DE
-- id: XDWL
-  name: Xtrackers MSCI World UCITS ETF 1D
-  market: xetra
-  kind: etf
-  isin: IE00BK1PV551
-  wkn: A1XEY2
-  yahoo: XDWL.DE
-- id: IS3M
-  name: iShares € Ultrashort Bond UCITS ETF EUR (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00BCRY6557
-  wkn: A1W375
-  yahoo: IS3M.DE
 - id: EDM6
   name: iShares MSCI Europe CTB Enhanced ESG UCITS ETF EUR Acc
   market: xetra
@@ -3019,20 +2865,20 @@ instruments:
   isin: IE00BHZPJ783
   wkn: A2PCB5
   yahoo: EDM6.DE
-- id: EXH9
-  name: iShares STOXX Europe 600 Utilities UCITS ETF (DE)
+- id: LCUJ
+  name: Amundi Core MSCI Japan UCITS ETF Acc
   market: xetra
   kind: etf
-  isin: DE000A0Q4R02
-  wkn: A0Q4R0
-  yahoo: EXH9.DE
-- id: F50A
-  name: Amundi Prime Global UCITS ETF Acc
+  isin: LU1781541252
+  wkn: LYX0YC
+  yahoo: LCUJ.DE
+- id: L8I7
+  name: Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF Acc
   market: xetra
   kind: etf
-  isin: IE0009DRDY20
-  wkn: ETF210
-  yahoo: F50A.DE
+  isin: FR0010342592
+  wkn: A0LC12
+  yahoo: L8I7.DE
 - id: VAGF
   name: Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulation
   market: xetra
@@ -3040,167 +2886,34 @@ instruments:
   isin: IE00BG47KH54
   wkn: A2PJZJ
   yahoo: VAGF.DE
-- id: QDVR
-  name: iShares MSCI USA SRI UCITS ETF USD (Acc)
+- id: 2B70
+  name: iShares Nasdaq US Biotechnology UCITS ETF USD (Acc)
   market: xetra
   kind: etf
-  isin: IE00BYVJRR92
-  wkn: A2AFC0
-  yahoo: QDVR.DE
-- id: IB28
-  name: iShares iBonds Dec 2028 Term € Corp UCITS ETF EUR Inc
+  isin: IE00BYXG2H39
+  wkn: A2DWAW
+  yahoo: 2B70.DE
+- id: XSX6
+  name: Xtrackers Stoxx Europe 600 UCITS ETF 1C
   market: xetra
   kind: etf
-  isin: IE000264WWY0
-  wkn: A3D8E7
-  yahoo: IB28.DE
-- id: IQQF
-  name: iShares MSCI AC Far East ex-Japan UCITS ETF USD (Dist)
+  isin: LU0328475792
+  wkn: DBX1A7
+  yahoo: XSX6.DE
+- id: XMAW
+  name: Xtrackers MSCI AC World Screened UCITS ETF 1C
   market: xetra
   kind: etf
-  isin: IE00B0M63730
-  wkn: A0HGV9
-  yahoo: IQQF.DE
-- id: XDN0
-  name: Xtrackers MSCI Nordic UCITS ETF 1D
+  isin: IE00BGHQ0G80
+  wkn: A1W8SB
+  yahoo: XMAW.DE
+- id: 2B7A
+  name: iShares S&P 500 Utilities Sector UCITS ETF USD (Acc)
   market: xetra
   kind: etf
-  isin: IE00B9MRHC27
-  wkn: A1T791
-  yahoo: XDN0.DE
-- id: VVMX
-  name: VanEck Rare Earth and Strategic Metals UCITS ETF A USD Acc
-  market: xetra
-  kind: etf
-  isin: IE0002PG6CA6
-  wkn: A3CRL9
-  yahoo: VVMX.DE
-- id: H4Z3
-  name: HSBC MSCI Emerging Markets UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE000KCS7J59
-  wkn: A3DN5N
-  yahoo: H4Z3.DE
-- id: SPYD
-  name: State Street SPDR S&P US Dividend Aristocrats UCITS ETF Dis
-  market: xetra
-  kind: etf
-  isin: IE00B6YX5D40
-  wkn: A1JKS0
-  yahoo: SPYD.DE
-- id: IBB1
-  name: iShares $ Treasury Bond 7-10yr UCITS ETF EUR Hedged (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00BGPP6697
-  wkn: A2PDTS
-  yahoo: IBB1.DE
-- id: G2XJ
-  name: VanEck Junior Gold Miners UCITS ETF
-  market: xetra
-  kind: etf
-  isin: IE00BQQP9G91
-  wkn: A12CCM
-  yahoo: G2XJ.DE
-- id: ANAV
-  name: BNP PARIBAS EASY II Nasdaq 100 UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE000QDFFK00
-  wkn: A3DXEB
-  yahoo: ANAV.DE
-- id: AIFS
-  name: iShares AI Infrastructure UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE000X59ZHE2
-  wkn: A40L9T
-  yahoo: AIFS.DE
-- id: GERD
-  name: L&G Gerd Kommer Multifactor Equity UCITS ETF USD Accumulating
-  market: xetra
-  kind: etf
-  isin: IE0001UQQ933
-  wkn: WELT0A
-  yahoo: GERD.DE
-- id: SXR1
-  name: iShares VII PLC - iShares Core MSCI Pac ex-Jpn ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE00B52MJY50
-  wkn: A0YEDR
-  yahoo: SXR1.DE
-- id: UET5
-  name: UBS EURO STOXX 50 ESG UCITS ETF EUR dis
-  market: xetra
-  kind: etf
-  isin: LU1971906802
-  wkn: A2PGD1
-  yahoo: UET5.DE
-- id: ASWC
-  name: HANetf ICAV - Future of Defence UCITS ETF - Accumulating
-  market: xetra
-  kind: etf
-  isin: IE000OJ5TQP4
-  wkn: A3EB9T
-  yahoo: ASWC.DE
-- id: JGPI
-  name: JPM Global Equity Premium Income Active UCITS ETF - USD (dist)
-  market: xetra
-  kind: etf
-  isin: IE0003UVYC20
-  wkn: A3EHRE
-  yahoo: JGPI.DE
-- id: WELE
-  name: Amundi S&P 500 Equal Weight ESG UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: IE000LAP5Z18
-  wkn: A3DH0B
-  yahoo: WELE.DE
-- id: VGVF
-  name: Vanguard FTSE Developed World UCITS ETF USD Accumulation
-  market: xetra
-  kind: etf
-  isin: IE00BK5BQV03
-  wkn: A2PLS9
-  yahoo: VGVF.DE
-- id: PRAB
-  name: Amundi Prime Euro Government Bond 0-1Y UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: LU2233156582
-  wkn: A2QEUJ
-  yahoo: PRAB.DE
-- id: AMEA
-  name: Amundi Index Solutions - Amundi MSCI Em Asia UCITS ETF-C EUR
-  market: xetra
-  kind: etf
-  isin: LU1681044480
-  wkn: A2H58R
-  yahoo: AMEA.DE
-- id: IPRE
-  name: iShares European Property Yield UCITS ETF EUR (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BGDQ0L74
-  wkn: A2N8FS
-  yahoo: IPRE.DE
-- id: EXXW
-  name: iShares Dow Jones Asia Pacific Select Dividend 50 UCITS ETF (DE)
-  market: xetra
-  kind: etf
-  isin: DE000A0H0744
-  wkn: A0H074
-  yahoo: EXXW.DE
-- id: SADM
-  name: Amundi MSCI Emerging Markets ESG Selection - UCITS ETF DR (C)
-  market: xetra
-  kind: etf
-  isin: LU2109787551
-  wkn: A2PZDB
-  yahoo: SADM.DE
+  isin: IE00B4KBBD01
+  wkn: A142N3
+  yahoo: 2B7A.DE
 - id: XHYA
   name: Xtrackers II EUR High Yield Corporate Bond UCITS ETF 1C
   market: xetra
@@ -3208,111 +2921,188 @@ instruments:
   isin: LU1109943388
   wkn: DBX0PS
   yahoo: XHYA.DE
-- id: XDEE
-  name: Xtrackers S&P 500 Equal Weight UCITS ETF 2C EUR Hedged
+- id: EXVM
+  name: iShares € Germany Govt Bond 0-1yr UCITS ETF (DE)
   market: xetra
   kind: etf
-  isin: IE0002EI5AG0
-  wkn: DBX0P9
-  yahoo: XDEE.DE
-- id: XZW0
-  name: Xtrackers MSCI World ESG UCITS ETF 1C
+  isin: DE000A0Q4RZ9
+  wkn: A0Q4RZ
+  yahoo: EXVM.DE
+- id: AHYQ
+  name: Amundi Index Solutions - Amundi Core MSCI World Swap UCITS ETF Dist
   market: xetra
   kind: etf
-  isin: IE00BZ02LR44
-  wkn: A2AQST
-  yahoo: XZW0.DE
-- id: EL4B
-  name: Deka EURO STOXX 50 UCITS ETF
+  isin: LU2572257124
+  wkn: ETF018
+  yahoo: AHYQ.DE
+- id: IUSK
+  name: iShares MSCI Europe SRI UCITS ETF EUR (Acc)
   market: xetra
   kind: etf
-  isin: DE000ETFL029
-  wkn: ETFL02
-  yahoo: EL4B.DE
-- id: 2B78
-  name: iShares Healthcare Innovation UCITS ETF USD (Acc)
+  isin: IE00B52VJ196
+  wkn: A1H7ZS
+  yahoo: IUSK.DE
+- id: AE5A
+  name: Amundi Core MSCI Emerging Markets Swap UCITS ETF Dist
   market: xetra
   kind: etf
-  isin: IE00BYZK4776
-  wkn: A2ANH2
-  yahoo: 2B78.DE
-- id: WEBH
-  name: Amundi Core MSCI USA UCITS ETF Acc
+  isin: LU2573966905
+  wkn: ETF019
+  yahoo: AE5A.DE
+- id: IBCF
+  name: iShares S&P 500 EUR Hedged UCITS ETF (Acc)
   market: xetra
   kind: etf
-  isin: IE000FSN19U2
-  wkn: ETF154
-  yahoo: WEBH.DE
-- id: EL42
-  name: Deka MSCI Europe UCITS ETF
+  isin: IE00B3ZW0K18
+  wkn: A1C5E9
+  yahoo: IBCF.DE
+- id: QDVG
+  name: iShares S&P 500 Health Care Sector UCITS ETF USD (Acc)
   market: xetra
   kind: etf
-  isin: DE000ETFL284
-  wkn: ETFL28
-  yahoo: EL42.DE
-- id: OM3F
-  name: iShares € Corp Bond ESG SRI UCITS ETF EUR (Dist)
+  isin: IE00B43HR379
+  wkn: A142NZ
+  yahoo: QDVG.DE
+- id: LYYA
+  name: Amundi MSCI World Swap II UCITS ETF Dist
   market: xetra
   kind: etf
-  isin: IE00BYZTVT56
-  wkn: A142NT
-  yahoo: OM3F.DE
-- id: AYEW
-  name: iShares MSCI World Information Technology Sector Advanced UCITS ETF USD Inc
+  isin: FR0010315770
+  wkn: LYX0AG
+  yahoo: LYYA.DE
+- id: IS3M
+  name: iShares € Ultrashort Bond UCITS ETF EUR (Dist)
   market: xetra
   kind: etf
-  isin: IE00BJ5JNY98
-  wkn: A2PHCC
-  yahoo: AYEW.DE
-- id: ZPRG
-  name: State Street SPDR S&P Global Dividend Aristocrats UCITS ETF
+  isin: IE00BCRY6557
+  wkn: A1W375
+  yahoo: IS3M.DE
+- id: EXH9
+  name: iShares STOXX Europe 600 Utilities UCITS ETF (DE)
   market: xetra
   kind: etf
-  isin: IE00B9CQXS71
-  wkn: A1T8GD
-  yahoo: ZPRG.DE
-- id: XAMB
-  name: Amundi MSCI World SRI Climate Net Zero Ambition PAB UCITS ETF EUR Acc
+  isin: DE000A0Q4R02
+  wkn: A0Q4R0
+  yahoo: EXH9.DE
+- id: IQQE
+  name: iShares MSCI EM UCITS ETF USD (Dist)
   market: xetra
   kind: etf
-  isin: IE000Y77LGG9
-  wkn: ETF143
-  yahoo: XAMB.DE
-- id: UBUD
-  name: UBS Solactive Global Pure Gold Miners UCITS ETF USD dis
+  isin: IE00B0M63177
+  wkn: A0HGWC
+  yahoo: IQQE.DE
+- id: XDN0
+  name: Xtrackers MSCI Nordic UCITS ETF 1D
   market: xetra
   kind: etf
-  isin: IE00B7KMNP07
-  wkn: A1JVYP
-  yahoo: UBUD.DE
-- id: UBU9
-  name: UBS Core S&P 500 UCITS ETF USD dis
+  isin: IE00B9MRHC27
+  wkn: A1T791
+  yahoo: XDN0.DE
+- id: IB28
+  name: iShares iBonds Dec 2028 Term € Corp UCITS ETF EUR Inc
   market: xetra
   kind: etf
-  isin: IE00B7K93397
-  wkn: A1JVB5
-  yahoo: UBU9.DE
-- id: AMEM
-  name: Amundi Index Solutions - Amundi MSCI Emerging Markets Swap UCITS ETF EUR Acc
+  isin: IE000264WWY0
+  wkn: A3D8E7
+  yahoo: IB28.DE
+- id: XDWL
+  name: Xtrackers MSCI World UCITS ETF 1D
   market: xetra
   kind: etf
-  isin: LU1681045370
-  wkn: A2H58J
-  yahoo: AMEM.DE
-- id: IBCJ
-  name: iShares MSCI Poland UCITS ETF USD (Acc)
+  isin: IE00BK1PV551
+  wkn: A1XEY2
+  yahoo: XDWL.DE
+- id: QDVR
+  name: iShares MSCI USA SRI UCITS ETF USD (Acc)
   market: xetra
   kind: etf
-  isin: IE00B4M7GH52
-  wkn: A1H5UP
-  yahoo: IBCJ.DE
-- id: EXI2
-  name: iShares Dow Jones Global Titans 50 UCITS ETF (DE)
+  isin: IE00BYVJRR92
+  wkn: A2AFC0
+  yahoo: QDVR.DE
+- id: UET5
+  name: UBS EURO STOXX 50 ESG UCITS ETF EUR dis
   market: xetra
   kind: etf
-  isin: DE0006289382
-  wkn: '628938'
-  yahoo: EXI2.DE
+  isin: LU1971906802
+  wkn: A2PGD1
+  yahoo: UET5.DE
+- id: WELE
+  name: Amundi S&P 500 Equal Weight ESG UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: IE000LAP5Z18
+  wkn: A3DH0B
+  yahoo: WELE.DE
+- id: SXR1
+  name: iShares VII PLC - iShares Core MSCI Pac ex-Jpn ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00B52MJY50
+  wkn: A0YEDR
+  yahoo: SXR1.DE
+- id: QDVI
+  name: iShares Edge MSCI USA Value Factor UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BD1F4M44
+  wkn: A2AP35
+  yahoo: QDVI.DE
+- id: H4Z3
+  name: HSBC MSCI Emerging Markets UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE000KCS7J59
+  wkn: A3DN5N
+  yahoo: H4Z3.DE
+- id: PRAB
+  name: Amundi Prime Euro Government Bond 0-1Y UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: LU2233156582
+  wkn: A2QEUJ
+  yahoo: PRAB.DE
+- id: L8I3
+  name: Amundi EUR Overnight Return UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: FR0010510800
+  wkn: LYX0B6
+  yahoo: L8I3.DE
+- id: IBB1
+  name: iShares $ Treasury Bond 7-10yr UCITS ETF EUR Hedged (Dist)
+  market: xetra
+  kind: etf
+  isin: IE00BGPP6697
+  wkn: A2PDTS
+  yahoo: IBB1.DE
+- id: 4COP
+  name: Global X Copper Miners UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE0003Z9E2Y3
+  wkn: A3C7FZ
+  yahoo: 4COP.DE
+- id: VVMX
+  name: VanEck Rare Earth and Strategic Metals UCITS ETF A USD Acc
+  market: xetra
+  kind: etf
+  isin: IE0002PG6CA6
+  wkn: A3CRL9
+  yahoo: VVMX.DE
+- id: F50A
+  name: Amundi Prime Global UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: IE0009DRDY20
+  wkn: ETF210
+  yahoo: F50A.DE
+- id: XDEM
+  name: Xtrackers MSCI World Momentum UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: IE00BL25JP72
+  wkn: A1103G
+  yahoo: XDEM.DE
 - id: D5BG
   name: Xtrackers II EUR Corporate Bond UCITS ETF 1C
   market: xetra
@@ -3320,34 +3110,34 @@ instruments:
   isin: LU0478205379
   wkn: DBX0EY
   yahoo: D5BG.DE
-- id: IQQ0
-  name: iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc)
+- id: OM3F
+  name: iShares € Corp Bond ESG SRI UCITS ETF EUR (Dist)
   market: xetra
   kind: etf
-  isin: IE00B8FHGS14
-  wkn: A1J781
-  yahoo: IQQ0.DE
-- id: EQQX
-  name: Invesco NASDAQ-100 Swap UCITS ETF Acc
+  isin: IE00BYZTVT56
+  wkn: A142NT
+  yahoo: OM3F.DE
+- id: EXXW
+  name: iShares Dow Jones Asia Pacific Select Dividend 50 UCITS ETF (DE)
   market: xetra
   kind: etf
-  isin: IE00BNRQM384
-  wkn: A2QMHS
-  yahoo: EQQX.DE
-- id: XCHA
-  name: Xtrackers CSI300 Swap UCITS ETF 1C
+  isin: DE000A0H0744
+  wkn: A0H074
+  yahoo: EXXW.DE
+- id: XDEE
+  name: Xtrackers S&P 500 Equal Weight UCITS ETF 2C EUR Hedged
   market: xetra
   kind: etf
-  isin: LU0779800910
-  wkn: DBX0M2
-  yahoo: XCHA.DE
-- id: XDJP
-  name: Xtrackers Nikkei 225 UCITS ETF 1D
+  isin: IE0002EI5AG0
+  wkn: DBX0P9
+  yahoo: XDEE.DE
+- id: ASWC
+  name: HANetf ICAV - Future of Defence UCITS ETF - Accumulating
   market: xetra
   kind: etf
-  isin: LU0839027447
-  wkn: DBX0NJ
-  yahoo: XDJP.DE
+  isin: IE000OJ5TQP4
+  wkn: A3EB9T
+  yahoo: ASWC.DE
 - id: WEBA
   name: Amundi US Tech 100 Equal Weight UCITS ETF DR USD Income
   market: xetra
@@ -3355,20 +3145,27 @@ instruments:
   isin: IE000Y9MG996
   wkn: ETF026
   yahoo: WEBA.DE
-- id: QDVS
-  name: iShares MSCI EM SRI UCITS ETF USD (Acc)
+- id: G2XJ
+  name: VanEck Junior Gold Miners UCITS ETF
   market: xetra
   kind: etf
-  isin: IE00BYVJRP78
-  wkn: A2AFCZ
-  yahoo: QDVS.DE
-- id: EXV8
-  name: iShares STOXX Europe 600 Construction & Materials UCITS ETF (DE)
+  isin: IE00BQQP9G91
+  wkn: A12CCM
+  yahoo: G2XJ.DE
+- id: WEBH
+  name: Amundi Core MSCI USA UCITS ETF Acc
   market: xetra
   kind: etf
-  isin: DE000A0H08F7
-  wkn: A0H08F
-  yahoo: EXV8.DE
+  isin: IE000FSN19U2
+  wkn: ETF154
+  yahoo: WEBH.DE
+- id: 2B78
+  name: iShares Healthcare Innovation UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BYZK4776
+  wkn: A2ANH2
+  yahoo: 2B78.DE
 - id: XSMI
   name: Xtrackers Switzerland UCITS ETF 1D
   market: xetra
@@ -3376,6 +3173,48 @@ instruments:
   isin: LU0274221281
   wkn: DBX1SM
   yahoo: XSMI.DE
+- id: ANAV
+  name: BNP PARIBAS EASY II Nasdaq 100 UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE000QDFFK00
+  wkn: A3DXEB
+  yahoo: ANAV.DE
+- id: LYY8
+  name: Amundi LevDax Daily (2x) leveraged UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: LU0252634307
+  wkn: LYX0AD
+  yahoo: LYY8.DE
+- id: JGPI
+  name: JPM Global Equity Premium Income Active UCITS ETF - USD (dist)
+  market: xetra
+  kind: etf
+  isin: IE0003UVYC20
+  wkn: A3EHRE
+  yahoo: JGPI.DE
+- id: XCHA
+  name: Xtrackers CSI300 Swap UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0779800910
+  wkn: DBX0M2
+  yahoo: XCHA.DE
+- id: SPYD
+  name: State Street SPDR S&P US Dividend Aristocrats UCITS ETF Dis
+  market: xetra
+  kind: etf
+  isin: IE00B6YX5D40
+  wkn: A1JKS0
+  yahoo: SPYD.DE
+- id: XDJP
+  name: Xtrackers Nikkei 225 UCITS ETF 1D
+  market: xetra
+  kind: etf
+  isin: LU0839027447
+  wkn: DBX0NJ
+  yahoo: XDJP.DE
 - id: XDWS
   name: Xtrackers MSCI World Consumer Staples UCITS ETF 1C
   market: xetra
@@ -3383,41 +3222,13 @@ instruments:
   isin: IE00BM67HN09
   wkn: A113FG
   yahoo: XDWS.DE
-- id: LYP5
-  name: Amundi Core S&P 500 Swap UCITS ETF Acc
+- id: EL4B
+  name: Deka EURO STOXX 50 UCITS ETF
   market: xetra
   kind: etf
-  isin: LU1135865084
-  wkn: LYX0Q9
-  yahoo: LYP5.DE
-- id: LDGL
-  name: L&G Global Quality Dividends UCITS ETF - USD Distributing ETF
-  market: xetra
-  kind: etf
-  isin: IE0005AJA0P1
-  wkn: A41L70
-  yahoo: LDGL.DE
-- id: IUSC
-  name: iShares MSCI EM Latin America UCITS ETF USD (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00B27YCK28
-  wkn: A0NA45
-  yahoo: IUSC.DE
-- id: VGLD
-  name: Vanguard Funds PLC - Vanguard FTSE Global All-Cap UCITS ETF USD Dist
-  market: xetra
-  kind: etf
-  isin: IE000CVUM3N6
-  wkn: A42B1N
-  yahoo: VGLD.DE
-- id: ICGA
-  name: iShares MSCI China UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE00BJ5JPG56
-  wkn: A2PGQN
-  yahoo: ICGA.DE
+  isin: DE000ETFL029
+  wkn: ETFL02
+  yahoo: EL4B.DE
 - id: IQQQ
   name: iShares Global Water UCITS ETF USD (Dist)
   market: xetra
@@ -3425,34 +3236,83 @@ instruments:
   isin: IE00B1TXK627
   wkn: A0MM0S
   yahoo: IQQQ.DE
-- id: SXR4
-  name: iShares VII PLC - iShares MSCI USA ETF USD Acc
+- id: VNRA
+  name: Vanguard FTSE North America UCITS ETF USD Accumulation
   market: xetra
   kind: etf
-  isin: IE00B52SFT06
-  wkn: A0YEDU
-  yahoo: SXR4.DE
-- id: AUM5
-  name: Amundi Index Solutions - Amundi S&P 500 Swap UCITS ETF EUR Acc
+  isin: IE00BK5BQW10
+  wkn: A2PLBJ
+  yahoo: VNRA.DE
+- id: EL42
+  name: Deka MSCI Europe UCITS ETF
   market: xetra
   kind: etf
-  isin: LU1681048804
-  wkn: A2H573
-  yahoo: AUM5.DE
-- id: CD91
-  name: Amundi Index Solutions - Amundi Gold Miners UCITS ETF USD Distributing
+  isin: DE000ETFL284
+  wkn: ETFL28
+  yahoo: EL42.DE
+- id: EUN2
+  name: iShares Core EURO STOXX 50 UCITS ETF EUR (Dist)
   market: xetra
   kind: etf
-  isin: LU2611731824
-  wkn: ETF191
-  yahoo: CD91.DE
-- id: WEBG
-  name: Amundi Prime All Country World UCITS ETF Inc
+  isin: IE0008471009
+  wkn: '935927'
+  yahoo: EUN2.DE
+- id: XZW0
+  name: Xtrackers MSCI World ESG UCITS ETF 1C
   market: xetra
   kind: etf
-  isin: IE0009HF1MK9
-  wkn: ETF150
-  yahoo: WEBG.DE
+  isin: IE00BZ02LR44
+  wkn: A2AQST
+  yahoo: XZW0.DE
+- id: EXSI
+  name: iShares EURO STOXX UCITS ETF (DE)
+  market: xetra
+  kind: etf
+  isin: DE000A0D8Q07
+  wkn: A0D8Q0
+  yahoo: EXSI.DE
+- id: IQQ0
+  name: iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00B8FHGS14
+  wkn: A1J781
+  yahoo: IQQ0.DE
+- id: IQQW
+  name: iShares MSCI World UCITS ETF USD (Dist)
+  market: xetra
+  kind: etf
+  isin: IE00B0M62Q58
+  wkn: A0HGV0
+  yahoo: IQQW.DE
+- id: EL4A
+  name: Deka DAX UCITS ETF
+  market: xetra
+  kind: etf
+  isin: DE000ETFL011
+  wkn: ETFL01
+  yahoo: EL4A.DE
+- id: XAMB
+  name: Amundi MSCI World SRI Climate Net Zero Ambition PAB UCITS ETF EUR Acc
+  market: xetra
+  kind: etf
+  isin: IE000Y77LGG9
+  wkn: ETF143
+  yahoo: XAMB.DE
+- id: IQQF
+  name: iShares MSCI AC Far East ex-Japan UCITS ETF USD (Dist)
+  market: xetra
+  kind: etf
+  isin: IE00B0M63730
+  wkn: A0HGV9
+  yahoo: IQQF.DE
+- id: ICGA
+  name: iShares MSCI China UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00BJ5JPG56
+  wkn: A2PGQN
+  yahoo: ICGA.DE
 - id: C001
   name: Amundi Core DAX UCITS ETF Dist
   market: xetra
@@ -3467,76 +3327,20 @@ instruments:
   isin: IE00B0M63391
   wkn: A0HGWD
   yahoo: IQQK.DE
-- id: XFFE
-  name: Xtrackers II USD Overnight Rate Swap UCITS ETF 1C
+- id: EQQX
+  name: Invesco NASDAQ-100 Swap UCITS ETF Acc
   market: xetra
   kind: etf
-  isin: LU0321465469
-  wkn: DBX0A0
-  yahoo: XFFE.DE
-- id: EUN2
-  name: iShares Core EURO STOXX 50 UCITS ETF EUR (Dist)
+  isin: IE00BNRQM384
+  wkn: A2QMHS
+  yahoo: EQQX.DE
+- id: AYEW
+  name: iShares MSCI World Information Technology Sector Advanced UCITS ETF USD Inc
   market: xetra
   kind: etf
-  isin: IE0008471009
-  wkn: '935927'
-  yahoo: EUN2.DE
-- id: EXSI
-  name: iShares EURO STOXX UCITS ETF (DE)
-  market: xetra
-  kind: etf
-  isin: DE000A0D8Q07
-  wkn: A0D8Q0
-  yahoo: EXSI.DE
-- id: XDEB
-  name: Xtrackers MSCI World Minimum Volatility UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BL25JN58
-  wkn: A1103F
-  yahoo: XDEB.DE
-- id: EL4A
-  name: Deka DAX UCITS ETF
-  market: xetra
-  kind: etf
-  isin: DE000ETFL011
-  wkn: ETFL01
-  yahoo: EL4A.DE
-- id: FWIA
-  name: Invesco FTSE All-World UCITS ETF USD Accumulation
-  market: xetra
-  kind: etf
-  isin: IE000716YHJ7
-  wkn: A3D7QX
-  yahoo: FWIA.DE
-- id: QDVW
-  name: iShares MSCI World Quality Dividend Advanced UCITS ETF USD (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00BYYHSQ67
-  wkn: A2DRG5
-  yahoo: QDVW.DE
-- id: LYY8
-  name: Amundi LevDax Daily (2x) leveraged UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: LU0252634307
-  wkn: LYX0AD
-  yahoo: LYY8.DE
-- id: DBPK
-  name: Xtrackers S&P 500 2x Inverse Daily Swap UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0411078636
-  wkn: DBX0B6
-  yahoo: DBPK.DE
-- id: QDVH
-  name: iShares S&P 500 Financials Sector UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00B4JNQZ49
-  wkn: A142NY
-  yahoo: QDVH.DE
+  isin: IE00BJ5JNY98
+  wkn: A2PHCC
+  yahoo: AYEW.DE
 - id: ZPRX
   name: State Street SPDR MSCI Europe Small Cap Value Weighted UCITS ETF EUR Acc
   market: xetra
@@ -3544,13 +3348,195 @@ instruments:
   isin: IE00BSPLC298
   wkn: A12HU7
   yahoo: ZPRX.DE
-- id: 84X0
-  name: iShares MSCI EM ex China UCITS ETF USD Acc
+- id: LDGL
+  name: L&G Global Quality Dividends UCITS ETF - USD Distributing ETF
   market: xetra
   kind: etf
-  isin: IE00BMG6Z448
-  wkn: A2QAFK
-  yahoo: 84X0.DE
+  isin: IE0005AJA0P1
+  wkn: A41L70
+  yahoo: LDGL.DE
+- id: SADM
+  name: Amundi MSCI Emerging Markets ESG Selection - UCITS ETF DR (C)
+  market: xetra
+  kind: etf
+  isin: LU2109787551
+  wkn: A2PZDB
+  yahoo: SADM.DE
+- id: XD9E
+  name: Xtrackers MSCI USA UCITS ETF 2C - EUR Hedged
+  market: xetra
+  kind: etf
+  isin: IE00BG04M077
+  wkn: A2JDYV
+  yahoo: XD9E.DE
+- id: CD91
+  name: Amundi Index Solutions - Amundi Gold Miners UCITS ETF USD Distributing
+  market: xetra
+  kind: etf
+  isin: LU2611731824
+  wkn: ETF191
+  yahoo: CD91.DE
+- id: QDVS
+  name: iShares MSCI EM SRI UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BYVJRP78
+  wkn: A2AFCZ
+  yahoo: QDVS.DE
+- id: XFFE
+  name: Xtrackers II USD Overnight Rate Swap UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0321465469
+  wkn: DBX0A0
+  yahoo: XFFE.DE
+- id: IPRE
+  name: iShares European Property Yield UCITS ETF EUR (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BGDQ0L74
+  wkn: A2N8FS
+  yahoo: IPRE.DE
+- id: DBPD
+  name: Xtrackers ShortDAX x2 Daily Swap UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0411075020
+  wkn: DBX0BY
+  yahoo: DBPD.DE
+- id: GERD
+  name: L&G Gerd Kommer Multifactor Equity UCITS ETF USD Accumulating
+  market: xetra
+  kind: etf
+  isin: IE0001UQQ933
+  wkn: WELT0A
+  yahoo: GERD.DE
+- id: SXR4
+  name: iShares VII PLC - iShares MSCI USA ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00B52SFT06
+  wkn: A0YEDU
+  yahoo: SXR4.DE
+- id: WEBG
+  name: Amundi Prime All Country World UCITS ETF Inc
+  market: xetra
+  kind: etf
+  isin: IE0009HF1MK9
+  wkn: ETF150
+  yahoo: WEBG.DE
+- id: AIFS
+  name: iShares AI Infrastructure UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE000X59ZHE2
+  wkn: A40L9T
+  yahoo: AIFS.DE
+- id: QDVW
+  name: iShares MSCI World Quality Dividend Advanced UCITS ETF USD (Dist)
+  market: xetra
+  kind: etf
+  isin: IE00BYYHSQ67
+  wkn: A2DRG5
+  yahoo: QDVW.DE
+- id: ZPRG
+  name: State Street SPDR S&P Global Dividend Aristocrats UCITS ETF
+  market: xetra
+  kind: etf
+  isin: IE00B9CQXS71
+  wkn: A1T8GD
+  yahoo: ZPRG.DE
+- id: IBCJ
+  name: iShares MSCI Poland UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00B4M7GH52
+  wkn: A1H5UP
+  yahoo: IBCJ.DE
+- id: IUSC
+  name: iShares MSCI EM Latin America UCITS ETF USD (Dist)
+  market: xetra
+  kind: etf
+  isin: IE00B27YCK28
+  wkn: A0NA45
+  yahoo: IUSC.DE
+- id: EXH5
+  name: iShares STOXX Europe 600 Insurance UCITS ETF (DE)
+  market: xetra
+  kind: etf
+  isin: DE000A0H08K7
+  wkn: A0H08K
+  yahoo: EXH5.DE
+- id: UBU9
+  name: UBS Core S&P 500 UCITS ETF USD dis
+  market: xetra
+  kind: etf
+  isin: IE00B7K93397
+  wkn: A1JVB5
+  yahoo: UBU9.DE
+- id: XDEB
+  name: Xtrackers MSCI World Minimum Volatility UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: IE00BL25JN58
+  wkn: A1103F
+  yahoo: XDEB.DE
+- id: LYP5
+  name: Amundi Core S&P 500 Swap UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: LU1135865084
+  wkn: LYX0Q9
+  yahoo: LYP5.DE
+- id: VGVF
+  name: Vanguard FTSE Developed World UCITS ETF USD Accumulation
+  market: xetra
+  kind: etf
+  isin: IE00BK5BQV03
+  wkn: A2PLS9
+  yahoo: VGVF.DE
+- id: VGLD
+  name: Vanguard Funds PLC - Vanguard FTSE Global All-Cap UCITS ETF USD Dist
+  market: xetra
+  kind: etf
+  isin: IE000CVUM3N6
+  wkn: A42B1N
+  yahoo: VGLD.DE
+- id: EXV4
+  name: iShares STOXX Europe 600 Health Care UCITS ETF (DE)
+  market: xetra
+  kind: etf
+  isin: DE000A0Q4R36
+  wkn: A0Q4R3
+  yahoo: EXV4.DE
+- id: AMEM
+  name: Amundi Index Solutions - Amundi MSCI Emerging Markets Swap UCITS ETF EUR Acc
+  market: xetra
+  kind: etf
+  isin: LU1681045370
+  wkn: A2H58J
+  yahoo: AMEM.DE
+- id: FWIA
+  name: Invesco FTSE All-World UCITS ETF USD Accumulation
+  market: xetra
+  kind: etf
+  isin: IE000716YHJ7
+  wkn: A3D7QX
+  yahoo: FWIA.DE
+- id: 3SUE
+  name: iShares MSCI World Consumer Staples Sector Advanced UCITS ETF USD Inc
+  market: xetra
+  kind: etf
+  isin: IE00BJ5JP329
+  wkn: A2PHCH
+  yahoo: 3SUE.DE
+- id: EXH4
+  name: iShares STOXX Europe 600 Industrial Goods & Services UCITS ETF (DE)
+  market: xetra
+  kind: etf
+  isin: DE000A0H08J9
+  wkn: A0H08J
+  yahoo: EXH4.DE
 - id: V50A
   name: Amundi Core EURO STOXX 50 UCITS ETF EUR Acc
   market: xetra
@@ -3558,6 +3544,13 @@ instruments:
   isin: LU1681047236
   wkn: A2H59L
   yahoo: V50A.DE
+- id: VECA
+  name: Vanguard EUR Corporate Bond UCITS ETF EUR Accumulation
+  market: xetra
+  kind: etf
+  isin: IE00BGYWT403
+  wkn: A2PA8G
+  yahoo: VECA.DE
 - id: EQQB
   name: Invesco EQQQ NASDAQ-100 UCITS ETF Acc
   market: xetra
@@ -3572,55 +3565,6 @@ instruments:
   isin: IE000R4ZNTN3
   wkn: A40X3Z
   yahoo: IXUA.DE
-- id: MWOE
-  name: Amundi Core MSCI World UCITS ETF Dist
-  market: xetra
-  kind: etf
-  isin: IE000CNSFAR2
-  wkn: A3DH0A
-  yahoo: MWOE.DE
-- id: VECA
-  name: Vanguard EUR Corporate Bond UCITS ETF EUR Accumulation
-  market: xetra
-  kind: etf
-  isin: IE00BGYWT403
-  wkn: A2PA8G
-  yahoo: VECA.DE
-- id: DBXW
-  name: Xtrackers MSCI World Swap UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0274208692
-  wkn: DBX1MW
-  yahoo: DBXW.DE
-- id: 3SUE
-  name: iShares MSCI World Consumer Staples Sector Advanced UCITS ETF USD Inc
-  market: xetra
-  kind: etf
-  isin: IE00BJ5JP329
-  wkn: A2PHCH
-  yahoo: 3SUE.DE
-- id: EXSH
-  name: iShares STOXX Europe Select Dividend 30 UCITS ETF (DE)
-  market: xetra
-  kind: etf
-  isin: DE0002635299
-  wkn: '263529'
-  yahoo: EXSH.DE
-- id: ESIN
-  name: iShares MSCI Europe Industrials Sector UCITS ETF EUR Acc
-  market: xetra
-  kind: etf
-  isin: IE00BMW42520
-  wkn: A2QBZ6
-  yahoo: ESIN.DE
-- id: XMLD
-  name: L&G Artificial Intelligence UCITS ETF
-  market: xetra
-  kind: etf
-  isin: IE00BK5BCD43
-  wkn: A2PM50
-  yahoo: XMLD.DE
 - id: QDVF
   name: iShares S&P 500 Energy Sector UCITS ETF USD (Acc)
   market: xetra
@@ -3628,69 +3572,13 @@ instruments:
   isin: IE00B42NKQ00
   wkn: A142NX
   yahoo: QDVF.DE
-- id: EXV4
-  name: iShares STOXX Europe 600 Health Care UCITS ETF (DE)
+- id: EXI2
+  name: iShares Dow Jones Global Titans 50 UCITS ETF (DE)
   market: xetra
   kind: etf
-  isin: DE000A0Q4R36
-  wkn: A0Q4R3
-  yahoo: EXV4.DE
-- id: EXH5
-  name: iShares STOXX Europe 600 Insurance UCITS ETF (DE)
-  market: xetra
-  kind: etf
-  isin: DE000A0H08K7
-  wkn: A0H08K
-  yahoo: EXH5.DE
-- id: 2B7D
-  name: iShares S&P 500 Consumer Staples Sector UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00B40B8R38
-  wkn: A142NW
-  yahoo: 2B7D.DE
-- id: DBX5
-  name: Xtrackers MSCI Taiwan UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0292109187
-  wkn: DBX1MT
-  yahoo: DBX5.DE
-- id: EMXC
-  name: Amundi MSCI Emerging Ex China Swap UCITS ETF Acc
-  market: xetra
-  kind: etf
-  isin: LU2009202107
-  wkn: LYX99G
-  yahoo: EMXC.DE
-- id: XRS2
-  name: Xtrackers Russell 2000 UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BJZ2DD79
-  wkn: A1XEJT
-  yahoo: XRS2.DE
-- id: ESP0
-  name: VanEck Video Gaming and eSports UCITS ETF A USD
-  market: xetra
-  kind: etf
-  isin: IE00BYWQWR46
-  wkn: A2PLDF
-  yahoo: ESP0.DE
-- id: DXS3
-  name: Xtrackers S&P 500 Inverse Daily Swap UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0322251520
-  wkn: DBX1AC
-  yahoo: DXS3.DE
-- id: XDW0
-  name: Xtrackers MSCI World Energy UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BM67HM91
-  wkn: A113FF
-  yahoo: XDW0.DE
+  isin: DE0006289382
+  wkn: '628938'
+  yahoo: EXI2.DE
 - id: XG01
   name: Xtrackers II Germany Government Bond 0-1 UCITS ETF 1C
   market: xetra
@@ -3698,13 +3586,13 @@ instruments:
   isin: LU2641054551
   wkn: DBX0T8
   yahoo: XG01.DE
-- id: DBPD
-  name: Xtrackers ShortDAX x2 Daily Swap UCITS ETF 1C
+- id: XRS2
+  name: Xtrackers Russell 2000 UCITS ETF 1C
   market: xetra
   kind: etf
-  isin: LU0411075020
-  wkn: DBX0BY
-  yahoo: DBPD.DE
+  isin: IE00BJZ2DD79
+  wkn: A1XEJT
+  yahoo: XRS2.DE
 - id: SPYW
   name: State Street SPDR S&P Euro Dividend Aristocrats UCITS ETF
   market: xetra
@@ -3712,125 +3600,13 @@ instruments:
   isin: IE00B5M1WJ87
   wkn: A1JT1B
   yahoo: SPYW.DE
-- id: CBRS
-  name: First Trust Nasdaq Cybersecurity UCITS ETF Class A USD Accumulation
+- id: EXV8
+  name: iShares STOXX Europe 600 Construction & Materials UCITS ETF (DE)
   market: xetra
   kind: etf
-  isin: IE00BF16M727
-  wkn: A2P4HV
-  yahoo: CBRS.DE
-- id: UDIV
-  name: Global X SuperDividend UCITS ETF USD Dis
-  market: xetra
-  kind: etf
-  isin: IE00077FRP95
-  wkn: A3DEKS
-  yahoo: UDIV.DE
-- id: 6AQQ
-  name: Amundi Index Solutions - Amundi Nasdaq-100 Swap ETF EUR Acc
-  market: xetra
-  kind: etf
-  isin: LU1681038243
-  wkn: A2H577
-  yahoo: 6AQQ.DE
-- id: JREM
-  name: JPMorgan ETFs (Ireland) ICAV - Global Emerging Markets Research Enh Idx Eq Active UCITS ETF USD Acc
-  market: xetra
-  kind: etf
-  isin: IE00BF4G6Z54
-  wkn: A2DWM5
-  yahoo: JREM.DE
-- id: EXH4
-  name: iShares STOXX Europe 600 Industrial Goods & Services UCITS ETF (DE)
-  market: xetra
-  kind: etf
-  isin: DE000A0H08J9
-  wkn: A0H08J
-  yahoo: EXH4.DE
-- id: H4ZZ
-  name: HSBC EURO STOXX 50 UCITS ETF EUR (Acc)
-  market: xetra
-  kind: etf
-  isin: IE000MWUQBJ0
-  wkn: A3DN5E
-  yahoo: H4ZZ.DE
-- id: XZMU
-  name: Xtrackers MSCI USA ESG UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: IE00BFMNPS42
-  wkn: A2JHSH
-  yahoo: XZMU.DE
-- id: JREU
-  name: JPMorgan ETFs (Ireland) ICAV - US Research Enhanced Index Equity Active UCITS ETF - USD (acc)
-  market: xetra
-  kind: etf
-  isin: IE00BF4G7076
-  wkn: A2DWM7
-  yahoo: JREU.DE
-- id: SECA
-  name: iShares € Govt Bond Climate UCITS ETF EUR (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BLDGH553
-  wkn: A2P2A7
-  yahoo: SECA.DE
-- id: IUS2
-  name: iShares S&P U.S. Banks ETF
-  market: xetra
-  kind: etf
-  isin: IE00BD3V0B10
-  wkn: A2JHXR
-  yahoo: IUS2.DE
-- id: EDM4
-  name: iShares MSCI EMU CTB Enhanced ESG UCITS ETF EUR Acc
-  market: xetra
-  kind: etf
-  isin: IE00BHZPJ015
-  wkn: A2PCB1
-  yahoo: EDM4.DE
-- id: AMEI
-  name: Amundi MSCI Emerging Markets SRI Climate Paris Aligned - UCITS ETF DR (C)
-  market: xetra
-  kind: etf
-  isin: LU1861138961
-  wkn: A2JSDD
-  yahoo: AMEI.DE
-- id: EUNS
-  name: iShares € Corp Bond ex-Financials 1-5yr ESG SRI UCITS ETF EUR (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00B4L5ZY03
-  wkn: A0RPWP
-  yahoo: EUNS.DE
-- id: EXS2
-  name: iShares TecDAX UCITS ETF (DE)
-  market: xetra
-  kind: etf
-  isin: DE0005933972
-  wkn: '593397'
-  yahoo: EXS2.DE
-- id: QDVA
-  name: iShares Edge MSCI USA Momentum Factor UCITS ETF USD (Acc)
-  market: xetra
-  kind: etf
-  isin: IE00BD1F4N50
-  wkn: A2AP36
-  yahoo: QDVA.DE
-- id: 6TVM
-  name: Amundi Core S&P 500 Swap UCITS ETF USD Dist
-  market: xetra
-  kind: etf
-  isin: LU0496786657
-  wkn: LYX0FZ
-  yahoo: 6TVM.DE
-- id: UEF5
-  name: UBS MSCI EM Socially Responsible UCITS ETF USD dis
-  market: xetra
-  kind: etf
-  isin: LU1048313891
-  wkn: A110QD
-  yahoo: UEF5.DE
+  isin: DE000A0H08F7
+  wkn: A0H08F
+  yahoo: EXV8.DE
 - id: WEBD
   name: Amundi MSCI USA SRI Climate Paris Aligned UCITS ETF Acc
   market: xetra
@@ -3838,6 +3614,146 @@ instruments:
   isin: IE000R85HL30
   wkn: ETF134
   yahoo: WEBD.DE
+- id: EUNS
+  name: iShares € Corp Bond ex-Financials 1-5yr ESG SRI UCITS ETF EUR (Dist)
+  market: xetra
+  kind: etf
+  isin: IE00B4L5ZY03
+  wkn: A0RPWP
+  yahoo: EUNS.DE
+- id: CBRS
+  name: First Trust Nasdaq Cybersecurity UCITS ETF Class A USD Accumulation
+  market: xetra
+  kind: etf
+  isin: IE00BF16M727
+  wkn: A2P4HV
+  yahoo: CBRS.DE
+- id: EXIE
+  name: iShares STOXX Europe 600 UCITS ETF (DE) EUR (Acc)
+  market: xetra
+  kind: etf
+  isin: DE000A2QP4B6
+  wkn: A2QP4B
+  yahoo: EXIE.DE
+- id: DBXW
+  name: Xtrackers MSCI World Swap UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0274208692
+  wkn: DBX1MW
+  yahoo: DBXW.DE
+- id: XZMU
+  name: Xtrackers MSCI USA ESG UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: IE00BFMNPS42
+  wkn: A2JHSH
+  yahoo: XZMU.DE
+- id: ESP0
+  name: VanEck Video Gaming and eSports UCITS ETF A USD
+  market: xetra
+  kind: etf
+  isin: IE00BYWQWR46
+  wkn: A2PLDF
+  yahoo: ESP0.DE
+- id: EUNA
+  name: iShares Core Global Aggregate Bond UCITS ETF EUR Hedged (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BDBRDM35
+  wkn: A2H6ZT
+  yahoo: EUNA.DE
+- id: EXS2
+  name: iShares TecDAX UCITS ETF (DE)
+  market: xetra
+  kind: etf
+  isin: DE0005933972
+  wkn: '593397'
+  yahoo: EXS2.DE
+- id: MWOE
+  name: Amundi Core MSCI World UCITS ETF Dist
+  market: xetra
+  kind: etf
+  isin: IE000CNSFAR2
+  wkn: A3DH0A
+  yahoo: MWOE.DE
+- id: EDM4
+  name: iShares MSCI EMU CTB Enhanced ESG UCITS ETF EUR Acc
+  market: xetra
+  kind: etf
+  isin: IE00BHZPJ015
+  wkn: A2PCB1
+  yahoo: EDM4.DE
+- id: XDW0
+  name: Xtrackers MSCI World Energy UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: IE00BM67HM91
+  wkn: A113FF
+  yahoo: XDW0.DE
+- id: EXSH
+  name: iShares STOXX Europe Select Dividend 30 UCITS ETF (DE)
+  market: xetra
+  kind: etf
+  isin: DE0002635299
+  wkn: '263529'
+  yahoo: EXSH.DE
+- id: AUM5
+  name: Amundi Index Solutions - Amundi S&P 500 Swap UCITS ETF EUR Acc
+  market: xetra
+  kind: etf
+  isin: LU1681048804
+  wkn: A2H573
+  yahoo: AUM5.DE
+- id: CBUC
+  name: iShares MSCI USA CTB Enhanced ESG UCITS ETF EUR Hedged Acc
+  market: xetra
+  kind: etf
+  isin: IE000U7L59A3
+  wkn: A3CR2Z
+  yahoo: CBUC.DE
+- id: H4ZZ
+  name: HSBC EURO STOXX 50 UCITS ETF EUR (Acc)
+  market: xetra
+  kind: etf
+  isin: IE000MWUQBJ0
+  wkn: A3DN5E
+  yahoo: H4ZZ.DE
+- id: 84X0
+  name: iShares MSCI EM ex China UCITS ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00BMG6Z448
+  wkn: A2QAFK
+  yahoo: 84X0.DE
+- id: SECA
+  name: iShares € Govt Bond Climate UCITS ETF EUR (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BLDGH553
+  wkn: A2P2A7
+  yahoo: SECA.DE
+- id: 6TVM
+  name: Amundi Core S&P 500 Swap UCITS ETF USD Dist
+  market: xetra
+  kind: etf
+  isin: LU0496786657
+  wkn: LYX0FZ
+  yahoo: 6TVM.DE
+- id: 6AQQ
+  name: Amundi Index Solutions - Amundi Nasdaq-100 Swap ETF EUR Acc
+  market: xetra
+  kind: etf
+  isin: LU1681038243
+  wkn: A2H577
+  yahoo: 6AQQ.DE
+- id: E6BR
+  name: Lyxor Index Fund - Lyxor Stoxx Europe 600 Basic Resources UCITS ETF Dis
+  market: xetra
+  kind: etf
+  isin: LU2082996385
+  wkn: LYX04D
+  yahoo: E6BR.DE
 - id: 36BZ
   name: iShares MSCI China A UCITS ETF USD (Acc)
   market: xetra
@@ -3845,34 +3761,6 @@ instruments:
   isin: IE00BQT3WG13
   wkn: A12DPT
   yahoo: 36BZ.DE
-- id: IWLE
-  name: iShares Core MSCI World UCITS ETF EUR Hedged (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00BKBF6H24
-  wkn: A2PKSQ
-  yahoo: IWLE.DE
-- id: XUTC
-  name: Xtrackers MSCI USA Information Technology UCITS ETF 1D
-  market: xetra
-  kind: etf
-  isin: IE00BGQYRS42
-  wkn: A1W9KD
-  yahoo: XUTC.DE
-- id: IBC3
-  name: iShares Core MSCI EM IMI UCITS ETF USD (Dist)
-  market: xetra
-  kind: etf
-  isin: IE00BD45KH83
-  wkn: A2JDYF
-  yahoo: IBC3.DE
-- id: XCS6
-  name: Xtrackers MSCI China UCITS ETF 1C
-  market: xetra
-  kind: etf
-  isin: LU0514695690
-  wkn: DBX0G2
-  yahoo: XCS6.DE
 - id: EGV2
   name: Multi Units Luxembourg - Amundi Smart Overnight Return UCITS ETF Dist
   market: xetra
@@ -3880,41 +3768,69 @@ instruments:
   isin: LU2082999306
   wkn: LYX047
   yahoo: EGV2.DE
-- id: SPYM
-  name: State Street SPDR MSCI Emerging Markets UCITS ETF
+- id: ESIN
+  name: iShares MSCI Europe Industrials Sector UCITS ETF EUR Acc
   market: xetra
   kind: etf
-  isin: IE00B469F816
-  wkn: A1JJTE
-  yahoo: SPYM.DE
-- id: FVSJ
-  name: Franklin FTSE Asia ex China ex Japan UCITS ETF
+  isin: IE00BMW42520
+  wkn: A2QBZ6
+  yahoo: ESIN.DE
+- id: JREU
+  name: JPMorgan ETFs (Ireland) ICAV - US Research Enhanced Index Equity Active UCITS ETF - USD (acc)
   market: xetra
   kind: etf
-  isin: IE00BFWXDV39
-  wkn: A2JKUU
-  yahoo: FVSJ.DE
-- id: SXRU
-  name: iShares VII PLC - iShares Dow Jones Indust Avg ETF USD Acc
+  isin: IE00BF4G7076
+  wkn: A2DWM7
+  yahoo: JREU.DE
+- id: O4J0
+  name: iShares S&P 500 Equal Weight UCITS ETF USD (Acc)
   market: xetra
   kind: etf
-  isin: IE00B53L4350
-  wkn: A0YEDK
-  yahoo: SXRU.DE
-- id: AEMD
-  name: Amundi Index Solutions - Amundi Core MSCI Emerging Markets UCITS ETF EUR Distribution
+  isin: IE000MLMNYS0
+  wkn: A3DN3E
+  yahoo: O4J0.DE
+- id: EMXC
+  name: Amundi MSCI Emerging Ex China Swap UCITS ETF Acc
   market: xetra
   kind: etf
-  isin: LU1737652583
-  wkn: A2H9Q0
-  yahoo: AEMD.DE
-- id: LYSX
-  name: Amundi EURO STOXX 50 II UCITS ETF Acc
+  isin: LU2009202107
+  wkn: LYX99G
+  yahoo: EMXC.DE
+- id: UEF5
+  name: UBS MSCI EM Socially Responsible UCITS ETF USD dis
   market: xetra
   kind: etf
-  isin: FR0007054358
-  wkn: '798328'
-  yahoo: LYSX.DE
+  isin: LU1048313891
+  wkn: A110QD
+  yahoo: UEF5.DE
+- id: 2B7D
+  name: iShares S&P 500 Consumer Staples Sector UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00B40B8R38
+  wkn: A142NW
+  yahoo: 2B7D.DE
+- id: EXV3
+  name: iShares STOXX Europe 600 Technology UCITS ETF (DE) EUR dis
+  market: xetra
+  kind: etf
+  isin: DE000A0H08Q4
+  wkn: A0H08Q
+  yahoo: EXV3.DE
+- id: XCS6
+  name: Xtrackers MSCI China UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0514695690
+  wkn: DBX0G2
+  yahoo: XCS6.DE
+- id: UDIV
+  name: Global X SuperDividend UCITS ETF USD Dis
+  market: xetra
+  kind: etf
+  isin: IE00077FRP95
+  wkn: A3DEKS
+  yahoo: UDIV.DE
 - id: ESIH
   name: iShares MSCI Europe Health Care Sector UCITS ETF
   market: xetra
@@ -3922,6 +3838,90 @@ instruments:
   isin: IE00BMW42181
   wkn: A2QBZ0
   yahoo: ESIH.DE
+- id: XDDA
+  name: Xtrackers DAX UCITS ETF 1D
+  market: xetra
+  kind: etf
+  isin: LU1349386927
+  wkn: DBX0QB
+  yahoo: XDDA.DE
+- id: DBPK
+  name: Xtrackers S&P 500 2x Inverse Daily Swap UCITS ETF 1C
+  market: xetra
+  kind: etf
+  isin: LU0411078636
+  wkn: DBX0B6
+  yahoo: DBPK.DE
+- id: LYPS
+  name: Amundi Core S&P 500 Swap UCITS ETF EUR Dist
+  market: xetra
+  kind: etf
+  isin: LU0496786574
+  wkn: LYX0FS
+  yahoo: LYPS.DE
+- id: AEMD
+  name: Amundi Index Solutions - Amundi Core MSCI Emerging Markets UCITS ETF EUR Distribution
+  market: xetra
+  kind: etf
+  isin: LU1737652583
+  wkn: A2H9Q0
+  yahoo: AEMD.DE
+- id: SPYM
+  name: State Street SPDR MSCI Emerging Markets UCITS ETF
+  market: xetra
+  kind: etf
+  isin: IE00B469F816
+  wkn: A1JJTE
+  yahoo: SPYM.DE
+- id: VGEA
+  name: Vanguard EUR Eurozone Government Bond UCITS ETF EUR Accumulation
+  market: xetra
+  kind: etf
+  isin: IE00BH04GL39
+  wkn: A2PA8D
+  yahoo: VGEA.DE
+- id: IBC3
+  name: iShares Core MSCI EM IMI UCITS ETF USD (Dist)
+  market: xetra
+  kind: etf
+  isin: IE00BD45KH83
+  wkn: A2JDYF
+  yahoo: IBC3.DE
+- id: XD5E
+  name: Xtrackers MSCI EMU UCITS ETF 1D
+  market: xetra
+  kind: etf
+  isin: LU0846194776
+  wkn: DBX0GJ
+  yahoo: XD5E.DE
+- id: QDVH
+  name: iShares S&P 500 Financials Sector UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00B4JNQZ49
+  wkn: A142NY
+  yahoo: QDVH.DE
+- id: LYSX
+  name: Amundi EURO STOXX 50 II UCITS ETF Acc
+  market: xetra
+  kind: etf
+  isin: FR0007054358
+  wkn: '798328'
+  yahoo: LYSX.DE
+- id: SXRU
+  name: iShares VII PLC - iShares Dow Jones Indust Avg ETF USD Acc
+  market: xetra
+  kind: etf
+  isin: IE00B53L4350
+  wkn: A0YEDK
+  yahoo: SXRU.DE
+- id: QDVA
+  name: iShares Edge MSCI USA Momentum Factor UCITS ETF USD (Acc)
+  market: xetra
+  kind: etf
+  isin: IE00BD1F4N50
+  wkn: A2AP36
+  yahoo: QDVA.DE
 - id: PPFB
   name: iShares Physical Gold ETC
   market: xetra
@@ -3936,13 +3936,6 @@ instruments:
   isin: IE00B579F325
   wkn: A1AA5X
   yahoo: 8PSG.DE
-- id: 8PSB
-  name: Invesco Physical Silver ETC
-  market: xetra
-  kind: etf
-  isin: IE00B43VDT70
-  wkn: A1KX35
-  yahoo: 8PSB.DE
 - id: GLDA
   name: Amundi Physical Gold ETC C
   market: xetra
@@ -3950,6 +3943,13 @@ instruments:
   isin: FR0013416716
   wkn: A2UJK0
   yahoo: GLDA.DE
+- id: 8PSB
+  name: Invesco Physical Silver ETC
+  market: xetra
+  kind: etf
+  isin: IE00B43VDT70
+  wkn: A1KX35
+  yahoo: 8PSB.DE
 - id: XGDU
   name: Xtrackers IE Physical Gold ETC
   market: xetra
@@ -3978,13 +3978,6 @@ instruments:
   isin: DE000A1E0HS6
   wkn: A1E0HS
   yahoo: XAD6.DE
-- id: XAD1
-  name: Xtrackers Physical Gold EUR Hedged ETC
-  market: xetra
-  kind: etf
-  isin: DE000A1EK0G3
-  wkn: A1EK0G
-  yahoo: XAD1.DE
 - id: IGLD
   name: iShares Physical Gold EUR Hedged ETC
   market: xetra
@@ -3992,6 +3985,13 @@ instruments:
   isin: IE0009JOT9U1
   wkn: A3GX4G
   yahoo: IGLD.DE
+- id: XAD1
+  name: Xtrackers Physical Gold EUR Hedged ETC
+  market: xetra
+  kind: etf
+  isin: DE000A1EK0G3
+  wkn: A1EK0G
+  yahoo: XAD1.DE
 - id: XGDE
   name: Xtrackers IE Physical Gold EUR Hedged ETC Securities 5
   market: xetra
@@ -4027,13 +4027,6 @@ instruments:
   isin: XS2115336336
   wkn: A279KU
   yahoo: RM8U.DE
-- id: NGXS
-  name: WisdomTree Natural Gas 3x Daily Short
-  market: xetra
-  kind: etf
-  isin: XS2819843223
-  wkn: A4AGVY
-  yahoo: NGXS.DE
 - id: XSLE
   name: Xtrackers IE Physical Silver EUR Hedged ETC 4
   market: xetra
@@ -4041,6 +4034,13 @@ instruments:
   isin: DE000A2UDH55
   wkn: A2UDH5
   yahoo: XSLE.DE
+- id: NGXS
+  name: WisdomTree Natural Gas 3x Daily Short
+  market: xetra
+  kind: etf
+  isin: XS2819843223
+  wkn: A4AGVY
+  yahoo: NGXS.DE
 - id: XPPT
   name: Xtrackers ETC plc - Xtrackers IE Physical Platinum ETC 1
   market: xetra
@@ -4083,13 +4083,6 @@ instruments:
   isin: IE00BF4TWC33
   wkn: A2HH1S
   yahoo: XMWJ.DE
-- id: B4N1
-  name: ICE LOW SULPHUR GASOIL (TR) ETC
-  market: xetra
-  kind: etf
-  isin: DE000PB6D1Z6
-  wkn: PB6D1Z
-  yahoo: B4N1.DE
 - id: EWGC
   name: EUWAX Gold Core ETC
   market: xetra
@@ -4097,13 +4090,6 @@ instruments:
   isin: DE000EWG4CR2
   wkn: EWG4CR
   yahoo: EWGC.DE
-- id: SPUT
-  name: Sprott Physical Uranium ETC
-  market: xetra
-  kind: etf
-  isin: XS2937253818
-  wkn: A4A5UR
-  yahoo: SPUT.DE
 - id: 8PSA
   name: Invesco Physical Platinum ETC
   market: xetra
@@ -4118,20 +4104,13 @@ instruments:
   isin: DE000ETC0696
   wkn: ETC069
   yahoo: SGS2.DE
-- id: B4NQ
-  name: Kupfer TR ETC EUR
+- id: SPUT
+  name: Sprott Physical Uranium ETC
   market: xetra
   kind: etf
-  isin: DE000PB8C0P8
-  wkn: PB8C0P
-  yahoo: B4NQ.DE
-- id: YSLV
-  name: IncomeShares Silver+ Yield ETP
-  market: xetra
-  kind: etf
-  isin: XS3068774614
-  wkn: A4AN02
-  yahoo: YSLV.DE
+  isin: XS2937253818
+  wkn: A4A5UR
+  yahoo: SPUT.DE
 - id: B4NY
   name: RICI Enhanced Brent Crude Oil (ER) Index EUR Hedge ETC
   market: xetra
@@ -4139,20 +4118,6 @@ instruments:
   isin: DE000PZ9REB6
   wkn: PZ9REB
   yahoo: B4NY.DE
-- id: AGSE
-  name: WisdomTree Physical Silver - EUR Daily Hedged
-  market: xetra
-  kind: etf
-  isin: JE00B9GQFM16
-  wkn: A4AQTP
-  yahoo: AGSE.DE
-- id: SGS3
-  name: SG ETC NATURAL GAS FUTURE
-  market: xetra
-  kind: etf
-  isin: DE000ETC0704
-  wkn: ETC070
-  yahoo: SGS3.DE
 - id: 8PSC
   name: Invesco Physical Palladium ETC
   market: xetra
@@ -4160,6 +4125,27 @@ instruments:
   isin: IE00B4LJS984
   wkn: A1KX37
   yahoo: 8PSC.DE
+- id: SGS3
+  name: SG ETC NATURAL GAS FUTURE
+  market: xetra
+  kind: etf
+  isin: DE000ETC0704
+  wkn: ETC070
+  yahoo: SGS3.DE
+- id: YSLV
+  name: IncomeShares Silver+ Yield ETP
+  market: xetra
+  kind: etf
+  isin: XS3068774614
+  wkn: A4AN02
+  yahoo: YSLV.DE
+- id: B4NQ
+  name: Kupfer TR ETC EUR
+  market: xetra
+  kind: etf
+  isin: DE000PB8C0P8
+  wkn: PB8C0P
+  yahoo: B4NQ.DE
 - id: BNQF
   name: RICI EnhancedSM Diesel TR ETC
   market: xetra
@@ -4167,20 +4153,6 @@ instruments:
   isin: DE000PB6R1D7
   wkn: PB6R1D
   yahoo: BNQF.DE
-- id: BNQB
-  name: WTI CRUDE ÖL (TR) ETC
-  market: xetra
-  kind: etf
-  isin: DE000PS7WT17
-  wkn: PS7WT1
-  yahoo: BNQB.DE
-- id: BNQ9
-  name: HENRY HUB ERDGAS (TR) ETC
-  market: xetra
-  kind: etf
-  isin: DE000PB6GAS5
-  wkn: PB6GAS
-  yahoo: BNQ9.DE
 - id: 42GL
   name: SG ETC Gas Oil Future
   market: xetra
@@ -4188,6 +4160,20 @@ instruments:
   isin: DE000ETC0811
   wkn: ETC081
   yahoo: 42GL.DE
+- id: BNQB
+  name: WTI CRUDE ÖL (TR) ETC
+  market: xetra
+  kind: etf
+  isin: DE000PS7WT17
+  wkn: PS7WT1
+  yahoo: BNQB.DE
+- id: AGSE
+  name: WisdomTree Physical Silver - EUR Daily Hedged
+  market: xetra
+  kind: etf
+  isin: JE00B9GQFM16
+  wkn: A4AQTP
+  yahoo: AGSE.DE
 - id: XAD3
   name: Xtrackers Physical Platinum EUR Hedged ETC
   market: xetra
@@ -4202,2805 +4188,1019 @@ instruments:
   isin: XS2472195101
   wkn: A3GZU4
   yahoo: 3GLD.DE
-- id: GOOG
-  name: Alphabet Inc.
+- id: BNQ9
+  name: HENRY HUB ERDGAS (TR) ETC
+  market: xetra
+  kind: etf
+  isin: DE000PB6GAS5
+  wkn: PB6GAS
+  yahoo: BNQ9.DE
+- id: B4N1
+  name: ICE LOW SULPHUR GASOIL (TR) ETC
+  market: xetra
+  kind: etf
+  isin: DE000PB6D1Z6
+  wkn: PB6D1Z
+  yahoo: B4N1.DE
+- id: NU
+  name: Nu Holdings Ltd.
   market: us
   kind: aktie
   unit: $
-  yahoo: GOOG
-- id: SPCX
-  name: Space Exploration Technologies Corp.
+  yahoo: NU
+- id: NDAQ
+  name: Nasdaq, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: SPCX
-- id: ANT
-  name: Anthropic, PBC Class A Common Stock
+  yahoo: NDAQ
+- id: BE
+  name: Bloom Energy Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: ANT
-- id: TSM
-  name: Taiwan Semiconductor Manufacturing Company Limited
+  yahoo: BE
+- id: WPM
+  name: Wheaton Precious Metals Corp.
   market: us
   kind: aktie
   unit: $
-  yahoo: TSM
-- id: BRK-A
-  name: Berkshire Hathaway Inc.
+  yahoo: WPM
+- id: NUE
+  name: Nucor Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: BRK-A
-- id: SKHY
-  name: SK hynix Inc.
+  yahoo: NUE
+- id: EW
+  name: Edwards Lifesciences Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: SKHY
-- id: PANW
-  name: Palo Alto Networks, Inc.
+  yahoo: EW
+- id: MPLX
+  name: MPLX LP
   market: us
   kind: aktie
   unit: $
-  yahoo: PANW
-- id: JPM-PC
-  name: JPMorgan Chase & Co.
+  yahoo: MPLX
+- id: OKE
+  name: ONEOK, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: JPM-PC
-- id: ANET
-  name: Arista Networks, Inc.
+  yahoo: OKE
+- id: D
+  name: Dominion Energy, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ANET
-- id: NVS
-  name: Novartis AG
+  yahoo: D
+- id: BDX
+  name: Becton, Dickinson and Company
   market: us
   kind: aktie
   unit: $
-  yahoo: NVS
-- id: AZN
-  name: AstraZeneca PLC
+  yahoo: BDX
+- id: IDXX
+  name: IDEXX Laboratories, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: AZN
-- id: CRWD
-  name: CrowdStrike Holdings, Inc.
+  yahoo: IDXX
+- id: LITE
+  name: Lumentum Holdings Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: CRWD
-- id: SHEL
-  name: Shell plc
+  yahoo: LITE
+- id: O
+  name: Realty Income Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: SHEL
-- id: HSBC
-  name: HSBC Holdings plc
+  yahoo: O
+- id: PCAR
+  name: PACCAR Inc
   market: us
   kind: aktie
   unit: $
-  yahoo: HSBC
-- id: LRCX
-  name: Lam Research Corporation
+  yahoo: PCAR
+- id: RBLX
+  name: Roblox Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: LRCX
-- id: RY
-  name: Royal Bank of Canada
+  yahoo: RBLX
+- id: DAL
+  name: Delta Air Lines, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: RY
-- id: TM
-  name: Toyota Motor Corporation
+  yahoo: DAL
+- id: AME
+  name: AMETEK, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: TM
-- id: BML-PG
-  name: Bank of America Corporation
+  yahoo: AME
+- id: IMO
+  name: Imperial Oil Limited
   market: us
   kind: aktie
   unit: $
-  yahoo: BML-PG
-- id: DELL
-  name: Dell Technologies Inc.
+  yahoo: IMO
+- id: HONA
+  name: Honeywell Aerospace Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: DELL
-- id: GEV
-  name: GE Vernova Inc.
+  yahoo: HONA
+- id: GRMN
+  name: Garmin Ltd.
   market: us
   kind: aktie
   unit: $
-  yahoo: GEV
-- id: MUFG
-  name: Mitsubishi UFJ Financial Group, Inc.
+  yahoo: GRMN
+- id: DEO
+  name: Diageo plc
   market: us
   kind: aktie
   unit: $
-  yahoo: MUFG
-- id: BABA
-  name: Alibaba Group Holding Limited
+  yahoo: DEO
+- id: OXY
+  name: Occidental Petroleum Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: BABA
-- id: AXP
-  name: American Express Company
+  yahoo: OXY
+- id: KEYS
+  name: Keysight Technologies, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: AXP
-- id: KLAC
-  name: KLA Corporation
+  yahoo: KEYS
+- id: HUM
+  name: Humana Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: KLAC
-- id: APH
-  name: Amphenol Corporation
+  yahoo: HUM
+- id: A
+  name: Agilent Technologies, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: APH
-- id: BHP
-  name: BHP Group Limited
+  yahoo: A
+- id: SRE
+  name: Sempra
   market: us
   kind: aktie
   unit: $
-  yahoo: BHP
-- id: WELL
-  name: Welltower Inc.
+  yahoo: SRE
+- id: ONC
+  name: BeOne Medicines AG
   market: us
   kind: aktie
   unit: $
-  yahoo: WELL
-- id: C
-  name: Citigroup Inc.
+  yahoo: ONC
+- id: FANG
+  name: Diamondback Energy, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: C
-- id: ADI
-  name: Analog Devices, Inc.
+  yahoo: FANG
+- id: XEL
+  name: Xcel Energy Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ADI
-- id: TMUS
-  name: T-Mobile US, Inc.
+  yahoo: XEL
+- id: TFC
+  name: Truist Financial Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: TMUS
-- id: TD
-  name: The Toronto-Dominion Bank
+  yahoo: TFC
+- id: LHX
+  name: L3Harris Technologies, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: TD
-- id: NEE
-  name: NextEra Energy, Inc.
+  yahoo: LHX
+- id: ETR
+  name: Entergy Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: NEE
-- id: BLK
-  name: BlackRock, Inc.
+  yahoo: ETR
+- id: CCEP
+  name: Coca-Cola Europacific Partners PLC
   market: us
   kind: aktie
   unit: $
-  yahoo: BLK
-- id: NVO
-  name: Novo Nordisk A/S
+  yahoo: CCEP
+- id: UI
+  name: Ubiquiti Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: NVO
-- id: DE
-  name: Deere & Company
+  yahoo: UI
+- id: F
+  name: Ford Motor Company
   market: us
   kind: aktie
   unit: $
-  yahoo: DE
-- id: UNP
-  name: Union Pacific Corporation
+  yahoo: F
+- id: COHR
+  name: Coherent Corp.
   market: us
   kind: aktie
   unit: $
-  yahoo: UNP
-- id: DHR
-  name: Danaher Corporation
+  yahoo: COHR
+- id: VST
+  name: Vistra Corp.
   market: us
   kind: aktie
   unit: $
-  yahoo: DHR
-- id: APP
-  name: AppLovin Corporation
+  yahoo: VST
+- id: DVN
+  name: Devon Energy Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: APP
-- id: SCHW
-  name: The Charles Schwab Corporation
+  yahoo: DVN
+- id: FNV
+  name: Franco-Nevada Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: SCHW
-- id: WFC-PL
-  name: Wells Fargo & Company
+  yahoo: FNV
+- id: VTR
+  name: Ventas, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: WFC-PL
-- id: MRVL
-  name: Marvell Technology, Inc.
+  yahoo: VTR
+- id: WAB
+  name: Westinghouse Air Brake Technologies Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: MRVL
-- id: COP
-  name: ConocoPhillips
+  yahoo: WAB
+- id: AZO
+  name: AutoZone, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: COP
-- id: TJX
-  name: The TJX Companies, Inc.
+  yahoo: AZO
+- id: BKR
+  name: Baker Hughes Company
   market: us
   kind: aktie
   unit: $
-  yahoo: TJX
-- id: SONY
-  name: Sony Group Corporation
+  yahoo: BKR
+- id: CVE
+  name: Cenovus Energy Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: SONY
-- id: HDB
-  name: HDFC Bank Limited
+  yahoo: CVE
+- id: INFY
+  name: Infosys Limited
   market: us
   kind: aktie
   unit: $
-  yahoo: HDB
-- id: BUD
-  name: Anheuser-Busch InBev SA/NV
+  yahoo: INFY
+- id: KDP
+  name: Keurig Dr Pepper Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: BUD
-- id: STX
-  name: Seagate Technology Holdings plc
+  yahoo: KDP
+- id: TEVA
+  name: Teva Pharmaceutical Industries Limited
   market: us
   kind: aktie
   unit: $
-  yahoo: STX
-- id: FTNT
-  name: Fortinet, Inc.
+  yahoo: TEVA
+- id: P
+  name: Everpure, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: FTNT
-- id: UL
-  name: Unilever PLC
+  yahoo: P
+- id: SE
+  name: Sea Limited
   market: us
   kind: aktie
   unit: $
-  yahoo: UL
-- id: WDC
-  name: Western Digital Corporation
+  yahoo: SE
+- id: CMG
+  name: Chipotle Mexican Grill, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: WDC
-- id: SMFG
-  name: Sumitomo Mitsui Financial Group, Inc.
+  yahoo: CMG
+- id: NOK
+  name: Nokia Oyj
   market: us
   kind: aktie
   unit: $
-  yahoo: SMFG
-- id: CB
-  name: Chubb Limited
+  yahoo: NOK
+- id: FERG
+  name: Ferguson Enterprises Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: CB
-- id: NET
-  name: Cloudflare, Inc.
+  yahoo: FERG
+- id: MSCI
+  name: MSCI Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: NET
-- id: SPGI
-  name: S&P Global Inc.
+  yahoo: MSCI
+- id: LYV
+  name: Live Nation Entertainment, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: SPGI
-- id: VRTX
-  name: Vertex Pharmaceuticals Incorporated
+  yahoo: LYV
+- id: MT
+  name: ArcelorMittal S.A.
   market: us
   kind: aktie
   unit: $
-  yahoo: VRTX
-- id: IBN
-  name: ICICI Bank Limited
+  yahoo: MT
+- id: HMC
+  name: Honda Motor Co., Ltd.
   market: us
   kind: aktie
   unit: $
-  yahoo: IBN
-- id: ACN
-  name: Accenture plc
+  yahoo: HMC
+- id: IQV
+  name: IQVIA Holdings Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ACN
-- id: PGR
-  name: The Progressive Corporation
+  yahoo: IQV
+- id: EXC
+  name: Exelon Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: PGR
-- id: ETN
-  name: Eaton Corporation plc
+  yahoo: EXC
+- id: NTRA
+  name: Natera, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ETN
-- id: UBS
-  name: UBS Group AG
+  yahoo: NTRA
+- id: ADSK
+  name: Autodesk, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: UBS
-- id: MO
-  name: Altria Group, Inc.
+  yahoo: ADSK
+- id: VYLR
+  name: Vylor Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MO
-- id: RIO
-  name: Rio Tinto Group
+  yahoo: VYLR
+- id: YUM
+  name: Yum! Brands, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: RIO
-- id: PDD
-  name: PDD Holdings Inc.
+  yahoo: YUM
+- id: BIIB
+  name: Biogen Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: PDD
-- id: SNY
-  name: Sanofi
+  yahoo: BIIB
+- id: XYZ
+  name: Block, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: SNY
-- id: ADP
-  name: Automatic Data Processing, Inc.
+  yahoo: XYZ
+- id: VEEV
+  name: Veeva Systems Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ADP
-- id: PLD
-  name: Prologis, Inc.
+  yahoo: VEEV
+- id: FER
+  name: Ferrovial N.V.
   market: us
   kind: aktie
   unit: $
-  yahoo: PLD
-- id: LOW
-  name: Lowe's Companies, Inc.
+  yahoo: FER
+- id: ROP
+  name: Roper Technologies, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: LOW
-- id: MCK
-  name: McKesson Corporation
+  yahoo: ROP
+- id: RKT
+  name: Rocket Companies, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MCK
-- id: BTI
-  name: British American Tobacco p.l.c.
+  yahoo: RKT
+- id: ROK
+  name: Rockwell Automation, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: BTI
-- id: SCCO
-  name: Southern Copper Corporation
+  yahoo: ROK
+- id: TRI
+  name: Thomson Reuters Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: SCCO
-- id: PH
-  name: Parker-Hannifin Corporation
+  yahoo: TRI
+- id: SKYD
+  name: Skydance Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: PH
-- id: MDT
-  name: Medtronic plc
+  yahoo: SKYD
+- id: ED
+  name: Consolidated Edison, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MDT
-- id: BKNG
-  name: Booking Holdings Inc.
+  yahoo: ED
+- id: CTA-PB
+  name: EIDP, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: BKNG
-- id: BMY
-  name: Bristol-Myers Squibb Company
+  yahoo: CTA-PB
+- id: WCN
+  name: Waste Connections, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: BMY
-- id: CME
-  name: CME Group Inc.
+  yahoo: WCN
+- id: EBAY
+  name: eBay Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: CME
-- id: SYK
-  name: Stryker Corporation
+  yahoo: EBAY
+- id: STT
+  name: State Street Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: SYK
-- id: MFG
-  name: Mizuho Financial Group, Inc.
+  yahoo: STT
+- id: VIK
+  name: Viking Holdings Ltd
   market: us
   kind: aktie
   unit: $
-  yahoo: MFG
-- id: BP
-  name: BP p.l.c.
+  yahoo: VIK
+- id: FITB
+  name: Fifth Third Bancorp
   market: us
   kind: aktie
   unit: $
-  yahoo: BP
-- id: SO
-  name: The Southern Company
+  yahoo: FITB
+- id: AMP
+  name: Ameriprise Financial, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: SO
-- id: REGN
-  name: Regeneron Pharmaceuticals, Inc.
+  yahoo: AMP
+- id: FOXA
+  name: Fox Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: REGN
-- id: ENB
-  name: Enbridge Inc.
+  yahoo: FOXA
+- id: CARR
+  name: Carrier Global Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: ENB
-- id: SNDK
-  name: Sandisk Corporation
+  yahoo: CARR
+- id: FIX
+  name: Comfort Systems USA, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: SNDK
-- id: SNOW
-  name: Snowflake Inc.
+  yahoo: FIX
+- id: FMX
+  name: Fomento Económico Mexicano, S.A.B. de C.V.
   market: us
   kind: aktie
   unit: $
-  yahoo: SNOW
-- id: EQIX
-  name: Equinix, Inc.
+  yahoo: FMX
+- id: VALE
+  name: Vale S.A.
   market: us
   kind: aktie
   unit: $
-  yahoo: EQIX
-- id: PBR
-  name: Petróleo Brasileiro S.A. - Petrobras
+  yahoo: VALE
+- id: HLN
+  name: Haleon plc
   market: us
   kind: aktie
   unit: $
-  yahoo: PBR
-- id: MAR
-  name: Marriott International, Inc.
+  yahoo: HLN
+- id: CCL
+  name: Carnival Corporation Ltd.
   market: us
   kind: aktie
   unit: $
-  yahoo: MAR
-- id: COF
-  name: Capital One Financial Corporation
+  yahoo: CCL
+- id: CHT
+  name: Chunghwa Telecom Co., Ltd.
   market: us
   kind: aktie
   unit: $
-  yahoo: COF
-- id: HCA
-  name: HCA Healthcare, Inc.
+  yahoo: CHT
+- id: BIP
+  name: Brookfield Infrastructure Partners Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: HCA
-- id: CVS
-  name: CVS Health Corporation
+  yahoo: BIP
+- id: OKTA
+  name: Okta, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: CVS
-- id: BMO
-  name: Bank of Montreal
+  yahoo: OKTA
+- id: KR
+  name: The Kroger Co.
   market: us
   kind: aktie
   unit: $
-  yahoo: BMO
-- id: VLO
-  name: Valero Energy Corporation
+  yahoo: KR
+- id: NTAP
+  name: NetApp, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: VLO
-- id: GD
-  name: General Dynamics Corporation
+  yahoo: NTAP
+- id: CBRE
+  name: CBRE Group, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: GD
-- id: PWR
-  name: Quanta Services, Inc.
+  yahoo: CBRE
+- id: MLM
+  name: Martin Marietta Materials, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: PWR
-- id: MRSH
-  name: Marsh & McLennan Companies, Inc.
+  yahoo: MLM
+- id: PAYX
+  name: Paychex, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MRSH
-- id: ICE
-  name: Intercontinental Exchange, Inc.
+  yahoo: PAYX
+- id: AIG
+  name: American International Group, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ICE
-- id: MPC
-  name: Marathon Petroleum Corporation
+  yahoo: AIG
+- id: ABEV
+  name: Ambev S.A.
   market: us
   kind: aktie
   unit: $
-  yahoo: MPC
-- id: DUK
-  name: Duke Energy Corporation
+  yahoo: ABEV
+- id: RVMD
+  name: Revolution Medicines, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: DUK
-- id: MRNA
-  name: Moderna, Inc.
+  yahoo: RVMD
+- id: WDAY
+  name: Workday, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MRNA
-- id: GSK
-  name: GSK plc
+  yahoo: WDAY
+- id: TTWO
+  name: Take-Two Interactive Software, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: GSK
-- id: CEG
-  name: Constellation Energy Corporation
+  yahoo: TTWO
+- id: ESLT
+  name: Elbit Systems Ltd.
   market: us
   kind: aktie
   unit: $
-  yahoo: CEG
-- id: GLW
-  name: Corning Incorporated
+  yahoo: ESLT
+- id: CCI
+  name: Crown Castle Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: GLW
-- id: PSX
-  name: Phillips 66
+  yahoo: CCI
+- id: CBOE
+  name: Cboe Global Markets, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: PSX
-- id: MMM
-  name: 3M Company
+  yahoo: CBOE
+- id: WEC
+  name: WEC Energy Group, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MMM
-- id: HWM
-  name: Howmet Aerospace Inc.
+  yahoo: WEC
+- id: AU
+  name: AngloGold Ashanti plc
   market: us
   kind: aktie
   unit: $
-  yahoo: HWM
-- id: BNS
-  name: The Bank of Nova Scotia
+  yahoo: AU
+- id: SLF
+  name: Sun Life Financial Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: BNS
-- id: BNY
-  name: The Bank of New York Mellon Corporation
+  yahoo: SLF
+- id: PRU
+  name: Prudential Financial, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: BNY
-- id: CMCSA
-  name: Comcast Corporation
+  yahoo: PRU
+- id: RKLB
+  name: Rocket Lab Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: CMCSA
-- id: WM
-  name: Waste Management, Inc.
+  yahoo: RKLB
+- id: CIEN
+  name: Ciena Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: WM
-- id: CM
-  name: Canadian Imperial Bank of Commerce
+  yahoo: CIEN
+- id: VOD
+  name: Vodafone Group Public Limited Company
   market: us
   kind: aktie
   unit: $
-  yahoo: CM
-- id: MSI
-  name: Motorola Solutions, Inc.
+  yahoo: VOD
+- id: ALC
+  name: Alcon Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MSI
-- id: AMT
-  name: American Tower Corporation
+  yahoo: ALC
+- id: MDLN
+  name: Medline Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: AMT
-- id: SNPS
-  name: Synopsys, Inc.
+  yahoo: MDLN
+- id: PEG
+  name: Public Service Enterprise Group Incorporated
   market: us
   kind: aktie
   unit: $
-  yahoo: SNPS
-- id: CNQ
-  name: Canadian Natural Resources Limited
+  yahoo: PEG
+- id: IBKR
+  name: Interactive Brokers Group, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: CNQ
-- id: WMB
-  name: The Williams Companies, Inc.
+  yahoo: IBKR
+- id: KB
+  name: KB Financial Group Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: WMB
-- id: BX
-  name: Blackstone Inc.
+  yahoo: KB
+- id: JD
+  name: JD.com, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: BX
-- id: EMR
-  name: Emerson Electric Co.
+  yahoo: JD
+- id: VMC
+  name: Vulcan Materials Company
   market: us
   kind: aktie
   unit: $
-  yahoo: EMR
-- id: CTAS
-  name: Cintas Corporation
+  yahoo: VMC
+- id: MCHP
+  name: Microchip Technology Incorporated
   market: us
   kind: aktie
   unit: $
-  yahoo: CTAS
-- id: EQNR
-  name: Equinor ASA
+  yahoo: MCHP
+- id: ALAB
+  name: Astera Labs, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: EQNR
-- id: CDNS
-  name: Cadence Design Systems, Inc.
+  yahoo: ALAB
+- id: BSBR
+  name: Banco Santander (Brasil) S.A.
   market: us
   kind: aktie
   unit: $
-  yahoo: CDNS
-- id: CSX
-  name: CSX Corporation
+  yahoo: BSBR
+- id: HEI-A
+  name: HEICO Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: CSX
-- id: RCL
-  name: Royal Caribbean Cruises Ltd.
+  yahoo: HEI-A
+- id: GEHC
+  name: GE HealthCare Technologies Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: RCL
-- id: TT
-  name: Trane Technologies plc
+  yahoo: GEHC
+- id: IX
+  name: ORIX Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: TT
-- id: MNST
-  name: Monster Beverage Corporation
+  yahoo: IX
+- id: ODFL
+  name: Old Dominion Freight Line, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MNST
-- id: JCI
-  name: Johnson Controls International plc
+  yahoo: ODFL
+- id: ILMN
+  name: Illumina, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: JCI
-- id: ECL
-  name: Ecolab Inc.
+  yahoo: ILMN
+- id: UAL
+  name: United Airlines Holdings, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ECL
-- id: AEM
-  name: Agnico Eagle Mines Limited
+  yahoo: UAL
+- id: DHI
+  name: D.R. Horton, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: AEM
-- id: SHW
-  name: The Sherwin-Williams Company
+  yahoo: DHI
+- id: HSY
+  name: The Hershey Company
   market: us
   kind: aktie
   unit: $
-  yahoo: SHW
-- id: KKR
-  name: KKR & Co. Inc.
+  yahoo: HSY
+- id: ERIC
+  name: Telefonaktiebolaget LM Ericsson (publ)
   market: us
   kind: aktie
   unit: $
-  yahoo: KKR
-- id: USB
-  name: U.S. Bancorp
+  yahoo: ERIC
+- id: HIG
+  name: The Hartford Insurance Group, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: USB
-- id: MCO
-  name: Moody's Corporation
+  yahoo: HIG
+- id: IRM
+  name: Iron Mountain Incorporated
   market: us
   kind: aktie
   unit: $
-  yahoo: MCO
-- id: BAM
-  name: Brookfield Asset Management Ltd.
+  yahoo: IRM
+- id: TER
+  name: Teradyne, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: BAM
-- id: ELV
-  name: Elevance Health, Inc.
+  yahoo: TER
+- id: ZTS
+  name: Zoetis Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ELV
-- id: NGG
-  name: National Grid plc
+  yahoo: ZTS
+- id: RMD
+  name: ResMed Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: NGG
-- id: MDLZ
-  name: Mondelez International, Inc.
+  yahoo: RMD
+- id: SUNB
+  name: Sunbelt Rentals Holdings, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: MDLZ
-- id: EPD
-  name: Enterprise Products Partners L.P.
+  yahoo: SUNB
+- id: MTD
+  name: Mettler-Toledo International Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: EPD
-- id: NOC
-  name: Northrop Grumman Corporation
+  yahoo: MTD
+- id: ACGL
+  name: Arch Capital Group Ltd.
   market: us
   kind: aktie
   unit: $
-  yahoo: NOC
-- id: ING
-  name: ING Groep N.V.
+  yahoo: ACGL
+- id: EXR
+  name: Extra Space Storage Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ING
-- id: PNC
-  name: The PNC Financial Services Group, Inc.
+  yahoo: EXR
+- id: GMAB
+  name: Genmab A/S
   market: us
   kind: aktie
   unit: $
-  yahoo: PNC
-- id: HLT
-  name: Hilton Worldwide Holdings Inc.
+  yahoo: GMAB
+- id: IR
+  name: Ingersoll Rand Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: HLT
-- id: TRV
-  name: The Travelers Companies, Inc.
+  yahoo: IR
+- id: TEAM
+  name: Atlassian Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: TRV
-- id: ITW
-  name: Illinois Tool Works Inc.
+  yahoo: TEAM
+- id: GFI
+  name: Gold Fields Limited
   market: us
   kind: aktie
   unit: $
-  yahoo: ITW
-- id: CP
-  name: Canadian Pacific Kansas City Limited
+  yahoo: GFI
+- id: CNC
+  name: Centene Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: CP
-- id: CL
-  name: Colgate-Palmolive Company
+  yahoo: CNC
+- id: NTR
+  name: Nutrien Ltd.
   market: us
   kind: aktie
   unit: $
-  yahoo: CL
-- id: TGT
-  name: Target Corporation
+  yahoo: NTR
+- id: STLD
+  name: Steel Dynamics, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: TGT
-- id: MPWR
-  name: Monolithic Power Systems, Inc.
+  yahoo: STLD
+- id: UMC
+  name: United Microelectronics Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: MPWR
-- id: DASH
-  name: DoorDash, Inc.
+  yahoo: UMC
+- id: EQT
+  name: EQT Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: DASH
-- id: ITUB
-  name: Itaú Unibanco Holding S.A.
+  yahoo: EQT
+- id: RJF
+  name: Raymond James Financial, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ITUB
-- id: RSG
-  name: Republic Services, Inc.
+  yahoo: RJF
+- id: ADM
+  name: Archer-Daniels-Midland Company
   market: us
   kind: aktie
   unit: $
-  yahoo: RSG
-- id: ASX
-  name: ASE Technology Holding Co., Ltd.
+  yahoo: ADM
+- id: VG
+  name: Venture Global, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ASX
-- id: VRT
-  name: Vertiv Holdings Co
+  yahoo: VG
+- id: CLS
+  name: Celestica Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: VRT
-- id: MELI
-  name: MercadoLibre, Inc.
+  yahoo: CLS
+- id: NTRS
+  name: Northern Trust Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: MELI
-- id: AMX
-  name: América Móvil, S.A.B. de C.V.
+  yahoo: NTRS
+- id: NBIS
+  name: Nebius Group N.V.
   market: us
   kind: aktie
   unit: $
-  yahoo: AMX
-- id: DDOG
-  name: Datadog, Inc.
+  yahoo: NBIS
+- id: HBAN
+  name: Huntington Bancshares Incorporated
   market: us
   kind: aktie
   unit: $
-  yahoo: DDOG
-- id: EOG
-  name: EOG Resources, Inc.
+  yahoo: HBAN
+- id: TWLO
+  name: Twilio Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: EOG
-- id: FCX
-  name: Freeport-McMoRan Inc.
+  yahoo: TWLO
+- id: FISV
+  name: Fiserv, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: FCX
-- id: KMI
-  name: Kinder Morgan, Inc.
+  yahoo: FISV
+- id: GKOS
+  name: Glaukos Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: KMI
-- id: HON
-  name: Honeywell International Inc.
+  yahoo: GKOS
+- id: MAIR
+  name: Madison Air Solutions Corporation
   market: us
   kind: aktie
   unit: $
-  yahoo: HON
-- id: AJG
-  name: Arthur J. Gallagher & Co.
+  yahoo: MAIR
+- id: ICLR
+  name: ICON Public Limited Company
   market: us
   kind: aktie
   unit: $
-  yahoo: AJG
-- id: GM
-  name: General Motors Company
+  yahoo: ICLR
+- id: ARMK
+  name: Aramark
   market: us
   kind: aktie
   unit: $
-  yahoo: GM
-- id: E
-  name: Eni S.p.A.
+  yahoo: ARMK
+- id: ZTO
+  name: ZTO Express (Cayman) Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: E
-- id: RELX
-  name: RELX PLC
+  yahoo: ZTO
+- id: AHR
+  name: American Healthcare REIT, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: RELX
-- id: NSC
-  name: Norfolk Southern Corporation
+  yahoo: AHR
+- id: WPC
+  name: W. P. Carey Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: NSC
-- id: CNI
-  name: Canadian National Railway Company
+  yahoo: WPC
+- id: KYMR
+  name: Kymera Therapeutics, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: CNI
-- id: ARGX
-  name: argenx SE
+  yahoo: KYMR
+- id: PS
+  name: Pershing Square Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: ARGX
-- id: FDX
-  name: FedEx Corporation
+  yahoo: PS
+- id: OHI
+  name: Omega Healthcare Investors, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: FDX
-- id: TRP
-  name: TC Energy Corporation
+  yahoo: OHI
+- id: AIZ
+  name: Assurant, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: TRP
-- id: TDG
-  name: TransDigm Group Incorporated
+  yahoo: AIZ
+- id: DOCU
+  name: DocuSign, Inc.
   market: us
   kind: aktie
   unit: $
-  yahoo: TDG
-- id: ORLY
-  name: O'Reilly Automotive, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ORLY
-- id: NXPI
-  name: NXP Semiconductors N.V.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NXPI
-- id: NTES
-  name: NetEase, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NTES
-- id: URI
-  name: United Rentals, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: URI
-- id: AON
-  name: Aon plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AON
-- id: BCS
-  name: Barclays PLC
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BCS
-- id: AEP
-  name: American Electric Power Company, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AEP
-- id: APO
-  name: Apollo Global Management, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: APO
-- id: CI
-  name: The Cigna Group
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CI
-- id: COR
-  name: Cencora, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: COR
-- id: TAK
-  name: Takeda Pharmaceutical Company Limited
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TAK
-- id: GWW
-  name: W.W. Grainger, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GWW
-- id: SLB
-  name: SLB N.V.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SLB
-- id: GS-PA
-  name: The Goldman Sachs Group, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GS-PA
-- id: HOOD
-  name: Robinhood Markets, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: HOOD
-- id: MFC
-  name: Manulife Financial Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MFC
-- id: TRGP
-  name: Targa Resources Corp.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TRGP
-- id: LYG
-  name: Lloyds Banking Group plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LYG
-- id: DLR
-  name: Digital Realty Trust, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DLR
-- id: BSX
-  name: Boston Scientific Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BSX
-- id: APD
-  name: Air Products and Chemicals, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: APD
-- id: HPE
-  name: Hewlett Packard Enterprise Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: HPE
-- id: ALL
-  name: The Allstate Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ALL
-- id: ROST
-  name: Ross Stores, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ROST
-- id: KMB
-  name: Kimberly-Clark Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: KMB
-- id: LNG
-  name: Cheniere Energy, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LNG
-- id: CAH
-  name: Cardinal Health, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CAH
-- id: TEL
-  name: TE Connectivity plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TEL
-- id: PSA
-  name: Public Storage
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PSA
-- id: FAST
-  name: Fastenal Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FAST
-- id: CMI
-  name: Cummins Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CMI
-- id: NWG
-  name: NatWest Group plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NWG
-- id: CVNA
-  name: Carvana Co.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CVNA
-- id: CRH
-  name: CRH plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CRH
-- id: DB
-  name: Deutsche Bank Aktiengesellschaft
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DB
-- id: B
-  name: Barrick Mining Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: B
-- id: AFL
-  name: Aflac Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AFL
-- id: MET
-  name: MetLife, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MET
-- id: VMRK
-  name: Vivmark Residential
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: VMRK
-- id: WAT
-  name: Waters Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WAT
-- id: ZS
-  name: Zscaler, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ZS
-- id: SPG-PJ
-  name: Simon Property Group, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SPG-PJ
-- id: JBS
-  name: JBS N.V.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: JBS
-- id: SYY
-  name: Sysco Holdings Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SYY
-- id: INSM
-  name: Insmed Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: INSM
-- id: AXON
-  name: Axon Enterprise, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AXON
-- id: SN
-  name: SharkNinja, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SN
-- id: FLEX
-  name: Flex Ltd.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FLEX
-- id: PCG
-  name: PG&E Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PCG
-- id: CPNG
-  name: Coupang, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CPNG
-- id: JBL
-  name: Jabil Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: JBL
-- id: WTW
-  name: Willis Towers Watson Public Limited Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WTW
-- id: CRWV
-  name: CoreWeave, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CRWV
-- id: LH
-  name: Labcorp Holdings Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LH
-- id: TDY
-  name: Teledyne Technologies Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TDY
-- id: AWK
-  name: American Water Works Company, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AWK
-- id: ROIV
-  name: Roivant Sciences Ltd.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ROIV
-- id: CPAY
-  name: Corpay, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CPAY
-- id: TS
-  name: Tenaris S.A.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TS
-- id: EME
-  name: EMCOR Group, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EME
-- id: DGX
-  name: Quest Diagnostics Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DGX
-- id: FTS
-  name: Fortis Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FTS
-- id: ECHO
-  name: EchoStar Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ECHO
-- id: RYAAY
-  name: Ryanair Holdings plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RYAAY
-- id: RPRX
-  name: Royalty Pharma plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RPRX
-- id: VRSN
-  name: VeriSign, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: VRSN
-- id: AEE
-  name: Ameren Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AEE
-- id: PBA
-  name: Pembina Pipeline Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PBA
-- id: CCJ
-  name: Cameco Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CCJ
-- id: DXCM
-  name: DexCom, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DXCM
-- id: CQP
-  name: Cheniere Energy Partners, L.P.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CQP
-- id: ARES
-  name: Ares Management Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ARES
-- id: ATI
-  name: ATI Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ATI
-- id: PUK
-  name: Prudential plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PUK
-- id: CASY
-  name: Casey's General Stores, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CASY
-- id: SHG
-  name: Shinhan Financial Group Co., Ltd.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SHG
-- id: CPRT
-  name: Copart, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CPRT
-- id: DLTR
-  name: Dollar Tree, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DLTR
-- id: VLTO
-  name: Veralto Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: VLTO
-- id: FWONK
-  name: Formula One Group
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FWONK
-- id: 'ON'
-  name: ON Semiconductor Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: 'ON'
-- id: BAP
-  name: Credicorp Ltd.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BAP
-- id: EXPE
-  name: Expedia Group, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EXPE
-- id: KHC
-  name: The Kraft Heinz Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: KHC
-- id: PHG
-  name: Koninklijke Philips N.V.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PHG
-- id: DRI
-  name: Darden Restaurants, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DRI
-- id: ATO
-  name: Atmos Energy Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ATO
-- id: BBD
-  name: Banco Bradesco S.A.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BBD
-- id: RBRK
-  name: Rubrik, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RBRK
-- id: QSR
-  name: Restaurant Brands International Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: QSR
-- id: CINF
-  name: Cincinnati Financial Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CINF
-- id: MTB
-  name: M&T Bank Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MTB
-- id: WRB
-  name: W. R. Berkley Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WRB
-- id: TCOM
-  name: Trip.com Group Limited
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TCOM
-- id: CTSH
-  name: Cognizant Technology Solutions Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CTSH
-- id: ULTA
-  name: Ulta Beauty, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ULTA
-- id: VRSK
-  name: Verisk Analytics, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: VRSK
-- id: HPQ
-  name: HP Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: HPQ
-- id: CNP
-  name: CenterPoint Energy, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CNP
-- id: DOV
-  name: Dover Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DOV
-- id: LSCC
-  name: Lattice Semiconductor Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LSCC
-- id: ES
-  name: Eversource Energy
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ES
-- id: WST
-  name: West Pharmaceutical Services, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WST
-- id: OTIS
-  name: Otis Worldwide Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: OTIS
-- id: FE
-  name: FirstEnergy Corp.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FE
-- id: CHD
-  name: Church & Dwight Co., Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CHD
-- id: TW
-  name: Tradeweb Markets Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TW
-- id: TECK
-  name: Teck Resources Limited
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TECK
-- id: VICI
-  name: VICI Properties Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: VICI
-- id: AER
-  name: AerCap Holdings N.V.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AER
-- id: FFIV
-  name: F5, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FFIV
-- id: EXPD
-  name: Expeditors International of Washington, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EXPD
-- id: PPG
-  name: PPG Industries, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PPG
-- id: IOT
-  name: Samsara Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: IOT
-- id: ZM
-  name: Zoom Communications, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ZM
-- id: NMR
-  name: Nomura Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NMR
-- id: IHG
-  name: InterContinental Hotels Group PLC
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: IHG
-- id: EC
-  name: Ecopetrol S.A.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EC
-- id: PPL
-  name: PPL Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PPL
-- id: EIX
-  name: Edison International
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EIX
-- id: ENTG
-  name: Entegris, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ENTG
-- id: HAL
-  name: Halliburton Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: HAL
-- id: Q
-  name: Qnity Electronics, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: Q
-- id: STE
-  name: STERIS plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: STE
-- id: BRO
-  name: Brown & Brown, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BRO
-- id: INCY
-  name: Incyte Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: INCY
-- id: UTHR
-  name: United Therapeutics Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: UTHR
-- id: GH
-  name: Guardant Health, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GH
-- id: TPR
-  name: Tapestry, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TPR
-- id: FTI
-  name: TechnipFMC plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FTI
-- id: KOF
-  name: Coca-Cola FEMSA, S.A.B. de C.V.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: KOF
-- id: USFD
-  name: US Foods Holding Corp.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: USFD
-- id: THC
-  name: Tenet Healthcare Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: THC
-- id: ARXS
-  name: Arxis, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ARXS
-- id: OMC
-  name: Omnicom Group Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: OMC
-- id: GPN
-  name: Global Payments Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GPN
-- id: CDW
-  name: CDW Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CDW
-- id: AFRM
-  name: Affirm Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AFRM
-- id: RL
-  name: Ralph Lauren Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RL
-- id: STZ
-  name: Constellation Brands, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: STZ
-- id: ALNY
-  name: Alnylam Pharmaceuticals, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ALNY
-- id: HUBB
-  name: Hubbell Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: HUBB
-- id: CFG
-  name: Citizens Financial Group, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CFG
-- id: AMRZ
-  name: Amrize Ltd
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AMRZ
-- id: VTRS
-  name: Viatris Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: VTRS
-- id: NRG
-  name: NRG Energy, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NRG
-- id: MKL
-  name: Markel Group Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MKL
-- id: GFS
-  name: GLOBALFOUNDRIES Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GFS
-- id: U
-  name: Unity Software Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: U
-- id: MDB
-  name: MongoDB, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MDB
-- id: XPO
-  name: XPO, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: XPO
-- id: FCNCA
-  name: First Citizens BancShares, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FCNCA
-- id: XYL
-  name: Xylem Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: XYL
-- id: RGLD
-  name: Royal Gold, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RGLD
-- id: BR
-  name: Broadridge Financial Solutions, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BR
-- id: CMS
-  name: CMS Energy Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CMS
-- id: KGC
-  name: Kinross Gold Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: KGC
-- id: TSN
-  name: Tyson Foods, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TSN
-- id: PTC
-  name: PTC Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PTC
-- id: WSM
-  name: Williams-Sonoma, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WSM
-- id: WWD
-  name: Woodward, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WWD
-- id: LVS
-  name: Las Vegas Sands Corp.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LVS
-- id: BIDU
-  name: Baidu, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BIDU
-- id: BNTX
-  name: BioNTech SE
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BNTX
-- id: CHTR
-  name: Charter Communications, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CHTR
-- id: PHM
-  name: PulteGroup, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PHM
-- id: MTSI
-  name: MACOM Technology Solutions Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MTSI
-- id: L
-  name: Loews Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: L
-- id: RDDT
-  name: Reddit, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RDDT
-- id: WIT
-  name: Wipro Limited
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WIT
-- id: LUV
-  name: Southwest Airlines Co.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LUV
-- id: JBHT
-  name: J.B. Hunt Transport Services, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: JBHT
-- id: RS
-  name: Reliance, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RS
-- id: RF
-  name: Regions Financial Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RF
-- id: NI
-  name: NiSource Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NI
-- id: DD
-  name: DuPont de Nemours, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DD
-- id: ITT
-  name: ITT Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ITT
-- id: PKG
-  name: Packaging Corporation of America
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PKG
-- id: PFG
-  name: Principal Financial Group, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PFG
-- id: RCI
-  name: Rogers Communications Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RCI
-- id: TROW
-  name: T. Rowe Price Group, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TROW
-- id: BBY
-  name: Best Buy Co., Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BBY
-- id: SW
-  name: Smurfit Westrock Plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SW
-- id: VIV
-  name: Telefônica Brasil S.A.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: VIV
-- id: IFF
-  name: International Flavors & Fragrances Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: IFF
-- id: BEKE
-  name: KE Holdings Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BEKE
-- id: SBAC
-  name: SBA Communications Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SBAC
-- id: SNX
-  name: TD SYNNEX Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SNX
-- id: ZBH
-  name: Zimmer Biomet Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ZBH
-- id: EFX
-  name: Equifax Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EFX
-- id: FTAI
-  name: FTAI Aviation Ltd.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FTAI
-- id: NVT
-  name: nVent Electric plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NVT
-- id: LPLA
-  name: LPL Financial Holdings Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LPLA
-- id: SYF
-  name: Synchrony Financial
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SYF
-- id: BCE
-  name: BCE Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BCE
-- id: CRDO
-  name: Credo Technology Group Holding Ltd
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CRDO
-- id: APG
-  name: APi Group Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: APG
-- id: SSNC
-  name: SS&C Technologies Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SSNC
-- id: FTV
-  name: Fortive Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FTV
-- id: TOST
-  name: Toast, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TOST
-- id: EXE
-  name: Expand Energy Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EXE
-- id: EVRG
-  name: Evergy, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EVRG
-- id: SWKS
-  name: Skyworks Solutions, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SWKS
-- id: GEN
-  name: Gen Digital Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GEN
-- id: KEY
-  name: KeyCorp
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: KEY
-- id: TPL
-  name: Texas Pacific Land Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TPL
-- id: SMMT
-  name: Summit Therapeutics Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SMMT
-- id: AMCR
-  name: Amcor plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AMCR
-- id: BCH
-  name: Banco de Chile
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BCH
-- id: CIB
-  name: Grupo Cibest S.A.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CIB
-- id: RIVN
-  name: Rivian Automotive, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RIVN
-- id: DOW
-  name: Dow Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DOW
-- id: CNH
-  name: CNH Industrial N.V.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CNH
-- id: TSCO
-  name: Tractor Supply Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TSCO
-- id: FDXF
-  name: FedEx Freight Holding Company, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FDXF
-- id: CHKP
-  name: Check Point Software Technologies Ltd.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CHKP
-- id: NDSN
-  name: Nordson Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NDSN
-- id: LNT
-  name: Alliant Energy Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LNT
-- id: BBIO
-  name: BridgeBio Pharma, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BBIO
-- id: CW
-  name: Curtiss-Wright Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CW
-- id: ASND
-  name: Ascendis Pharma A/S
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ASND
-- id: TLN
-  name: Talen Energy Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TLN
-- id: ROL
-  name: Rollins, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ROL
-- id: RVTY
-  name: Revvity, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RVTY
-- id: PFGC
-  name: Performance Food Group Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PFGC
-- id: SNA
-  name: Snap-on Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SNA
-- id: AS
-  name: Amer Sports, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AS
-- id: MEDP
-  name: Medpace Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MEDP
-- id: GFL
-  name: GFL Environmental Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GFL
-- id: ESS
-  name: Essex Property Trust, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ESS
-- id: H
-  name: Hyatt Hotels Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: H
-- id: YUMC
-  name: Yum China Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: YUMC
-- id: AKAM
-  name: Akamai Technologies, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: AKAM
-- id: SMCI
-  name: Super Micro Computer, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SMCI
-- id: WES
-  name: Western Midstream Partners, LP
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WES
-- id: WMG
-  name: Warner Music Group Corp.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WMG
-- id: SOFI
-  name: SoFi Technologies, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SOFI
-- id: GIB
-  name: CGI Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GIB
-- id: IONQ
-  name: IonQ, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: IONQ
-- id: IEX
-  name: IDEX Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: IEX
-- id: LDOS
-  name: Leidos Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LDOS
-- id: KSPI
-  name: Joint Stock Company Kaspi.kz
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: KSPI
-- id: J
-  name: Jacobs Solutions Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: J
-- id: TME
-  name: Tencent Music Entertainment Group
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TME
-- id: BG
-  name: Bunge Global SA
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BG
-- id: PAA
-  name: Plains All American Pipeline, L.P.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PAA
-- id: EXEL
-  name: Exelixis, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EXEL
-- id: TSEM
-  name: Tower Semiconductor Ltd.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TSEM
-- id: RBC
-  name: RBC Bearings Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RBC
-- id: CHRW
-  name: C.H. Robinson Worldwide, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CHRW
-- id: CRL
-  name: Charles River Laboratories International, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CRL
-- id: PR
-  name: Permian Resources Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PR
-- id: HST
-  name: Host Hotels & Resorts, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: HST
-- id: RBA
-  name: RB Global, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RBA
-- id: KIM
-  name: Kimco Realty Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: KIM
-- id: HTHT
-  name: H World Group Limited
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: HTHT
-- id: NTSK
-  name: Netskope, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NTSK
-- id: NBIX
-  name: Neurocrine Biosciences, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NBIX
-- id: BALL
-  name: Ball Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BALL
-- id: TYL
-  name: Tyler Technologies, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TYL
-- id: ULS
-  name: UL Solutions Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ULS
-- id: FSLR
-  name: First Solar, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FSLR
-- id: GIS
-  name: General Mills, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GIS
-- id: CACI
-  name: CACI International Inc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CACI
-- id: BEN
-  name: Franklin Templeton Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: BEN
-- id: CF
-  name: CF Industries Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CF
-- id: RGA
-  name: Reinsurance Group of America, Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: RGA
-- id: WF
-  name: Woori Financial Group Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WF
-- id: GPC
-  name: Genuine Parts Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: GPC
-- id: SITM
-  name: SiTime Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SITM
-- id: JLL
-  name: Jones Lang LaSalle Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: JLL
-- id: SAIL
-  name: SailPoint, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SAIL
-- id: HAS
-  name: Hasbro, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: HAS
-- id: NWS
-  name: News Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: NWS
-- id: INVH
-  name: Invitation Homes Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: INVH
-- id: PKX
-  name: POSCO Holdings Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: PKX
-- id: EMA
-  name: Emera Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EMA
-- id: EWBC
-  name: East West Bancorp, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: EWBC
-- id: WCC
-  name: WESCO International, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: WCC
-- id: TU
-  name: TELUS Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TU
-- id: CRS
-  name: Carpenter Technology Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CRS
-- id: CSL
-  name: Carlisle Companies Incorporated
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CSL
-- id: ZBRA
-  name: Zebra Technologies Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ZBRA
-- id: IP
-  name: International Paper Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: IP
-- id: TKO
-  name: TKO Group Holdings, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: TKO
-- id: JAZZ
-  name: Jazz Pharmaceuticals plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: JAZZ
-- id: MGA
-  name: Magna International Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MGA
-- id: LAMR
-  name: Lamar Advertising Company
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LAMR
-- id: ALLE
-  name: Allegion plc
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: ALLE
-- id: LEN
-  name: Lennar Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LEN
-- id: LYB
-  name: LyondellBasell Industries N.V.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: LYB
-- id: SOLV
-  name: Solventum Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SOLV
-- id: CLH
-  name: Clean Harbors, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: CLH
-- id: FROG
-  name: JFrog Ltd.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: FROG
-- id: MAS
-  name: Masco Corporation
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MAS
-- id: OVV
-  name: Ovintiv Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: OVV
-- id: COKE
-  name: Coca-Cola Consolidated, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: COKE
-- id: MTZ
-  name: MasTec, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: MTZ
-- id: DT
-  name: Dynatrace, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: DT
-- id: SWK
-  name: Stanley Black & Decker, Inc.
-  market: us
-  kind: aktie
-  unit: $
-  yahoo: SWK
+  yahoo: DOCU
