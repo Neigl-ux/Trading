@@ -9,9 +9,9 @@ Alle Monate: Ø 1 Monat +0,7 %, 3 Monate +2,0 %, 12 Monate +8,2 %, Ø größter 
 | Signal | Monate | 3 M nach Q1 (beste Lage) | 3 M nach Q5 (schlechteste) | 12 M nach Q1 | 12 M nach Q5 | Rückgang 3 M Q1 | Rückgang 3 M Q5 | Korrelation 3 M |
 |---|---|---|---|---|---|---|---|---|
 | Tonfall weltweit | 157 | +5,3 % | +1,1 % | +16,6 % | +7,9 % | −3,1 % | −6,0 % | -0,074 |
-| Konfliktanteil weltweit | 157 | +4,0 % | +2,5 % | +15,3 % | +9,8 % | −4,8 % | −5,0 % | -0,065 |
+| Konfliktanteil weltweit | 157 | +4,0 % | +2,5 % | +15,3 % | +9,8 % | −4,8 % | −5,0 % | -0,064 |
 | Tonfall USA | 157 | +4,6 % | +2,1 % | +19,0 % | +8,3 % | −4,3 % | −5,3 % | -0,095 |
-| Tonfall Europa | 157 | +4,1 % | +2,5 % | +10,9 % | +9,8 % | −4,1 % | −4,7 % | -0,061 |
+| Tonfall Europa | 157 | +4,1 % | +2,5 % | +10,9 % | +9,8 % | −4,1 % | −4,7 % | -0,06 |
 | Tonfall China | 157 | +4,7 % | +0,7 % | +14,3 % | +8,2 % | −2,7 % | −6,4 % | -0,133 |
 | Gegenprobe: Kursverlauf 20 Tage | 1176 | +2,3 % | +2,9 % | +10,9 % | +7,7 % | −4,7 % | −5,8 % | 0,018 |
 
